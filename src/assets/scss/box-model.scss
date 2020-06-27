@@ -1,0 +1,126 @@
+body {
+    width: 100%;
+    overflow: auto;
+    min-height: 100vh;
+}
+
+@for $i from 0 through 100 {
+    .margin-#{$i} {
+        margin: #{$i}px !important;
+    }
+
+    .m-t-#{$i} {
+        margin-top: #{$i}px !important;
+    }
+
+    .m-r-#{$i} {
+        margin-right: #{$i}px !important;
+    }
+
+    .m-b-#{$i} {
+        margin-bottom: #{$i}px !important;
+    }
+
+    .m-l-#{$i} {
+        margin-left: #{$i}px !important;
+    }
+
+    .padding-#{$i} {
+        padding: #{$i}px !important;
+    }
+
+    .p-t-#{$i} {
+        padding-top: #{$i}px !important;
+    }
+
+    .p-r-#{$i} {
+        padding-right: #{$i}px !important;
+    }
+
+    .p-b-#{$i} {
+        padding-bottom: #{$i}px !important;
+    }
+
+    .p-l-#{$i} {
+        padding-left: #{$i}px !important;
+    }
+
+    .w-#{$i * 10} {
+        width: 10px * $i !important;
+    }
+
+    .h-#{$i * 10} {
+        height: 10px * $i !important;
+    }
+
+    .min-w-#{$i * 10} {
+        min-width: 10px * $i !important;
+    }
+
+    .min-h-#{$i * 10} {
+        min-height: 10px * $i !important;
+    }
+
+    .max-w-#{$i * 10} {
+        max-width: 10px * $i !important;
+    }
+
+    .max-h-#{$i * 10} {
+        max-height: 10px * $i !important;
+    }
+}
+
+.no-margin {
+    margin: 0 !important;
+}
+
+.no-padding {
+    padding: 0 !important;
+}
+
+.no-border {
+    border: none !important;
+}
+
+.full-width {
+    width: 100% !important;
+}
+
+.full-heigth {
+    height: 100% !important;
+}
+
+.p-static {
+    position: static !important;
+}
+
+.p-relative {
+    position: relative !important;
+}
+
+.p-absolute {
+    position: absolute !important;
+}
+
+.p-fixed {
+    position: fixed;
+}
+
+.d-table {
+    display: table;
+}
+
+.d-block {
+    display: block;
+}
+
+.d-inline-block {
+    display: inline-block;
+}
+
+.line-clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}

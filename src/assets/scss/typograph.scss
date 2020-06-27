@@ -1,0 +1,48 @@
+@import url("https://fonts.googleapis.com/css?family=PT+Sans&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lobster+Two&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Fjalla+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Slabo+27px&display=swap');
+
+* {
+    font-family: "PT Sans", sans-serif;
+}
+
+.fs-funk,
+.fs-funk * {
+    font-family: "Lobster Two", cursive;
+}
+
+.fs-gaucho,
+.fs-gaucho * {
+    font-family: 'Fjalla One', sans-serif;
+}
+
+.fs-gospel,
+.fs-gospel * {
+    font-family: 'Dancing Script', cursive;
+}
+
+.fs-sertanejo,
+.fs-sertanejo * {
+    font-family: 'Slabo 27px', serif;
+}
+
+.fs-normal,
+.fs-normal * {
+    font-family: "PT Sans", sans-serif;
+}
+
+@for $i from 0 through 100 {
+    .fs-#{$i} {
+        font-size: #{$i}px !important;
+    }
+}
+
+.errorlist {
+    list-style-type: none;
+    padding-left: 0;
+    color: #f05050;
+    clear: both;
+    margin-bottom: 0;
+}

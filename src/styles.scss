@@ -1,0 +1,14 @@
+/* Bootstrap */
+@import "~bootstrap/dist/css/bootstrap.min.css";
+
+// Modules
+@import "assets/scss/box-model.scss";
+@import "assets/scss/typograph.scss";
+@import "assets/scss/content.scss";
+@import "assets/scss/custom.scss";
+@import "assets/scss/cards.scss";
+@import "assets/scss/buttons.scss";
+
+
+// regular style toast
+@import '~ngx-toastr/toastr';

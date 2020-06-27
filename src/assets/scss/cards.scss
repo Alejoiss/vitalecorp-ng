@@ -1,0 +1,36 @@
+.modal {
+    .card {
+        margin-bottom: 0 !important;
+        border: none;
+        box-shadow: 0 0 4px 2px #333;
+        max-width: 100% !important;
+
+        img {
+            height: 100%;
+            object-fit: cover;
+
+            &.contains {
+                object-fit: contain;
+            }
+        }
+        .close {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            cursor: pointer;
+            z-index: 1;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .modal .img-card-container {
+        text-align: center;
+
+        .card-img {
+            width: 85px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+    }
+}
