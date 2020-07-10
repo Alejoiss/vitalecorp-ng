@@ -1,8 +1,15 @@
 import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
+
+import { DownloadsComponent } from './downloads/downloads.component';
 
 
-const routes: Routes = [];
+const routes: Routes = [
+    {
+        path: '',
+        component: DownloadsComponent
+    }
+];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],

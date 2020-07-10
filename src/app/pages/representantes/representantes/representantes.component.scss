@@ -1,0 +1,124 @@
+.selecao {
+    display: grid;
+    align-items: center;
+
+    h2 {
+        margin-bottom: 30px;
+    }
+
+    p {
+        font-size: 20px;
+    }
+
+    a {
+        color: #333;
+
+        &:hover {
+            color: #000;
+            text-decoration: none;
+        }
+    }
+}
+
+.title-header {
+    background: url("/assets/images/headers/representantes.jpg") no-repeat scroll center center;
+}
+
+@for $i from 0 through 100 {
+    .selecao div > *:nth-child(#{$i}) {
+        opacity: 0;
+        position: relative;
+        animation: fadeIn 0.6s linear forwards;
+        animation-delay: $i * 0.2s;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        left: -10px;
+        opacity: 0;
+    }
+
+    to {
+        left: 0;
+        opacity: 1;
+    }
+}
+
+svg {
+    display: table;
+    margin: 0 auto;
+}
+
+svg path.active {
+    cursor: pointer;
+    fill: #baa54d !important;
+    transition: all 0.4s ease;
+}
+
+svg path.active:hover {
+    fill: #796718 !important;
+}
+
+#map {
+    width: 500px;
+    height: 510px;
+}
+
+#map .state {
+    cursor: pointer;
+}
+
+#map .state .shape {
+    cursor: pointer;
+    -width: 0;
+}
+
+#map .state .label_icon_state {
+    fill: #fff;
+    font-family: Arial;
+    font-size: 11px;
+    line-height: 12px;
+    font-weight: normal;
+}
+
+#map .state .label_state {
+    display: none;
+    font-family: Arial;
+    font-size: 14px;
+    line-height: 16px;
+    font-weight: bold;
+}
+
+#map .model-green .state .shape {
+    fill: #afb1a1;
+}
+
+#map .model-green .state .icon_state {
+    transition: all 0.4s ease;
+    fill: #afb1a1;
+    stroke: #666;
+    stroke-width: 0.4px;
+}
+
+svg path.active + .icon_state {
+    fill: #796718 !important;
+}
+
+#map .model-green .state .label_icon_state {
+    fill: #fff;
+}
+
+#map .model-green .state .label_state {
+    fill: #666;
+}
+
+#map .model-green .state:hover .shape,
+#map .model-green .state.hover .shape {
+    fill: #7f8269;
+}
+
+#map .model-green .state:hover .icon_state,
+#map .model-green .state.hover .icon_state {
+    fill: #424242;
+}

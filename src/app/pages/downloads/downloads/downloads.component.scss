@@ -1,0 +1,79 @@
+.title-header {
+    background: url("/assets/images/headers/downloads.jpg") no-repeat scroll center center;
+}
+
+.container {
+    padding-bottom: 30px;
+}
+
+.download-description {
+    margin-bottom: 20px;
+    p {
+        text-indent: 15px;
+    }
+}
+
+.download-item {
+    display: flex;
+
+    * {
+        transition: all .4s ease;
+    }
+
+    .image-container {
+        width: 70px;
+        height: 70px;
+        border-radius: 5000px;
+        border: 2px solid #ed1c24;
+        overflow: hidden;
+        position: relative;
+
+        img {
+            position: absolute;
+        }
+
+        .pdf {
+            width: 45px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .download {
+            width: 74px;
+            top: -74px;
+            left: -4px;
+        }
+    }
+
+    .description {
+        color: #333;
+        margin-left: 15px;
+
+        p {
+            font-weight: bold;
+            margin-bottom: 0;
+            font-size: 20px;
+        }
+    }
+
+    &:hover {
+        text-decoration: none;
+
+        .image-container {
+            border-color: #DA2244 !important;
+        }
+
+        .pdf {
+            top: 150% !important;
+        }
+
+        .download {
+            top: -4px !important;
+        }
+
+        .description {
+            color: #000 !important;
+        }
+    }
+}

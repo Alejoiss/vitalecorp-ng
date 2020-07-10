@@ -1,1 +1,59 @@
-<p>footer works!</p>
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-3">
+                <div class="logo-container">
+                    <a [routerLink]="['/']" routerLinkActive="active">
+                        <img src="assets/images/logo.png" alt="Vitalecorp Agroscience" class="img-logo">
+                    </a>
+                    <div class="social">
+                        <a href="https://www.facebook.com/VitaleCorpAgroscience" target="_blank"
+                            rel="noopener noreferrer">
+                            <img src="assets/images/facebook.svg" alt="">
+                        </a>
+                        <a href="https://www.instagram.com/vitale.corp/" target="_blank" rel="noopener noreferrer">
+                            <img src="assets/images/instagram.svg" alt="">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-9">
+                <h4>Mapa do site</h4>
+                <div class="row m-t-20">
+                    <div class="col-12">
+                        <a [routerLink]="['/sobre']">Sobre nós</a>
+                        <a [routerLink]="['/produtos']">Produtos</a>
+                        <a [routerLink]="['/representantes']">Representantes</a>
+                        <a [routerLink]="['/downloads']">Downloads</a>
+                        <a [routerLink]="['/trabalhe-conosco']">Trabalhe conosco</a>
+                        <a [routerLink]="['/blog']">Blog</a>
+                        <a [routerLink]="['/contato']">Contato</a>
+                    </div>
+                </div>
+
+                <div class="row m-t-20">
+                    <div class="col-md-3">
+                        <h4><i class="fa fa-phone"></i>Telefone</h4>
+                        <span>+55 66 3498 9460</span><br>
+                        <span>+55 66 3498 9450</span>
+                    </div>
+                    <div class="col-md-3">
+                        <h4><i class="fa fa-map-marker"></i>Endereço</h4>
+                        <span>Rua Oliverio Porta, 2880</span><br>
+                        <span>Sala 2 - Primavera II</span><br>
+                        <span>78850-000 - Primavera do Leste - MT</span>
+                    </div>
+                    <div class="col-md-3">
+                        <h4><i class="fa fa-envelope"></i>E-mail</h4>
+                        <a href="mailto:sac@vitalecorp.com.br">sac@vitalecorp.com.br</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div id="copyright">
+    Vitalecorp Agroscience® | Todos os direitos revervados {{ hoje | date:'yyyy' }}
+</div>

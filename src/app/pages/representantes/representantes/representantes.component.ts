@@ -1,0 +1,79 @@
+import { Component, OnInit } from '@angular/core';
+import { Representante } from 'src/app/model/representante';
+import { RepresentanteService } from 'src/app/services/representante/representante.service';
+
+@Component({
+    selector: 'app-representantes',
+    templateUrl: './representantes.component.html',
+    styleUrls: ['./representantes.component.scss']
+})
+export class RepresentantesComponent implements OnInit {
+
+    representantes: Representante[];
+    estados = [];
+    nomeEstado = '';
+
+    estadosObject = [
+        { nome: 'Acre', sigla: 'AC' },
+        { nome: 'Alagoas', sigla: 'AL' },
+        { nome: 'Amazonas', sigla: 'AM' },
+        { nome: 'Amapá', sigla: 'AP' },
+        { nome: 'Bahia', sigla: 'BA' },
+        { nome: 'Ceará', sigla: 'CE' },
+        { nome: 'Distrito Federal', sigla: 'DF' },
+        { nome: 'Espirito Santo', sigla: 'ES' },
+        { nome: 'Goiás', sigla: 'GO' },
+        { nome: 'Maranhão', sigla: 'MA' },
+        { nome: 'Minas Gerais', sigla: 'MG' },
+        { nome: 'Mato Grosso do Sul', sigla: 'MS' },
+        { nome: 'Mato Grosso', sigla: 'MT' },
+        { nome: 'Pará', sigla: 'PA' },
+        { nome: 'Paraíba', sigla: 'PB' },
+        { nome: 'Pernambuco', sigla: 'PE' },
+        { nome: 'Piauí', sigla: 'PI' },
+        { nome: 'Paraná', sigla: 'PR' },
+        { nome: 'Rio de Janeiro', sigla: 'RJ' },
+        { nome: 'Rio Grande do Norte', sigla: 'RN' },
+        { nome: 'Rondônia', sigla: 'RO' },
+        { nome: 'Roraima', sigla: 'RR' },
+        { nome: 'Rio Grande do Sul', sigla: 'RS' },
+        { nome: 'Santa Catarina', sigla: 'SC' },
+        { nome: 'Sergipe', sigla: 'SE' },
+        { nome: 'São Paulo', sigla: 'SP' },
+        { nome: 'Tocantins', sigla: 'TO' },
+    ];
+    representantesSelecionados: Representante[];
+
+    constructor(
+        private representanteService: RepresentanteService,
+    ) { }
+
+    ngOnInit() {
+        this.getRepresentantes();
+    }
+
+    getRepresentantes() {
+        this.representanteService.getRepresentantes()
+            .subscribe(dados => {
+                this.representantes = dados.representantes;
+                this.estadoTemRepresentante(dados.estados);
+            });
+    }
+
+    estadoTemRepresentante(estados) {
+        estados.filter((e: any) => this.estados.push(e.sigla));
+    }
+
+    abrirEstado(uf) {
+        this.nomeEstado = '';
+        setTimeout(() => {
+            this.representantesSelecionados = this.representantes.filter(r => r.sigla === uf);
+            this.estadosObject.some(e => {
+                if (e.sigla === uf) {
+                    this.nomeEstado = e.nome;
+                    return false;
+                }
+            });
+        }, 10);
+    }
+}

@@ -1,1 +1,58 @@
-<p>navbar works!</p>
+<div class="sub-navbar">
+    <span>Selecione o seu idioma</span>
+    <img src="assets/images/brasil.png" alt="Português" title="Português">
+    <img src="assets/images/eua.png" alt="English" title="English">
+    <img src="assets/images/espanha.png" alt="Español" title="Español">
+</div>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <a class="navbar-brand" [routerLink]="['/']">
+        <img src="assets/images/logo.png" alt="Vitalecorp" class="img-logo">
+    </a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+                <a class="nav-link" [routerLink]="['/sobre']" routerLinkActive="active">Sobre nós</a>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown"aria-haspopup="true" aria-expanded="false">
+                    Produtos
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" [routerLink]="['/produtos/produtos-especiais']"
+                        routerLinkActive="active">Produtos especiais</a>
+                    <a class="dropdown-item" [routerLink]="['/produtos/corretores-de-carencia']"
+                        routerLinkActive="active">Corretores de carência</a>
+                    <a class="dropdown-item" [routerLink]="['/produtos/inoculantes']"
+                        routerLinkActive="active">Inoculantes</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" [routerLink]="['/produtos']" routerLinkActive="active">
+                        Todos os produtos
+                    </a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" [routerLink]="['/representantes']"
+                    routerLinkActive="active">Representantes</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" [routerLink]="['/downloads']" routerLinkActive="active">Downloads</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" [routerLink]="['/blog']" routerLinkActive="active">Blog</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" [routerLink]="['/trabalhe-conosco']" routerLinkActive="active">
+                    Trabalhe conosco
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" [routerLink]="['/contato']" routerLinkActive="active">Contato</a>
+            </li>
+        </ul>
+    </div>
+</nav>

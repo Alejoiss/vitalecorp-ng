@@ -1,0 +1,30 @@
+.sub-navbar {
+    text-align: right;
+    padding: 4px 25px;
+    font-size: 13px;
+    background-color: #efefef;
+
+    span {
+        color: #757575;
+        margin-right: 10px;
+    }
+
+    img {
+        width: 20px;
+        margin: 0 3px;
+        cursor: pointer;
+
+    }
+}
+
+.nav-item {
+    margin: 0 8px;
+
+    a {
+        font-weight: bold;
+    }
+}
+
+.img-logo {
+    width: 280px;
+}
