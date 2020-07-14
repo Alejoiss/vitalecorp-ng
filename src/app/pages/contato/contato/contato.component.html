@@ -1,1 +1,141 @@
-<p>contato works!</p>
+<header class="title-header">
+    <div class="back-image"></div>
+    <div class="container">
+        <h1>
+            <span>Entre em </span>
+            <strong>Contato</strong>
+        </h1>
+    </div>
+</header>
+
+<div class="container p-b-20">
+    <div class="row download-description">
+        <div class="col-12">
+            <h2>
+                Estamos sempre a sua disposição!
+            </h2>
+            <p>Possui alguma dúvida? Podemos lhe ajudar em alguma coisa?</p>
+            <p>Não hesite! Estamos sempre a postos para pode lhe ajudar em tudo o que você precisa.
+            </p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <form [formGroup]="form">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Nome completo</label>
+                            <input type="text" class="form-control" placeholder="João da Silva" id="name"
+                                formControlName="nome">
+                            <ul class="error" *ngIf="f.nome.invalid && (f.nome.touched || f.nome.dirty)">
+                                <li>Este campo é obrigatório.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Telefone</label>
+                            <input type="text" class="form-control" placeholder="(xx) xxxxx-xxxx" id="telefone"
+                                [mask]="maskTelefone" formControlName="telefone" (keyup)="setTelefoneValue()">
+                            <ul class="error" *ngIf="f.telefone.invalid && (f.telefone.touched || f.telefone.dirty)">
+                                <li *ngIf="f.telefone.errors.required">Este campo é obrigatório.</li>
+                                <li *ngIf="f.telefone.errors.mask">Informe um telefone válido.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>E-mail</label>
+                            <input type="text" class="form-control" placeholder="seu@email.com.br" id="email"
+                                formControlName="email">
+                            <ul class="error" *ngIf="f.email.invalid && (f.email.touched || f.email.dirty)">
+                                <li *ngIf="f.email.errors.required">Este campo é obrigatório.</li>
+                                <li *ngIf="f.email.errors.email">Informe um e-mail válido.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Estado</label>
+                            <input type="text" class="form-control" placeholder="Seu estado" id="estado"
+                                formControlName="estado">
+                            <ul class="error" *ngIf="f.estado.invalid && (f.estado.touched || f.estado.dirty)">
+                                <li>Este campo é obrigatório.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Cidade</label>
+                            <input type="text" class="form-control" placeholder="Sua cidade" id="cidade"
+                                formControlName="cidade">
+                            <ul class="error" *ngIf="f.cidade.invalid && (f.cidade.touched || f.cidade.dirty)">
+                                <li>Este campo é obrigatório.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-10">
+                        <div class="form-group">
+                            <label for="message">Mensagem</label>
+                            <textarea rows="5" class="form-control" placeholder="Mensagem" id="message"
+                                formControlName="mensagem"></textarea>
+                            <ul class="error" *ngIf="f.mensagem.invalid && (f.mensagem.touched || f.mensagem.dirty)">
+                                <li>Este campo é obrigatório.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group btn-send">
+                            <button type="button" class="btn btn-outline-dark">Enviar mensagem</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="bg-gray">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="col-md-4 text-center">
+                        <div>
+                            <h3>Telefones</h3>
+                            <a href="tel:+556634989460">+55 66 3498 9460</a><br>
+                            <a href="tel:+556634989450">+55 66 3498 9450</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div>
+                            <h3>Endereço</h3>
+                            <span>Rua Oliverio Porta, 2880</span><br>
+                            <span>Sala 2 - Primavera II</span><br>
+                            <span>78850-000 - Primavera do Leste - MT</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div>
+                            <h3>E-mail</h3>
+                            <a href="mailto:sac@vitalecorp.com.br">sac@vitalecorp.com.br</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 p-t-20 p-b-20">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3844.073802596898!2d-54.29563168572708!3d-15.534173820745332!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x937726798b2b348b%3A0xed69b41bb3815b!2sR.%20Oliv%C3%A9rio%20Porta%2C%202880%20-%20Novo%20Horizonte%2C%20Primavera%20do%20Leste%20-%20MT%2C%2078850-000!5e0!3m2!1spt-BR!2sbr!4v1594695808276!5m2!1spt-BR!2sbr"
+                    width="100%" height="300" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false"
+                    tabindex="0"></iframe>
+            </div>
+        </div>
+    </div>
+</div>

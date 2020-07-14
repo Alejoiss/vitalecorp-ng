@@ -1,14 +1,21 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
+import { IConfig, NgxMaskModule } from 'ngx-mask';
 
 import { ContatoRoutingModule } from './contato-routing.module';
 import { ContatoComponent } from './contato/contato.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+
+export let options: Partial<IConfig> | (() => Partial<IConfig>);
 
 
 @NgModule({
     imports: [
         CommonModule,
-        ContatoRoutingModule
+        ContatoRoutingModule,
+        NgxMaskModule.forRoot(options),
+        FormsModule,
+        ReactiveFormsModule,
     ],
     declarations: [ContatoComponent]
 })
