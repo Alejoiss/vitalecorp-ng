@@ -1,6 +1,8 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
+import { Contato } from 'src/app/models/contato';
+import { ContatoService } from 'src/app/services/contato/contato.service';
 
 @Component({
     selector: 'app-contato',
@@ -17,7 +19,8 @@ export class ContatoComponent implements OnInit {
 
     constructor(
         private formBuilder: FormBuilder,
-        private toastr: ToastrService
+        private toastr: ToastrService,
+        private contatoService: ContatoService
     ) { }
 
     ngOnInit() {
@@ -43,13 +46,27 @@ export class ContatoComponent implements OnInit {
         } else {
             this.maskTelefone = '(00) 0000-00009';
         }
-
-        console.log(this.f.telefone);
     }
 
     send() {
         if (this.form.valid && !this.sending) {
             this.sending = true;
+            let contato = new Contato();
+            contato = this.form.getRawValue();
+            this.contatoService.enviaEmail(contato)
+                .subscribe(() => {
+                    this.sending = false;
+                    this.form.reset();
+                    this.toastr.success('Mensagem enviada com sucesso! Aguarde, entraremos em contato o mais rápido possível.');
+                }, () => {
+                    this.sending = false;
+                    this.form.reset();
+                    this.toastr.error('Houve um problema ao enviar sua mensagem. Tente novamente mais tarde.');
+                });
+        } else {
+            Object.values(this.form.controls).forEach(control => {
+                control.markAsDirty();
+            });
         }
     }
 }

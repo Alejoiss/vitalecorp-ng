@@ -1,1 +1,166 @@
-<p>trabalhe-conosco works!</p>
+<header class="title-header">
+    <div class="back-image"></div>
+    <div class="container">
+        <h1>
+            <span>Trabalhe </span>
+            <strong>Conosco</strong>
+        </h1>
+    </div>
+</header>
+
+<app-loader title="Carregando informações" *ngIf="loading"></app-loader>
+
+<div class="container p-b-20" *ngIf="!loading">
+    <div class="row download-description">
+        <div class="col-12">
+            <h2>
+                Venha crescer com a gente!
+            </h2>
+            <p>Quer fazer parte de um time que está sempre evoluindo e presente no cenário nacional?</p>
+            <p *ngIf="vagas.length">Aqui na <b>VitaleCorp Agroscience</b> você encontra um ambiente profissional
+                que pode te proporcionar tudo isso e muito mais. Então, escolha a sua vaga e preencha algumas
+                informações suas para que possamos entrar em contato.</p>
+
+            <p *ngIf="!vagas.length">Estamos sempre em busca de novos profissionais que possam estar evoluindo com a
+                gente, mas no momento, não possuímos nenhuma vaga em aberto. Mas não fique triste, mesmo assim você
+                ainda pode preencher seus dados e participar do nosso banco de talentos.</p>
+        </div>
+    </div>
+
+    <div *ngIf="passo === 1">
+        <div class="row">
+            <div class="col-md-12">
+                <p>Primeiro, precisamos que você selecione a qual vaga você quer se candidatar.</p>
+
+                <div class="accordion" [class.selecionada]="vaga.selecionada" [id]="'acordion'+vaga.id_vaga"
+                    *ngFor="let vaga of vagas">
+                    <div class="card">
+                        <div class="card-header" [id]="'vaga'+vaga.id_vaga">
+                            <h2 class="mb-0">
+                                <button class="btn btn-link collapsed" type="button" data-toggle="collapse"
+                                    [attr.data-target]="'#collapse'+vaga.id_vaga" aria-expanded="true"
+                                    [attr.aria-controls]="'collapse'+vaga.id_vaga">
+                                    <i class="fas fa-chevron-down"></i>
+                                    {{ vaga.nome }}
+                                </button>
+                                <button class="btn btn-link pull-right" type="button" (click)="toggleVaga(vaga)">
+                                    <input type="checkbox" [checked]="vaga.selecionada">
+                                    Selecionar esta vaga
+                                </button>
+                            </h2>
+                        </div>
+
+                        <div [id]="'collapse'+vaga.id_vaga" class="collapse body"
+                            [attr.aria-labelledby]="'vaga'+vaga.id_vaga" [attr.data-parent]="'#acordion'+vaga.id_vaga">
+                            <div class="card-body" [innerHTML]="getVagaDescricao(vaga.descricao)"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vaga-nao-encontrada" [class.selecionada]="vagaNaoEncontrada"
+                    *ngIf="!quantidadeVagasSelecionadas" (click)="toggleVagaNaoEncontrada()">
+                    <b>Não encontrei a vaga que eu queria.</b> Não tem problema! Você ainda pode se cadastrar em nossa
+                    base de talentos. Clique aqui para continuar.
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 text-right">
+                <button class="btn btn-secondary" (click)="proximoPasso()">Avançar</button>
+            </div>
+        </div>
+    </div>
+
+    <form [formGroup]="form" *ngIf="passo === 2">
+        <p>Por último, precisamos que você preencha seus dados e capriche no currículo.</p>
+        <div class="row" *ngIf="quantidadeVagasSelecionadas">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label for="vaga">Vaga<span *ngIf="quantidadeVagasSelecionadas > 1">s</span>
+                        selecionada<span *ngIf="quantidadeVagasSelecionadas > 1">s</span>:</label>
+                    <div>
+                        <ul *ngFor="let vaga of vagas">
+                            <li *ngIf="vaga.selecionada">
+                                <strong>{{ vaga.nome }}</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Nome completo</label>
+                    <input type="text" class="form-control" placeholder="João da Silva" id="name"
+                        formControlName="nome">
+                    <ul class="error" *ngIf="f.nome.invalid && (f.nome.touched || f.nome.dirty)">
+                        <li>Este campo é obrigatório.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Telefone</label>
+                    <input type="text" class="form-control" placeholder="(xx) xxxxx-xxxx" id="telefone"
+                        [mask]="maskTelefone" formControlName="telefone" (keyup)="setTelefoneValue()">
+                    <ul class="error" *ngIf="f.telefone.invalid && (f.telefone.touched || f.telefone.dirty)">
+                        <li *ngIf="f.telefone.errors.required">Este campo é obrigatório.</li>
+                        <li *ngIf="f.telefone.errors.mask">Informe um telefone válido.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>E-mail</label>
+                    <input type="text" class="form-control" placeholder="seu@email.com.br" id="email"
+                        formControlName="email">
+                    <ul class="error" *ngIf="f.email.invalid && (f.email.touched || f.email.dirty)">
+                        <li *ngIf="f.email.errors.required">Este campo é obrigatório.</li>
+                        <li *ngIf="f.email.errors.email">Informe um e-mail válido.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6" *ngIf="vagaNaoEncontrada">
+                <div class="form-group">
+                    <label>Área de interesse</label>
+                    <input type="text" class="form-control" placeholder="Ex.: representante comercial" id="area_interesse"
+                        formControlName="area_interesse" maxlength="255">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label>Currículo</label>
+                    <div class="documentoContainer" (click)="clickInput()" appDragDrop
+                        (fileDropped)="enviaArquivo($event)">
+                        <input type="file" hidden accept=".pdf,.doc,.docx,.odt" #fileInput
+                            (change)="enviaArquivo($event.target.files)">
+                        <span class="dica" *ngIf="!arquivo">Arraste seus arquivos no formato DOCX, DOC, ODT ou PDF aqui
+                            ou clique para procurá-los no seu computador.</span>
+                        <span class="arquivo" *ngIf="arquivo">
+                            <i class="far fa-file-alt"></i> {{ arquivo.name }}
+                        </span>
+                    </div>
+                    <ul class="error"
+                        *ngIf="f.arquivo_curriculo.invalid && (f.arquivo_curriculo.touched || f.arquivo_curriculo.dirty)">
+                        <li>Currículo é obrigatório.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col text-right">
+                <button type="button" class="btn btn-link" (click)="passoAnterior()">Voltar</button>
+                <button type="button" class="btn btn-secondary" (click)="salvar()">
+                    <span *ngIf="!sending">Candidatar-se</span>
+                    <i class="fas fa-spinner fa-pulse" *ngIf="sending"></i>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

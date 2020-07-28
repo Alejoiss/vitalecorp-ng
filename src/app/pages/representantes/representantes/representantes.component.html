@@ -30,14 +30,14 @@
                         <p>
                             <strong>{{ representante.nome }}</strong><br>
                             Cidade: {{ representante.nomecidade }} | Telefone: <a
-                                href="tel:+55 {{representante.telefone}}">{{ representante.telefone}}</a>
+                                href="tel:+55 {{representante.telefone}}">{{ telefone(representante.telefone) | mask:'(99) 99999-9999'}}</a>
                         </p>
                     </div>
                 </div>
                 <div *ngIf="!representantesSelecionados.length">
                     <p>
                         Infelizmente, ainda não possuímos representantes neste estado. Por favor, entre em contato com nossa
-                        matriz através do nosso telefone <a href="tel: +55 6634989460">+55 66 3498 9460</a> ou de nosso
+                        matriz através do nosso telefone <a href="tel: +55 6634989460">(66) 3498-9460</a> ou de nosso
                         e-mail <a href="mailto:vitalecorp@vitalecorp.com.br">vitalecorp@vitalecorp.com.br</a>
                     </p>
                 </div>

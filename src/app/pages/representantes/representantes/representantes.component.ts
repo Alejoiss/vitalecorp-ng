@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Representante } from 'src/app/model/representante';
+import { Representante } from 'src/app/models/representante';
 import { RepresentanteService } from 'src/app/services/representante/representante.service';
 
 @Component({
@@ -62,6 +62,10 @@ export class RepresentantesComponent implements OnInit {
 
     estadoTemRepresentante(estados) {
         estados.filter((e: any) => this.estados.push(e.sigla));
+    }
+
+    telefone(telefone) {
+        return telefone.replace(/\ /g, '');
     }
 
     abrirEstado(uf) {

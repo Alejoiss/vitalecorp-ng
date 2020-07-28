@@ -12,9 +12,7 @@ import { ToastrModule } from 'ngx-toastr';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { FooterComponent } from './components/footer/footer.component';
-import { ModalRepresentanteComponent } from './components/modal-representante/modal-representante.component';
-import { NavbarComponent } from './components/navbar/navbar.component';
+import { ComponentsModule } from './components/components.module';
 
 export let options: Partial<IConfig> | (() => Partial<IConfig>);
 registerLocaleData(localeBr, 'pt');
@@ -22,9 +20,6 @@ registerLocaleData(localeBr, 'pt');
 @NgModule({
     declarations: [
         AppComponent,
-        NavbarComponent,
-        FooterComponent,
-        ModalRepresentanteComponent,
     ],
     imports: [
         BrowserModule,
@@ -34,14 +29,12 @@ registerLocaleData(localeBr, 'pt');
         ModalModule.forRoot(),
         CarouselModule.forRoot(),
         ToastrModule.forRoot(),
-        BrowserAnimationsModule
+        BrowserAnimationsModule,
+        ComponentsModule
     ],
     providers: [
         { provide: LOCALE_ID, useValue: 'pt' }
     ],
     bootstrap: [AppComponent],
-    entryComponents: [
-        ModalRepresentanteComponent
-    ]
 })
 export class AppModule { }

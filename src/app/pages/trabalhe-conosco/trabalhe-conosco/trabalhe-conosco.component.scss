@@ -1,0 +1,110 @@
+.title-header {
+    background: url("/assets/images/headers/trabalhe-conosco.jpg") no-repeat scroll center 80%;
+}
+
+select {
+    padding: 0.375rem 0.75rem !important;
+}
+
+.vaga-descricao {
+    background: #f8f8f8;
+    padding: 20px;
+}
+
+.documentoContainer {
+    width: 100%;
+    margin: 10px auto;
+    border: 1px dashed #777;
+    border-radius: 4px;
+    color: #444;
+    padding: 18px 10px;
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+
+    &.dragover {
+        background-color: #fff;
+        box-shadow: 0 0 2px 1px #fad14b;
+        border-style: solid;
+        background: repeating-linear-gradient(45deg, #f9f9f9, #f9f9f9 5px, #fff 5px, #fff 20px);
+    }
+}
+
+.accordion {
+    button:active, button:focus {
+        outline: none !important;
+        box-shadow: none !important;
+        text-decoration: none;
+    }
+
+    .card {
+        border-style: dotted;
+        margin-bottom: 10px;
+        border-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .card-header {
+        background-color: #fff;
+        padding: 5px;
+        transition: all .4s ease;
+
+        button {
+            transition: all .4s ease;
+            color: #333;
+
+            i {
+                transition: all .4s ease;
+                transform: rotate(0deg);
+            }
+
+            &.collapsed {
+                i {
+                    transform: rotate(-90deg);
+                }
+            }
+        }
+    }
+
+    .body {
+        transition: all .4s ease;
+        background-color: #f8f8f8;
+    }
+
+    &.selecionada {
+        .card-header {
+            background-color: #C8E6C9;
+        }
+
+        button {
+            color: #114c14 !important;
+        }
+
+        .body {
+            background-color: #f1fff1;
+        }
+    }
+}
+
+.form-group {
+    margin-bottom: 2rem;
+}
+
+.vaga-nao-encontrada {
+    transition: all .4s ease;
+    position: relative;
+    word-wrap: break-word;
+    background-color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    border-radius: 0.25rem;
+    background-color: #fff;
+    padding: 15px 20px;
+    transition: all 0.4s ease;
+    border-style: dotted;
+    margin-bottom: 10px;
+    cursor: pointer;
+
+    &.selecionada {
+        background-color: #ffcdd2;
+        color: #c62828;
+    }
+}

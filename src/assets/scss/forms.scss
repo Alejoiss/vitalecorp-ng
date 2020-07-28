@@ -7,3 +7,23 @@ form {
         resize: none;
     }
 }
+
+ul.error {
+    list-style-type: none;
+    padding-left: 10px;
+    color: #ff0000;
+    position: absolute;
+    animation: fadeInError .3s ease forwards;
+}
+
+@keyframes fadeInError {
+    from {
+        opacity: 0;
+        bottom: 0;
+    }
+
+    to {
+        opacity: 1;
+        bottom: -10px;
+    }
+}

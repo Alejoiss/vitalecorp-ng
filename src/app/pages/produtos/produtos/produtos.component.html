@@ -1,1 +1,43 @@
-<p>produtos works!</p>
+<header class="title-header">
+    <div class="back-image"></div>
+    <div class="container">
+        <h1>
+            <span>Nossos </span>
+            <strong>Produtos</strong>
+        </h1>
+    </div>
+</header>
+
+<app-loader title="Carregando produtos" *ngIf="loading"></app-loader>
+
+<div class="container p-b-20" *ngIf="!loading">
+    <div class="row">
+        <div class="col-9">
+            <h2>
+                {{ title }}
+            </h2>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <input type="search" #pesquisa placeholder="Encontrar produto" class="form-control"
+                    (input)="filtrarProdutos(pesquisa.value)">
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-3 produto-item" *ngFor="let produto of produtosFiltrados">
+            <a [routerLink]="['/produtos/' + produto.id_produto + '/' + produtoAmigavel(produto.nome)]">
+                <div class="produto-container">
+                    <img *ngIf="produto.imagem" [src]="imagemProduto(produto.imagem)" [alt]="produto.nome"
+                        class="imagem-produto">
+                    <img *ngIf="!produto.imagem" src="assets/images/product.png" [alt]="produto.nome"
+                        class="imagem-produto">
+                    <div class="text-center titulo">
+                        {{ produto.nome }}
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>

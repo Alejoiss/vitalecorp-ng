@@ -19,25 +19,25 @@
                 <a class="nav-link" [routerLink]="['/sobre']" routerLinkActive="active">Sobre nós</a>
             </li>
             <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown"aria-haspopup="true" aria-expanded="false">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">
                     Produtos
                 </a>
                 <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                     <a class="dropdown-item" [routerLink]="['/produtos/produtos-especiais']"
-                        routerLinkActive="active">Produtos especiais</a>
+                        [class.active]="active === 'especiais'">Produtos especiais</a>
                     <a class="dropdown-item" [routerLink]="['/produtos/corretores-de-carencia']"
-                        routerLinkActive="active">Corretores de carência</a>
+                        [class.active]="active === 'corretores'">Corretores de carência</a>
                     <a class="dropdown-item" [routerLink]="['/produtos/inoculantes']"
-                        routerLinkActive="active">Inoculantes</a>
+                        [class.active]="active === 'inoculantes'">Inoculantes</a>
                     <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" [routerLink]="['/produtos']" routerLinkActive="active">
+                    <a class="dropdown-item" [routerLink]="['/produtos']" [class.active]="active === 'produtos'">
                         Todos os produtos
                     </a>
                 </div>
             </li>
             <li class="nav-item">
-                <a class="nav-link" [routerLink]="['/representantes']"
-                    routerLinkActive="active">Representantes</a>
+                <a class="nav-link" [routerLink]="['/representantes']" routerLinkActive="active">Representantes</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" [routerLink]="['/downloads']" routerLinkActive="active">Downloads</a>
