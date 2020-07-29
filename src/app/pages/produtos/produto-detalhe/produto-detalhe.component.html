@@ -9,3 +9,71 @@
 </header>
 
 <app-loader title="Carregando produtos" *ngIf="loading"></app-loader>
+
+<div class="container p-b-20" *ngIf="!loading">
+    <div class="row">
+        <div class="col-2">
+            <img *ngIf="imagens[0].id_imagem" [src]="imagemProduto(imagens[0].id_imagem)" [alt]="produto.nome"
+                class="imagem-produto">
+        </div>
+        <div class="col-10">
+            <h2>
+                {{ produto.nome }}
+            </h2>
+
+            <p>
+                {{ produto.descricao }}
+            </p>
+
+            <div class="row">
+                <div class="col-12">
+                    <h3>Informações técnicas</h3>
+
+                    <p>
+                        <strong>Aplicação: </strong>
+                        <span>{{ produto.aplicacao }}</span>
+                    </p>
+
+                    <p>
+                        <strong>Embalagem: </strong>
+                        <span>{{ produto.embalagem }}</span>
+                    </p>
+
+                    <p>
+                        <strong>Culturas e dosagens: </strong>
+                    </p>
+
+                    <div class="row">
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <table id="tableGarantia" class="table table-hover table-striped">
+                                <caption>Garantias</caption>
+                                <thead>
+                                    <tr>
+                                        <th>Composição Garantida</th>
+                                        <th class="text-right">p/p</th>
+                                        <th class="text-right">g/l</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let garantia of garantias">
+                                        <td>{{ garantia.composicao }}</td>
+                                        <td class="text-right">{{ garantia.pp }}</td>
+                                        <td class="text-right">{{ garantia.gl }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="col-6">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

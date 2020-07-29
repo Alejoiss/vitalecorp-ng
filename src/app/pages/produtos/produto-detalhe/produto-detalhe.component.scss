@@ -1,3 +1,65 @@
 .title-header {
     background: url("/assets/images/headers/produtos.jpg") no-repeat scroll center center;
 }
+
+.imagem-produto {
+    max-width: 100%;
+    border-radius: 5000px;
+    overflow: hidden;
+    border: 5px solid #ccc;
+}
+
+h2 {
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 20px;
+}
+
+td,
+th {
+    padding: 8px;
+    line-height: 1.42857143;
+    vertical-align: top;
+    border-top: 1px solid #ddd;
+    color: white;
+    transform: skew(-13deg);
+}
+
+tr {
+    background-color: transparent !important;
+}
+
+td {
+    color: #333;
+}
+
+caption {
+    caption-side: top;
+    font-weight: bold;
+    color: #333;
+}
+
+#tableGarantia {
+    thead th:nth-child(3) {
+        background-color: #353535;
+    }
+
+    thead th:nth-child(2) {
+        background-color: #545454;
+    }
+
+    thead th:nth-child(1) {
+        background-color: #6d6d6d;
+    }
+
+    tbody td:nth-child(3) {
+        background-color: #f1f1f1;
+    }
+
+    tbody td:nth-child(2) {
+        background-color: #f8f8f8;
+    }
+
+    tbody td:nth-child(1) {
+        background-color: #fefefe;
+    }
+}
