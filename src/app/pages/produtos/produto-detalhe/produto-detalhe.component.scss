@@ -63,3 +63,79 @@ caption {
         background-color: #fefefe;
     }
 }
+
+.margin-ajuste {
+    margin-bottom: 10px;
+    margin-top: 13px;
+}
+
+.card.card-default {
+    border: none;
+}
+
+.card-heading {
+    a {
+        color: white !important;
+        font-size: 16px;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    padding: 10px 15px;
+    border-bottom: 1px solid transparent;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    transform: skew(-13deg);
+    background-color: #333 !important;
+    margin: 1px;
+}
+
+.card-body ul {
+    padding-left: 0;
+    margin: 0;
+    list-style-position: inside;
+}
+
+h4 {
+    margin-bottom: 0;
+}
+
+h4.card-title a.collapsed:before {
+    content: "+";
+    margin-right: 0;
+}
+
+h4.card-title a:before {
+    content: "-";
+    margin-right: 2px;
+}
+
+.produto-item-relacionado {
+    padding: 0px 10px;
+
+    a {
+        color: #333;
+        text-decoration: none;
+    }
+
+    .produto-container {
+        cursor: pointer;
+        padding: 10px;
+        text-align: center;
+        transition: all 0.4s ease;
+
+        .imagem-produto-relacionado {
+            max-width: 100%;
+            border-radius: none;
+            border: none;
+        }
+
+        .titulo {
+            margin-top: 10px;
+        }
+
+        &:hover {
+            background-color: #f2f2f2;
+            box-shadow: 0 0 5px 1px #ccc;
+        }
+    }
+}

@@ -10,11 +10,12 @@
 
 <app-loader title="Carregando produtos" *ngIf="loading"></app-loader>
 
-<div class="container p-b-20" *ngIf="!loading">
+<div class="container p-b-20" *ngIf="!loading" id="topo">
     <div class="row">
         <div class="col-2">
-            <img *ngIf="imagens[0].id_imagem" [src]="imagemProduto(imagens[0].id_imagem)" [alt]="produto.nome"
+            <img *ngIf="imagens[0]" [src]="imagemProduto(imagens[0].id_imagem)" [alt]="produto.nome"
                 class="imagem-produto">
+            <img *ngIf="!imagens[0]" src="assets/images/product.png" [alt]="produto.nome" class="imagem-produto">
         </div>
         <div class="col-10">
             <h2>
@@ -29,25 +30,17 @@
                 <div class="col-12">
                     <h3>Informações técnicas</h3>
 
-                    <p>
+                    <p *ngIf="produto.aplicacao">
                         <strong>Aplicação: </strong>
                         <span>{{ produto.aplicacao }}</span>
                     </p>
 
-                    <p>
+                    <p *ngIf="produto.embalagem">
                         <strong>Embalagem: </strong>
                         <span>{{ produto.embalagem }}</span>
                     </p>
 
-                    <p>
-                        <strong>Culturas e dosagens: </strong>
-                    </p>
-
-                    <div class="row">
-
-                    </div>
-
-                    <div class="row">
+                    <div class="row" *ngIf="garantias.length">
                         <div class="col-6">
                             <table id="tableGarantia" class="table table-hover table-striped">
                                 <caption>Garantias</caption>
@@ -61,16 +54,105 @@
                                 <tbody>
                                     <tr *ngFor="let garantia of garantias">
                                         <td>{{ garantia.composicao }}</td>
-                                        <td class="text-right">{{ garantia.pp }}</td>
-                                        <td class="text-right">{{ garantia.gl }}</td>
+                                        <td class="text-right">{{ garantia.pp || 0 }}</td>
+                                        <td class="text-right">{{ garantia.gl || 0 }}</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
 
-                        <div class="col-6">
+                        <div class="col-6" *ngIf="culturas.length">
+                            <p class="margin-ajuste">
+                                <strong>Dosagens e culturas </strong>
+                            </p>
 
+                            <div id="accordion">
+                                <div class="card card-default" [id]="'content' + cultura.id_cultura"
+                                    *ngFor="let cultura of culturas">
+                                    <div class="card-heading" [id]="'vaga' + cultura.id_cultura">
+                                        <h4 class="card-title">
+                                            <a class="collapsed" data-toggle="collapse"
+                                                [attr.data-target]="'#collapse' + cultura.id_cultura"
+                                                aria-expanded="true"
+                                                [attr.aria-controls]="'collapse' + cultura.id_cultura">
+                                                {{ cultura.nome }}
+                                            </a>
+                                        </h4>
+                                    </div>
+
+                                    <div [id]="'collapse' + cultura.id_cultura" class="collapse body"
+                                        [attr.aria-labelledby]="'vaga' + cultura.id_cultura" data-parent="#accordion">
+                                        <div class="card-body">
+                                            <ul>
+                                                <li *ngIf="cultura.dosesha">
+                                                    <strong>Doses / há:
+                                                    </strong>{{ cultura.dosesha }}
+                                                </li>
+                                                <li *ngIf="cultura.kg100l">
+                                                    <strong>Doses kg / 100 litros de água:
+                                                    </strong>{{ cultura.kg100l }}
+                                                </li>
+                                                <li *ngIf="cultura.lha">
+                                                    <strong>Doses L / há: </strong>{{ cultura.lha }}
+                                                </li>
+                                                <li *ngIf="cultura.lts100lts">
+                                                    <strong>Doses lts / 100 lts de água:
+                                                    </strong>{{ cultura.lts100lts }}
+                                                </li>
+                                                <li *ngIf="cultura.mlha">
+                                                    <strong>Doses ml / há:
+                                                    </strong>{{ cultura.mlha }}
+                                                </li>
+                                                <li *ngIf="cultura.mlhaplantio">
+                                                    <strong>Doses ml / há no sulco de
+                                                        plantio: </strong>{{ cultura.mlhaplantio }}
+                                                </li>
+                                                <li *ngIf="cultura.mlhafoliar">
+                                                    <strong>Doses ml / há via foliar:
+                                                    </strong>{{ cultura.mlhafoliar }}
+                                                </li>
+                                                <li *ngIf="cultura.doses100l">
+                                                    <strong>Doses para cada 100 L de água:
+                                                    </strong>{{ cultura.doses100l }}
+                                                </li>
+                                                <li *ngIf="cultura.kgha">
+                                                    <strong>Kg / há: </strong>{{ cultura.kgha }}
+                                                </li>
+                                                <li *ngIf="cultura.ltsha">
+                                                    <strong>lts / há: </strong>{{ cultura.ltsha }}
+                                                </li>
+                                                <li *ngIf="cultura.epoca">
+                                                    <strong>Época de aplicação: </strong>{{ cultura.epoca }}
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" *ngIf="relacionados.length">
+                <div class="col-12">
+                    <h3>Outros produtos desta categoria</h3>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-md-2 produto-item-relacionado" *ngFor="let produto of relacionados"
+                        [hidden]="produto.id_produto == idProduto">
+                        <a [routerLink]="['/produtos/' + produto.id_produto + '/' + produtoAmigavel(produto.nome)]">
+                            <div class="produto-container">
+                                <img *ngIf="produto.imagem" [src]="imagemProduto(produto.imagem)" [alt]="produto.nome"
+                                    class="imagem-produto-relacionado">
+                                <img *ngIf="!produto.imagem" src="assets/images/product.png" [alt]="produto.nome"
+                                    class="imagem-produto-relacionado">
+                                <div class="text-center titulo">
+                                    {{ produto.nome }}
+                                </div>
+                            </div>
+                        </a>
                     </div>
                 </div>
             </div>
