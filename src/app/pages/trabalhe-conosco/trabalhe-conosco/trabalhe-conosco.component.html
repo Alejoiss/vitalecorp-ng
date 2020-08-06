@@ -73,7 +73,7 @@
     </div>
 
     <form [formGroup]="form" *ngIf="passo === 2">
-        <p>Por último, precisamos que você preencha seus dados e capriche no currículo.</p>
+        <p *ngIf="vagas.length">Por último, precisamos que você preencha seus dados e capriche no currículo.</p>
         <div class="row" *ngIf="quantidadeVagasSelecionadas">
             <div class="col-md-12">
                 <div class="form-group">

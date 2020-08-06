@@ -8,7 +8,7 @@ import { DragDropDirective } from 'src/app/directives/drag-drop.directive';
 import { TrabalheConoscoRoutingModule } from './trabalhe-conosco-routing.module';
 import { TrabalheConoscoComponent } from './trabalhe-conosco/trabalhe-conosco.component';
 
-export let options: Partial<IConfig> | (() => Partial<IConfig>);
+export let options: Partial<IConfig> | (() => Partial<IConfig>) = {};
 
 
 @NgModule({

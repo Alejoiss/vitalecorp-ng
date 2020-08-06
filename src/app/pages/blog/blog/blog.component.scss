@@ -1,0 +1,17 @@
+.title-header {
+    background: url("/assets/images/headers/blog.jpg") no-repeat scroll center 60%;
+}
+
+a {
+    color: #333;
+    text-decoration: none;
+}
+
+.card {
+    cursor: pointer;
+    transition: all .4s ease;
+
+    &:hover {
+        box-shadow: 0 0 5px 1px #ccc;
+    }
+}

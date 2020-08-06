@@ -22,6 +22,10 @@ const routes: Routes = [
         component: ProdutosComponent
     },
     {
+        path: ':id',
+        component: ProdutoDetalheComponent
+    },
+    {
         path: ':id/:nome',
         component: ProdutoDetalheComponent
     }

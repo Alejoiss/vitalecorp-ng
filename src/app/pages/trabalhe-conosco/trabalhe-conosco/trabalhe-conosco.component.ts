@@ -44,6 +44,9 @@ export class TrabalheConoscoComponent implements OnInit {
         this.vagaService.getVagas()
             .subscribe(response => {
                 this.vagas = response;
+                if (!this.vagas.length) {
+                    this.proximoPasso();
+                }
                 this.loading = false;
             });
     }
@@ -114,7 +117,7 @@ export class TrabalheConoscoComponent implements OnInit {
     }
 
     proximoPasso() {
-        if (this.quantidadeVagasSelecionadas || this.vagaNaoEncontrada) {
+        if (this.quantidadeVagasSelecionadas || this.vagaNaoEncontrada || !this.vagas.length) {
             this.passo = 2;
         } else {
             this.toastrService.warning('Você deve selecionar ao menos umas das opções de vagas disponíveis');

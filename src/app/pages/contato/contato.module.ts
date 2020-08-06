@@ -6,7 +6,7 @@ import { ContatoRoutingModule } from './contato-routing.module';
 import { ContatoComponent } from './contato/contato.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
-export let options: Partial<IConfig> | (() => Partial<IConfig>);
+export let options: Partial<IConfig> | (() => Partial<IConfig>) = {};
 
 
 @NgModule({

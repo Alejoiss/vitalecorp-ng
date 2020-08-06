@@ -1,1 +1,46 @@
-<p>blog works!</p>
+<header class="title-header">
+    <div class="back-image"></div>
+    <div class="container">
+        <h1>
+            <span>Acompanhe nosso</span>
+            <strong>Blog</strong>
+        </h1>
+    </div>
+</header>
+
+<div class="container">
+    <div class="row">
+        <div class="col-9">
+            <h2 class="mb-4">Fique por dentro das nossas novidades</h2>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <input type="search" #pesquisa placeholder="Pesquisar por notícia" class="form-control"
+                    (input)="filtrarArtigos(pesquisa.value)">
+            </div>
+        </div>
+    </div>
+    <app-loader title="Carregando notícias" *ngIf="loading"></app-loader>
+    <div class="row" *ngIf="!loading">
+        <div class="col-12">
+            <div class="card-columns">
+                <a *ngFor="let artigo of artigos" [routerLink]="['/blog/', artigo.id_artigo, artigoAmigavel(artigo.titulo)]">
+                    <div class="card" [title]="artigo.titulo">
+                        <img [src]="imagemArtigo(artigo.imagens[0].id_imagem)" class="card-img-top" [alt]="artigo.titulo">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ artigo.titulo }}</h5>
+                            <p class="card-text">{{ scapeText(artigo.conteudo) }}</p>
+                            <p class="card-text"><small
+                                    class="text-muted">{{ artigo.data_cadastro | date:'dd/MM/yyyy'}}</small></p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="loadingMore">
+        <div class="col-md-12">
+            <h3 class="text-muted text-center pt-3 pb-3">Carregando mais notícias <i class="fas fa-spinner fa-pulse"></i></h3>
+        </div>
+    </div>
+</div>

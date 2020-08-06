@@ -5,7 +5,7 @@ import { RepresentantesRoutingModule } from './representantes-routing.module';
 import { RepresentantesComponent } from './representantes/representantes.component';
 import { IConfig, NgxMaskModule } from 'ngx-mask';
 
-export let options: Partial<IConfig> | (() => Partial<IConfig>);
+export let options: Partial<IConfig> | (() => Partial<IConfig>) = {};
 
 @NgModule({
     declarations: [RepresentantesComponent],
