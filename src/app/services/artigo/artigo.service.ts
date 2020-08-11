@@ -15,4 +15,8 @@ export class ArtigoService {
     getArtigos(page: number, pesquisa: string): Observable<any> {
         return this.http.get(`${environment.url}api/artigo/list?page=${page}&pesquisa=${pesquisa}`);
     }
+
+    getArtigo(id: number): Observable<any> {
+        return this.http.get(`${environment.url}api/artigo/list/${id}`);
+    }
 }

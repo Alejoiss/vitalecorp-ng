@@ -2,12 +2,12 @@ import { Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Produto } from 'src/app/models/produto';
 import { environment } from 'src/environments/environment';
+import { Artigo } from 'src/app/models/artigo';
 
 @Injectable({
     providedIn: 'root'
 })
 export class MetatagsService {
-
     constructor(
         private metaService: Meta,
         private titleService: Title
@@ -18,14 +18,29 @@ export class MetatagsService {
         this.metaService.updateTag({ property: 'og:title', content: `Vitale Corp Agroscience - ${produto.nome}` });
         this.metaService.updateTag({
             property: 'og:url',
-            content: `http://vitalecorp.com.br/produto/${produto.id_produto}/${this.produtoAmigavel(produto.nome)}`
+            content: `http://vitalecorp.com.br/produto/${produto.id_produto}/${this.nomeAmigavel(produto.nome)}`
         });
 
         this.metaService.updateTag({ property: 'og:description', content: `${produto.descricao}` });
         this.metaService.updateTag({ property: 'twitter:site',
-            content: `http://vitalecorp.com.br/produto/${produto.id_produto}/${this.produtoAmigavel(produto.nome)}` });
-        this.metaService.updateTag({ property: 'twitter:title', content: `Vitale Corp Agroscience` });
+            content: `http://vitalecorp.com.br/produto/${produto.id_produto}/${this.nomeAmigavel(produto.nome)}` });
+        this.metaService.updateTag({ property: 'twitter:title', content: `Vitale Corp Agroscience - ${produto.nome}` });
         this.metaService.updateTag({ property: 'twitter:description', content: `${produto.descricao}` });
+    }
+
+    atualizaMetatagsPorArtigo(artigo: Artigo) {
+        this.titleService.setTitle(`Vitale Corp Agroscience - ${artigo.titulo}`);
+        this.metaService.updateTag({ property: 'og:title', content: `Vitale Corp Agroscience - ${artigo.titulo}` });
+        this.metaService.updateTag({
+            property: 'og:url',
+            content: `http://vitalecorp.com.br/blog/${artigo.id_artigo}/${this.nomeAmigavel(artigo.titulo)}`
+        });
+
+        this.metaService.updateTag({ property: 'og:description', content: `${artigo.conteudo.substring(0, 240)}` });
+        this.metaService.updateTag({ property: 'twitter:site',
+            content: `http://vitalecorp.com.br/produto/${artigo.id_artigo}/${this.nomeAmigavel(artigo.titulo)}` });
+        this.metaService.updateTag({ property: 'twitter:title', content: `Vitale Corp Agroscience - ${artigo.titulo}` });
+        this.metaService.updateTag({ property: 'twitter:description', content: `${artigo.conteudo.substring(0, 240)}` });
     }
 
     atualizaMetatagsDefault() {
@@ -53,10 +68,14 @@ export class MetatagsService {
     }
 
     imagemProduto(imagem: string) {
-        return `${environment.url}/images/site/produto/${imagem}.jpg`;
+        return `${environment.url}/images/site/produto/${imagem}_full.jpg`;
     }
 
-    produtoAmigavel(nome: string) {
+    imagemArtigo(imagem: string) {
+        return `${environment.url}/images/site/artigo/${imagem}_full.jpg`;
+    }
+
+    nomeAmigavel(nome: string) {
         return nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ /g, '-').toLowerCase();
     }
 }
