@@ -1,3 +1,8 @@
+<app-loader title="Carregando" *ngIf="!artigo"></app-loader>
+
+<div class="mt-3"></div>
+<app-breadcrumb *ngIf="artigo"></app-breadcrumb>
+
 <div class="container" *ngIf="artigo">
     <div class="row">
         <div class="col">
@@ -8,22 +13,26 @@
             <div class="mb-4">
                 <div class="row">
                     <div class="col-6">
-                        <span class="text-muted">{{ artigo.data_cadastro | date:'dd/MM/yyyy hh:mm:ss' }}</span>
+                        <span class="text-muted">{{ artigo.data_cadastro | date:'dd/MM/yyyy hh:mm' }}</span>
                     </div>
-                    <div class="col-6 text-right">
+                    <div class="col-6 text-right social-links">
                         <a class="link-compartilhamento whatsapp"
-                            href="https://api.whatsapp.com/send?text={{ montaTextoWhats() }}" target="_blank">
+                            href="https://api.whatsapp.com/send?text={{ montaTextoCompartilhamento() }}" target="_blank">
                             <i class="fab fa-whatsapp" aria-hidden="true"></i>
                         </a>
                         <a class="link-compartilhamento facebook"
                             href="https://www.facebook.com/sharer/sharer.php?u={{ linkNoticia() }}" target="_blank">
                             <i class="fab fa-facebook" aria-hidden="true"></i>
                         </a>
+                        <a class="link-compartilhamento twitter"
+                            href="https://twitter.com/intent/tweet?text={{ montaTextoCompartilhamento() }}" target="_blank">
+                            <i class="fab fa-twitter" aria-hidden="true"></i>
+                        </a>
                     </div>
                 </div>
             </div>
 
-            <div class="pl-5 pr-5">
+            <div class="pl-5 pr-5 mb-5">
                 <figure *ngIf="artigo.imagens[0]">
                     <img [src]="imagemProduto(artigo.imagens[0].id_imagem)" [alt]="artigo.titulo">
                 </figure>

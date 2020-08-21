@@ -1,0 +1,16 @@
+<div class="breadcrumb-container">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item" [class.active]="!routes.length">
+                    <a [routerLink]="['/']" *ngIf="routes.length">Vitale Corp Agroscience</a>
+                    <span *ngIf="!routes.length">Vitale Corp Agroscience</span>
+                </li>
+                <li class="breadcrumb-item" [class.active]="routes.length === (i + 1)" *ngFor="let route of routes; let i = index;">
+                    <a [routerLink]="[route.url]" *ngIf="routes.length !== (i + 1)">{{ route.name }}</a>
+                    <span *ngIf="routes.length === (i + 1)">{{ route.name }}</span>
+                </li>
+            </ol>
+        </nav>
+    </div>
+</div>

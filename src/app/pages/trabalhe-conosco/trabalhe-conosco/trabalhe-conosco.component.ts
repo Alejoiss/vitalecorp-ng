@@ -5,6 +5,7 @@ import { Vaga } from 'src/app/models/vaga';
 import { VagaService } from 'src/app/services/vaga/vaga.service';
 import { ToastrService } from 'ngx-toastr';
 import { Candidato } from '../../../models/candidato';
+import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
 
 @Component({
     selector: 'app-trabalhe-conosco',
@@ -29,7 +30,8 @@ export class TrabalheConoscoComponent implements OnInit {
         private formBuilder: FormBuilder,
         private vagaService: VagaService,
         private domSanitizer: DomSanitizer,
-        private toastrService: ToastrService
+        private toastrService: ToastrService,
+        private breadcrumbService: BreadcrumbService
     ) { }
 
     ngOnInit() {
@@ -49,6 +51,10 @@ export class TrabalheConoscoComponent implements OnInit {
                 }
                 this.loading = false;
             });
+
+        this.breadcrumbService.addRoute([
+            { name: 'Trabalhe conosco' }
+        ]);
     }
 
     get f() {

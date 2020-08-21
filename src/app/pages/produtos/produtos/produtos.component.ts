@@ -3,6 +3,7 @@ import { ProdutosService } from 'src/app/services/produtos/produtos.service';
 import { Produto } from 'src/app/models/produto';
 import { environment } from 'src/environments/environment';
 import { Router } from '@angular/router';
+import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
 
 @Component({
     selector: 'app-produtos',
@@ -19,19 +20,36 @@ export class ProdutosComponent implements OnInit {
 
     constructor(
         private produtoService: ProdutosService,
-        private router: Router
+        public router: Router,
+        private breadcrumbService: BreadcrumbService
     ) { }
 
     ngOnInit() {
         if (this.router.url.includes('produtos-especiais')) {
             this.categoriaId = 3;
             this.title = 'Produtos especiais';
+
+            this.breadcrumbService.addRoute([
+                { name: 'Produtos especiais' }
+            ]);
         } else if (this.router.url.includes('corretores-de-carencia')) {
             this.categoriaId = 5;
             this.title = 'Corretores de carência';
+
+            this.breadcrumbService.addRoute([
+                { name: 'Corretores de carência' }
+            ]);
         } else if (this.router.url.includes('inoculantes')) {
             this.categoriaId = 6;
             this.title = 'Inoculantes';
+
+            this.breadcrumbService.addRoute([
+                { name: 'Inoculantes' }
+            ]);
+        } else {
+            this.breadcrumbService.addRoute([
+                { name: 'Todos os produtos' }
+            ]);
         }
 
         this.getProdutos();

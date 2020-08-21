@@ -1,9 +1,10 @@
-import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { NgModule } from '@angular/core';
+import { IConfig, NgxMaskModule } from 'ngx-mask';
+import { ComponentsModule } from 'src/app/components/components.module';
 
 import { RepresentantesRoutingModule } from './representantes-routing.module';
 import { RepresentantesComponent } from './representantes/representantes.component';
-import { IConfig, NgxMaskModule } from 'ngx-mask';
 
 export let options: Partial<IConfig> | (() => Partial<IConfig>) = {};
 
@@ -13,6 +14,7 @@ export let options: Partial<IConfig> | (() => Partial<IConfig>) = {};
         CommonModule,
         RepresentantesRoutingModule,
         NgxMaskModule.forRoot(options),
+        ComponentsModule
     ]
 })
 export class RepresentantesModule { }

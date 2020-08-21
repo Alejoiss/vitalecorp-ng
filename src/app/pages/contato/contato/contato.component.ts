@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { Contato } from 'src/app/models/contato';
 import { ContatoService } from 'src/app/services/contato/contato.service';
+import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
 
 @Component({
     selector: 'app-contato',
@@ -20,7 +21,8 @@ export class ContatoComponent implements OnInit {
     constructor(
         private formBuilder: FormBuilder,
         private toastr: ToastrService,
-        private contatoService: ContatoService
+        private contatoService: ContatoService,
+        private breadcrumbService: BreadcrumbService
     ) { }
 
     ngOnInit() {
@@ -32,6 +34,10 @@ export class ContatoComponent implements OnInit {
             cidade: [null, [Validators.required]],
             mensagem: [null, [Validators.required]]
         });
+
+        this.breadcrumbService.addRoute([
+            {name: 'Contato'}
+        ]);
     }
 
     get f() {

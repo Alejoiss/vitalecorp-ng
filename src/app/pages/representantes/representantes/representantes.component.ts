@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Representante } from 'src/app/models/representante';
 import { RepresentanteService } from 'src/app/services/representante/representante.service';
+import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
 
 @Component({
     selector: 'app-representantes',
@@ -46,10 +47,15 @@ export class RepresentantesComponent implements OnInit {
 
     constructor(
         private representanteService: RepresentanteService,
+        private breadcrumbService: BreadcrumbService
     ) { }
 
     ngOnInit() {
         this.getRepresentantes();
+
+        this.breadcrumbService.addRoute([
+            {name: 'Representantes'}
+        ]);
     }
 
     getRepresentantes() {

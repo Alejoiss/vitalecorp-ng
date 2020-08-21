@@ -7,13 +7,15 @@ import { FooterComponent } from './footer/footer.component';
 import { LoaderComponent } from './loader/loader.component';
 import { ModalRepresentanteComponent } from './modal-representante/modal-representante.component';
 import { NavbarComponent } from './navbar/navbar.component';
+import { BreadcrumbComponent } from './breadcrumb/breadcrumb.component';
 
 @NgModule({
     declarations: [
         FooterComponent,
         LoaderComponent,
         ModalRepresentanteComponent,
-        NavbarComponent
+        NavbarComponent,
+        BreadcrumbComponent
     ],
     imports: [
         CommonModule,
@@ -23,7 +25,8 @@ import { NavbarComponent } from './navbar/navbar.component';
     exports: [
         FooterComponent,
         LoaderComponent,
-        NavbarComponent
+        NavbarComponent,
+        BreadcrumbComponent
     ],
     entryComponents: [
         ModalRepresentanteComponent

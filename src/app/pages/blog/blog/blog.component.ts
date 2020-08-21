@@ -4,6 +4,7 @@ import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Artigo } from 'src/app/models/artigo';
 import { ArtigoService } from 'src/app/services/artigo/artigo.service';
 import { environment } from 'src/environments/environment';
+import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
 
 @Component({
     selector: 'app-blog',
@@ -25,7 +26,8 @@ export class BlogComponent implements OnInit {
     }
 
     constructor(
-        private artigoService: ArtigoService
+        private artigoService: ArtigoService,
+        private breadcrumbService: BreadcrumbService
     ) { }
 
     ngOnInit() {
@@ -40,6 +42,10 @@ export class BlogComponent implements OnInit {
                 this.page = 1;
                 this.getArtigos();
             });
+
+        this.breadcrumbService.addRoute([
+            {name: 'Blog'}
+        ]);
     }
 
     getArtigos() {

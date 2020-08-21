@@ -5,6 +5,7 @@ import { ArtigoService } from 'src/app/services/artigo/artigo.service';
 import { environment } from 'src/environments/environment';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { MetatagsService } from 'src/app/services/metatags/metatags.service';
+import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
 
 @Component({
     selector: 'app-artigo',
@@ -20,12 +21,18 @@ export class ArtigoComponent implements OnInit, OnDestroy {
         private artigoService: ArtigoService,
         private activeRoute: ActivatedRoute,
         private domSanitizer: DomSanitizer,
-        private metatagsService: MetatagsService
+        private metatagsService: MetatagsService,
+        private breadcrumbService: BreadcrumbService
     ) { }
 
     ngOnInit() {
         this.id = parseInt(this.activeRoute.snapshot.paramMap.get('id'), 10);
         this.getArtigo();
+        window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: 'smooth'
+        });
     }
 
     getArtigo() {
@@ -33,6 +40,10 @@ export class ArtigoComponent implements OnInit, OnDestroy {
             .subscribe(response => {
                 this.artigo = response.results[0];
                 this.metatagsService.atualizaMetatagsPorArtigo(this.artigo);
+                this.breadcrumbService.addRoute([
+                    { name: 'Blog', url: '/blog' },
+                    { name: this.artigo.titulo }
+                ]);
             });
     }
 
@@ -48,7 +59,7 @@ export class ArtigoComponent implements OnInit, OnDestroy {
         this.metatagsService.atualizaMetatagsDefault();
     }
 
-    montaTextoWhats() {
+    montaTextoCompartilhamento() {
         return encodeURI(this.artigo.titulo + ' | Vitale Corp Agroscience | ' +
             this.linkNoticia());
     }

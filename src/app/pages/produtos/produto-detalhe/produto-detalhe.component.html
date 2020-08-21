@@ -8,6 +8,8 @@
     </div>
 </header>
 
+<app-breadcrumb *ngIf="!loading"></app-breadcrumb>
+
 <app-loader title="Carregando produtos" *ngIf="loading"></app-loader>
 
 <div class="container p-b-20" *ngIf="!loading" id="topo">

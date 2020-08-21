@@ -1,15 +1,20 @@
 import { Component, OnInit } from '@angular/core';
+import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
 
 @Component({
-  selector: 'app-downloads',
-  templateUrl: './downloads.component.html',
-  styleUrls: ['./downloads.component.scss']
+    selector: 'app-downloads',
+    templateUrl: './downloads.component.html',
+    styleUrls: ['./downloads.component.scss']
 })
 export class DownloadsComponent implements OnInit {
 
-  constructor() { }
+    constructor(
+        private breadcrumbService: BreadcrumbService
+    ) { }
 
-  ngOnInit() {
-  }
-
+    ngOnInit() {
+        this.breadcrumbService.addRoute([
+            {name: 'Downloads'}
+        ]);
+    }
 }

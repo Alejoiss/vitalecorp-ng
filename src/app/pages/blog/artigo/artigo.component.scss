@@ -24,3 +24,26 @@ figure {
     text-align: justify;
     font-size: 18px;
 }
+
+.social-links a {
+    display: inline-block;
+    margin: 0 8px;
+    font-size: 22px;
+    color: #aaa;
+
+    &.facebook:hover {
+        color: #698cda !important;
+    }
+
+    &.instagram:hover {
+        color: #c369e2 !important;
+    }
+
+    &.twitter:hover {
+        color: #598dca !important;
+    }
+
+    &.whatsapp:hover {
+        color: #3EBE4F !important;
+    }
+}

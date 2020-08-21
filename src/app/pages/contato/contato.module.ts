@@ -5,6 +5,7 @@ import { IConfig, NgxMaskModule } from 'ngx-mask';
 import { ContatoRoutingModule } from './contato-routing.module';
 import { ContatoComponent } from './contato/contato.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ComponentsModule } from 'src/app/components/components.module';
 
 export let options: Partial<IConfig> | (() => Partial<IConfig>) = {};
 
@@ -15,6 +16,7 @@ export let options: Partial<IConfig> | (() => Partial<IConfig>) = {};
         ContatoRoutingModule,
         NgxMaskModule.forRoot(options),
         FormsModule,
+        ComponentsModule,
         ReactiveFormsModule,
     ],
     declarations: [ContatoComponent]

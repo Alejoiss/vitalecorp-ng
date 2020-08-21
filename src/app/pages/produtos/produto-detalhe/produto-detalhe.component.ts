@@ -4,6 +4,7 @@ import { Produto } from 'src/app/models/produto';
 import { ProdutosService } from 'src/app/services/produtos/produtos.service';
 import { environment } from 'src/environments/environment';
 import { MetatagsService } from 'src/app/services/metatags/metatags.service';
+import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
 
 @Component({
     selector: 'app-produto-detalhe',
@@ -22,8 +23,9 @@ export class ProdutoDetalheComponent implements OnInit, OnDestroy {
     constructor(
         private activeRoute: ActivatedRoute,
         private produtoService: ProdutosService,
-        private metatagsService: MetatagsService
-    ) {}
+        private metatagsService: MetatagsService,
+        private breadcrumbService: BreadcrumbService
+    ) { }
 
     ngOnInit() {
         this.idProduto = parseInt(this.activeRoute.snapshot.paramMap.get('id'), 10);
@@ -32,6 +34,33 @@ export class ProdutoDetalheComponent implements OnInit, OnDestroy {
             this.idProduto = params.id;
             this.getProduto();
         });
+    }
+
+    setBreadcrumb() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const backTo = urlParams.get('backTo');
+
+        if (backTo === '3') {
+            this.breadcrumbService.addRoute([
+                { name: 'Produtos especiais', url: '/produtos/produtos-especiais' },
+                { name: this.produto.nome }
+            ]);
+        } else if (backTo === '5') {
+            this.breadcrumbService.addRoute([
+                { name: 'Corretores de carência', url: '/produtos/corretores-de-carencia' },
+                { name: this.produto.nome }
+            ]);
+        } else if (backTo === '6') {
+            this.breadcrumbService.addRoute([
+                { name: 'Inoculantes', url: '/produtos/inoculantes' },
+                { name: this.produto.nome }
+            ]);
+        } else {
+            this.breadcrumbService.addRoute([
+                { name: 'Todos os produtos', url: '/produtos' },
+                { name: this.produto.nome }
+            ]);
+        }
     }
 
     getProduto() {
@@ -50,6 +79,7 @@ export class ProdutoDetalheComponent implements OnInit, OnDestroy {
                 this.culturas = detalhes.cultura;
                 this.relacionados = detalhes.relacionados;
                 this.metatagsService.atualizaMetatagsPorProduto(this.produto);
+                this.setBreadcrumb();
             });
     }
 
