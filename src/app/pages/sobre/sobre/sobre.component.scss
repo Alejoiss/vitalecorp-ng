@@ -1,3 +1,63 @@
 .title-header {
     background: url("/assets/images/headers/sobre.jpg") no-repeat scroll center 60%;
 }
+
+h3 {
+    color: #999;
+    font-weight: lighter;
+
+    &:not(:first-child) {
+        margin-top: 40px;
+    }
+}
+
+h2 {
+    font-weight: bold;
+}
+
+p {
+    text-indent: 30px;
+    text-align: justify;
+}
+
+ul {
+    position: sticky;
+    top: 20px;
+    border-left: 1px solid #ccc;
+    list-style-type: none;
+    padding: 10px 0 10px 30px;
+    line-height: 30px;
+
+    li {
+        color: #999;
+        transition: all .4s ease;
+        cursor: pointer;
+        position: relative;
+
+        &:before {
+            transition: all .4s ease;
+            content: ' ';
+            width: 7px;
+            height: 7px;
+            background-color: transparent;
+            position: absolute;
+            border-radius: 1000px;
+            left: -34px;
+            top: 11px;
+            box-shadow: 0 0 3px 1px transparent;
+        }
+
+        &.active, &:hover {
+            color: #333;
+        }
+
+        &.active {
+            font-size: 110%;
+
+            &:before {
+                background-color: #999;
+                box-shadow: 0 0 3px 1px #999;
+            }
+        }
+    }
+}

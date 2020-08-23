@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
 import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
 
 @Component({
@@ -7,6 +7,11 @@ import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
     styleUrls: ['./sobre.component.scss']
 })
 export class SobreComponent implements OnInit {
+    periodoSelecionado = 2015;
+
+    @HostListener('window:scroll') scrollChanged() {
+        this.calculaPeriodoSelecionado();
+    }
 
     constructor(
         private breadcrumbService: BreadcrumbService
@@ -16,5 +21,31 @@ export class SobreComponent implements OnInit {
         this.breadcrumbService.addRoute([
             { name: 'Sobre nós' }
         ]);
+    }
+
+    selecionaPeriodo(periodo: number) {
+        const h3 = document.getElementById(periodo.toString());
+        const top = h3.getBoundingClientRect().top + window.scrollY - 25;
+
+        window.scrollTo({
+            top,
+            left: 0,
+            behavior: 'smooth'
+        });
+    }
+
+    calculaPeriodoSelecionado() {
+        const h3s = document.getElementsByClassName('h3-anchor');
+        let selecionado = 2015;
+
+        // tslint:disable-next-line: prefer-for-of
+        for (let i = 0; i < h3s.length; i++) {
+            const h3 = h3s[i];
+            if (h3.getBoundingClientRect().top < 60) {
+                selecionado = parseInt(h3.getAttribute('id'), 10);
+            }
+        }
+
+        this.periodoSelecionado = selecionado;
     }
 }

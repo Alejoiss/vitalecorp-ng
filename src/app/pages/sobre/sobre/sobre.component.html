@@ -13,51 +13,123 @@
 <div class="container">
     <div class="row">
         <div class="col-12">
+            <h1>Conheça um pouco sobre a nossa história...</h1>
+        </div>
+    </div>
+</div>
+<div class="container mt-4 mb-4">
+    <div class="row">
+        <div class="col-2">
+            <ul>
+                <li (click)="selecionaPeriodo(2015)" [class.active]="periodoSelecionado === 2015">2015</li>
+                <li (click)="selecionaPeriodo(2016)" [class.active]="periodoSelecionado === 2016">2016</li>
+                <li (click)="selecionaPeriodo(2017)" [class.active]="periodoSelecionado === 2017">2017</li>
+                <li (click)="selecionaPeriodo(2018)" [class.active]="periodoSelecionado === 2018">2018</li>
+                <li (click)="selecionaPeriodo(2019)" [class.active]="periodoSelecionado === 2019">2019</li>
+                <li (click)="selecionaPeriodo(2020)" [class.active]="periodoSelecionado === 2020">2020</li>
+            </ul>
+        </div>
+        <div class="col-10">
+            <h3 id="2015" class="h3-anchor">2015</h3>
+            <h2>O início</h2>
             <p>
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque vitae elementum sem. Aliquam eget
                 congue metus. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae;
                 Morbi non enim in magna ullamcorper sodales nec ut sem. Donec eget quam blandit, malesuada augue ut,
                 fermentum lacus. Aenean quis euismod velit. Orci varius natoque penatibus et magnis dis parturient
-                montes, nascetur ridiculus mus. Integer euismod mi vitae commodo fermentum. Aenean sollicitudin velit in
-                porttitor dignissim. Praesent pellentesque diam vitae semper tincidunt. Donec nec ex maximus, ultricies
-                libero nec, pharetra purus. Aliquam justo nisl, dictum ut tincidunt tincidunt, rutrum nec purus. Donec
-                arcu felis, molestie quis tortor vel, cursus tempor massa. In laoreet, urna sit amet ullamcorper cursus,
-                lectus nibh placerat arcu, in congue diam ex a ligula.
+                montes, nascetur ridiculus mus.
             </p>
             <p>
-                Aenean urna urna, fermentum vitae varius sodales, consequat nec neque. Duis efficitur congue aliquam.
-                Sed molestie gravida diam, vitae aliquet orci faucibus sit amet. Integer dictum ut diam et tristique.
-                Proin a ligula orci. Maecenas eu ex ac tellus dictum dictum non non libero. Nunc vel leo et lorem
-                eleifend rhoncus non nec dui. Proin volutpat orci nec nunc dictum condimentum. Aliquam erat volutpat.
-                Curabitur non aliquam dolor. Sed vel dui bibendum, tristique tellus vel, euismod ipsum. In vehicula
-                massa non tempus consectetur. Fusce semper dapibus ligula vel ornare. Proin suscipit lorem quis
-                fringilla dignissim.
+                Integer euismod mi vitae commodo fermentum. Aenean sollicitudin velit in porttitor dignissim. Praesent
+                pellentesque diam vitae semper tincidunt. Donec nec ex maximus, ultricies libero nec, pharetra purus.
+                Aliquam justo nisl, dictum ut tincidunt tincidunt, rutrum nec purus. Donec arcu felis, molestie quis
+                tortor vel, cursus tempor massa. In laoreet, urna sit amet ullamcorper cursus, lectus nibh placerat
+                arcu, in congue diam ex a ligula.
+            </p>
+
+            <h3 id="2016" class="h3-anchor">2016</h3>
+            <h2>Título</h2>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque vitae elementum sem. Aliquam eget
+                congue metus. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae;
+                Morbi non enim in magna ullamcorper sodales nec ut sem. Donec eget quam blandit, malesuada augue ut,
+                fermentum lacus. Aenean quis euismod velit. Orci varius natoque penatibus et magnis dis parturient
+                montes, nascetur ridiculus mus.
             </p>
             <p>
-                Quisque massa est, tempor vitae volutpat eget, scelerisque ut mauris. Nam at purus sed nisi ornare
-                pretium eget nec orci. Vestibulum urna diam, mattis ac arcu quis, bibendum volutpat lacus. Cras luctus a
-                magna a convallis. In aliquet nisl sed nisi finibus posuere. Lorem ipsum dolor sit amet, consectetur
-                adipiscing elit. Ut vestibulum vel lectus sit amet malesuada. Cras faucibus arcu bibendum dui placerat,
-                id vulputate mi eleifend. Nunc consequat sollicitudin suscipit. Nullam erat quam, varius ac neque in,
-                pellentesque lacinia tortor. Ut dignissim scelerisque ligula et venenatis.
+                Integer euismod mi vitae commodo fermentum. Aenean sollicitudin velit in porttitor dignissim. Praesent
+                pellentesque diam vitae semper tincidunt. Donec nec ex maximus, ultricies libero nec, pharetra purus.
+                Aliquam justo nisl, dictum ut tincidunt tincidunt, rutrum nec purus. Donec arcu felis, molestie quis
+                tortor vel, cursus tempor massa. In laoreet, urna sit amet ullamcorper cursus, lectus nibh placerat
+                arcu, in congue diam ex a ligula.
+            </p>
+
+            <h3 id="2017" class="h3-anchor">2017</h3>
+            <h2>Título</h2>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque vitae elementum sem. Aliquam eget
+                congue metus. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae;
+                Morbi non enim in magna ullamcorper sodales nec ut sem. Donec eget quam blandit, malesuada augue ut,
+                fermentum lacus. Aenean quis euismod velit. Orci varius natoque penatibus et magnis dis parturient
+                montes, nascetur ridiculus mus.
             </p>
             <p>
-                Donec sollicitudin pellentesque tortor, non elementum elit accumsan eu. Nunc sit amet metus id neque
-                rutrum pulvinar sit amet quis diam. Suspendisse at ante maximus, condimentum ligula vel, venenatis nisl.
-                Mauris vel urna metus. In iaculis velit in sapien volutpat, quis mollis magna volutpat. Sed in risus
-                sem. Sed sed nisi non dui dignissim luctus. Aliquam accumsan, diam non venenatis cursus, ante nisi
-                rutrum quam, sit amet malesuada neque dui sed massa. Curabitur imperdiet lectus quis ex condimentum,
-                vitae molestie elit efficitur. Aenean vehicula lorem at libero pharetra congue. Duis placerat, massa non
-                accumsan fringilla, mauris lorem elementum massa, vel tristique massa ante nec risus. Proin euismod
-                vulputate magna vel placerat. Suspendisse blandit viverra felis, at tincidunt turpis imperdiet sed.
-                Nulla nibh tellus, ultrices accumsan dapibus at, finibus et augue.
+                Integer euismod mi vitae commodo fermentum. Aenean sollicitudin velit in porttitor dignissim. Praesent
+                pellentesque diam vitae semper tincidunt. Donec nec ex maximus, ultricies libero nec, pharetra purus.
+                Aliquam justo nisl, dictum ut tincidunt tincidunt, rutrum nec purus. Donec arcu felis, molestie quis
+                tortor vel, cursus tempor massa. In laoreet, urna sit amet ullamcorper cursus, lectus nibh placerat
+                arcu, in congue diam ex a ligula.
+            </p>
+
+            <h3 id="2018" class="h3-anchor">2018</h3>
+            <h2>Título</h2>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque vitae elementum sem. Aliquam eget
+                congue metus. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae;
+                Morbi non enim in magna ullamcorper sodales nec ut sem. Donec eget quam blandit, malesuada augue ut,
+                fermentum lacus. Aenean quis euismod velit. Orci varius natoque penatibus et magnis dis parturient
+                montes, nascetur ridiculus mus.
             </p>
             <p>
-                Quisque arcu eros, condimentum a pellentesque at, efficitur ac enim. Ut faucibus non erat vel elementum.
-                Morbi pretium pharetra consectetur. Donec accumsan leo turpis, vel tincidunt velit tristique at. Integer
-                efficitur vestibulum neque sit amet tristique. In lobortis facilisis risus ac egestas. Etiam convallis
-                congue dolor eget volutpat. Integer id consectetur nulla, in dictum diam. Vestibulum dui lacus, finibus
-                vitae metus vitae, pulvinar sodales libero.
+                Integer euismod mi vitae commodo fermentum. Aenean sollicitudin velit in porttitor dignissim. Praesent
+                pellentesque diam vitae semper tincidunt. Donec nec ex maximus, ultricies libero nec, pharetra purus.
+                Aliquam justo nisl, dictum ut tincidunt tincidunt, rutrum nec purus. Donec arcu felis, molestie quis
+                tortor vel, cursus tempor massa. In laoreet, urna sit amet ullamcorper cursus, lectus nibh placerat
+                arcu, in congue diam ex a ligula.
+            </p>
+
+            <h3 id="2019" class="h3-anchor">2019</h3>
+            <h2>Título</h2>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque vitae elementum sem. Aliquam eget
+                congue metus. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae;
+                Morbi non enim in magna ullamcorper sodales nec ut sem. Donec eget quam blandit, malesuada augue ut,
+                fermentum lacus. Aenean quis euismod velit. Orci varius natoque penatibus et magnis dis parturient
+                montes, nascetur ridiculus mus.
+            </p>
+            <p>
+                Integer euismod mi vitae commodo fermentum. Aenean sollicitudin velit in porttitor dignissim. Praesent
+                pellentesque diam vitae semper tincidunt. Donec nec ex maximus, ultricies libero nec, pharetra purus.
+                Aliquam justo nisl, dictum ut tincidunt tincidunt, rutrum nec purus. Donec arcu felis, molestie quis
+                tortor vel, cursus tempor massa. In laoreet, urna sit amet ullamcorper cursus, lectus nibh placerat
+                arcu, in congue diam ex a ligula.
+            </p>
+
+            <h3 id="2020" class="h3-anchor">2020</h3>
+            <h2>Título</h2>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque vitae elementum sem. Aliquam eget
+                congue metus. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae;
+                Morbi non enim in magna ullamcorper sodales nec ut sem. Donec eget quam blandit, malesuada augue ut,
+                fermentum lacus. Aenean quis euismod velit. Orci varius natoque penatibus et magnis dis parturient
+                montes, nascetur ridiculus mus.
+            </p>
+            <p>
+                Integer euismod mi vitae commodo fermentum. Aenean sollicitudin velit in porttitor dignissim. Praesent
+                pellentesque diam vitae semper tincidunt. Donec nec ex maximus, ultricies libero nec, pharetra purus.
+                Aliquam justo nisl, dictum ut tincidunt tincidunt, rutrum nec purus. Donec arcu felis, molestie quis
+                tortor vel, cursus tempor massa. In laoreet, urna sit amet ullamcorper cursus, lectus nibh placerat
+                arcu, in congue diam ex a ligula.
             </p>
         </div>
     </div>
