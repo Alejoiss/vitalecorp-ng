@@ -10,23 +10,15 @@ const routes: Routes = [
         component: ProdutosComponent
     },
     {
-        path: 'produtos-especiais',
+        path: ':idCategoria/:descricao',
         component: ProdutosComponent
     },
     {
-        path: 'corretores-de-carencia',
-        component: ProdutosComponent
-    },
-    {
-        path: 'inoculantes',
-        component: ProdutosComponent
-    },
-    {
-        path: ':id',
+        path: 'destalhes/:id',
         component: ProdutoDetalheComponent
     },
     {
-        path: ':id/:nome',
+        path: 'detalhes/:id/:nome',
         component: ProdutoDetalheComponent
     }
 ];

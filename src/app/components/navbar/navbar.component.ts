@@ -1,33 +1,31 @@
-import { Component } from '@angular/core';
-import { Event, NavigationEnd, Router } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { Categoria } from 'src/app/models/categoria';
+import { CategoriaService } from 'src/app/services/categoria/categoria.service';
 
 @Component({
     selector: 'app-navbar',
     templateUrl: './navbar.component.html',
     styleUrls: ['./navbar.component.scss']
 })
-export class NavbarComponent {
+export class NavbarComponent implements OnInit {
 
     active = '';
+    categorias: Categoria[] = [];
+    idCategoria: number;
 
     constructor(
-        private router: Router
-    ) {
-        this.router.events.subscribe(event => this.verificaUrl(event));
+        private categoriaService: CategoriaService,
+    ) { }
+
+    ngOnInit() {
+        this.categoriaService.getCategorias()
+            .subscribe(categorias => this.categorias = categorias);
+
+        this.categoriaService.categoriaEvent
+            .subscribe(idCategoria => this.idCategoria = idCategoria);
     }
 
-    verificaUrl(event: Event): void {
-        if (event instanceof NavigationEnd) {
-            if (event.url.includes('/produtos')) {
-                this.active = 'produtos';
-                if (event.url.includes('/produtos-especiais')) {
-                    this.active = 'especiais';
-                } else if (event.url.includes('/corretores-de-carencia')) {
-                    this.active = 'corretores';
-                } else if (event.url.includes('/inoculantes')) {
-                    this.active = 'inoculantes';
-                }
-            }
-        }
+    nomeAmigavel(nome: string) {
+        return nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ /g, '-').toLowerCase();
     }
 }

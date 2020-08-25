@@ -1,62 +1,64 @@
-import { Component, OnInit } from '@angular/core';
-import { ProdutosService } from 'src/app/services/produtos/produtos.service';
+import { Component } from '@angular/core';
+import { ActivatedRoute, Event, NavigationEnd, Router } from '@angular/router';
 import { Produto } from 'src/app/models/produto';
-import { environment } from 'src/environments/environment';
-import { Router } from '@angular/router';
 import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
+import { CategoriaService } from 'src/app/services/categoria/categoria.service';
+import { ProdutosService } from 'src/app/services/produtos/produtos.service';
+import { environment } from 'src/environments/environment';
+import { Categoria } from 'src/app/models/categoria';
 
 @Component({
     selector: 'app-produtos',
     templateUrl: './produtos.component.html',
     styleUrls: ['./produtos.component.scss']
 })
-export class ProdutosComponent implements OnInit {
+export class ProdutosComponent {
 
     loading = true;
     produtos: Produto[] = [];
     produtosFiltrados: Produto[] = [];
-    categoriaId = null;
     title = 'Conheça toda a nossa linha de produtos';
+    idCategoria: number;
+    categoria: Categoria;
 
     constructor(
         private produtoService: ProdutosService,
         public router: Router,
-        private breadcrumbService: BreadcrumbService
-    ) { }
+        private breadcrumbService: BreadcrumbService,
+        private activeRoute: ActivatedRoute,
+        private categoriaService: CategoriaService
+    ) {
+        this.activeRoute.params.subscribe(() => {
+            this.verificaUrl();
+        });
+    }
 
-    ngOnInit() {
-        if (this.router.url.includes('produtos-especiais')) {
-            this.categoriaId = 3;
-            this.title = 'Produtos especiais';
+    verificaUrl(): void {
+        this.idCategoria = parseInt(this.activeRoute.snapshot.paramMap.get('idCategoria'), 10);
+        this.categoriaService.categoriaEvent.emit(this.idCategoria);
+        this.getProdutos();
+        this.getCategoria();
+    }
 
-            this.breadcrumbService.addRoute([
-                { name: 'Produtos especiais' }
-            ]);
-        } else if (this.router.url.includes('corretores-de-carencia')) {
-            this.categoriaId = 5;
-            this.title = 'Corretores de carência';
-
-            this.breadcrumbService.addRoute([
-                { name: 'Corretores de carência' }
-            ]);
-        } else if (this.router.url.includes('inoculantes')) {
-            this.categoriaId = 6;
-            this.title = 'Inoculantes';
-
-            this.breadcrumbService.addRoute([
-                { name: 'Inoculantes' }
-            ]);
+    getCategoria() {
+        if (this.idCategoria) {
+            this.categoriaService.getCategorias(this.idCategoria)
+                .subscribe(categorias => {
+                    this.categoria = categorias[0];
+                    this.breadcrumbService.addRoute([
+                        { name: this.categoria.descricao }
+                    ]);
+                });
         } else {
             this.breadcrumbService.addRoute([
                 { name: 'Todos os produtos' }
             ]);
         }
-
-        this.getProdutos();
     }
 
     getProdutos() {
-        this.produtoService.getProdutos(this.categoriaId)
+        this.loading = true;
+        this.produtoService.getProdutos(this.idCategoria)
             .subscribe(produtos => {
                 this.produtos = produtos;
                 this.produtosFiltrados = produtos;
@@ -76,7 +78,7 @@ export class ProdutosComponent implements OnInit {
         }
     }
 
-    produtoAmigavel(nome: string) {
+    nomeAmigavel(nome: string) {
         return nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ /g, '-').toLowerCase();
     }
 }
