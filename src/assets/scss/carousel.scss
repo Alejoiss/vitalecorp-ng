@@ -1,0 +1,245 @@
+.carousel.slide {
+    height: 300px;
+    overflow: hidden;
+
+    &:focus {
+        outline: none;
+    }
+
+    .carousel-inner {
+        height: 300px;
+
+        .back-slide {
+            height: 300px;
+            object-fit: cover;
+        }
+    }
+}
+
+.slide-1 {
+    .back-image {
+        height: 100%;
+        width: 70%;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        background: #020024;
+        background: linear-gradient(
+            90deg,
+            rgba(0, 212, 255, 0) 0%,
+            rgba(9, 9, 121, 0.7) 30%,
+            rgba(2, 0, 36, 0.8) 50%,
+            rgba(9, 9, 121, 0.7) 70%,
+            rgba(0, 212, 255, 0) 100%
+        );
+        transform: translateX(-50%);
+        opacity: 0;
+    }
+
+    .logo {
+        position: absolute;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        left: 50%;
+
+        .img-logo {
+            position: relative;
+            width: 470px;
+            opacity: 0;
+        }
+    }
+
+    .certificados {
+        margin: 0 auto;
+        display: table;
+    }
+
+    .img-certificado {
+        opacity: 0;
+        position: relative;
+    }
+
+    .img-certificado:nth-child(1) {
+        width: 60px;
+    }
+
+    .img-certificado:nth-child(2) {
+        width: 87px;
+    }
+
+    .img-certificado:nth-child(3) {
+        width: 60px;
+    }
+
+    &.active {
+        .back-image {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .img-logo {
+            animation: fadeInSlideIn 1s linear 0.5s forwards;
+        }
+
+        .img-certificado:nth-child(1) {
+            animation: fadeInSlideIn 1s linear 0.8s forwards;
+        }
+
+        .img-certificado:nth-child(2) {
+            animation: fadeInSlideIn 1s linear 1.1s forwards;
+        }
+
+        .img-certificado:nth-child(3) {
+            animation: fadeInSlideIn 1s linear 1.4s forwards;
+        }
+    }
+}
+
+.slide-2 {
+    .back-image {
+        height: 100%;
+        width: 70%;
+        position: absolute;
+        top: 0;
+        background: #fff;
+        background: linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.8) 0%,
+            rgba(255, 255, 255, 0.7) 35%,
+            rgba(255, 255, 255, 0) 100%
+        );
+        opacity: 0;
+    }
+
+    .vagas {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        left: 160px;
+
+        * {
+            position: relative;
+            opacity: 0;
+        }
+
+        .img-vaga {
+            width: 310px;
+        }
+
+        p:nth-of-type(1) {
+            font-size: 30px;
+            margin-bottom: 0;
+            margin-top: -30px;
+        }
+
+        p:nth-of-type(2) {
+            font-size: 20px;
+        }
+    }
+
+    &.active {
+        .back-image {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .img-vaga {
+            animation: fadeInSlideIn 1s linear 0.5s forwards;
+        }
+
+        p:nth-of-type(1) {
+            animation: fadeInSlideIn 1s linear 0.8s forwards;
+        }
+
+        p:nth-of-type(2) {
+            animation: fadeInSlideIn 1s linear 1.1s forwards;
+        }
+    }
+}
+
+.slide-3 {
+    .back-image {
+        height: 100%;
+        width: 70%;
+        position: absolute;
+        top: 0;
+        background: #fff;
+        background: linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.8) 0%,
+            rgba(255, 255, 255, 0.7) 35%,
+            rgba(255, 255, 255, 0) 100%
+        );
+        opacity: 0;
+    }
+
+    .representantes {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        left: 130px;
+
+        .img-representante {
+            display: inline-block;
+            width: 200px;
+            position: relative;
+            opacity: 0;
+        }
+
+        h3 {
+            display: inline-block;
+            font-size: 40px;
+            width: 450px;
+            position: relative;
+            top: 30px;
+            position: relative;
+            opacity: 0;
+        }
+
+        p {
+            font-size: 21px;
+            text-align: right;
+            margin-top: -50px;
+            position: relative;
+            opacity: 0;
+        }
+    }
+
+    &.active {
+        .back-image {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .img-representante {
+            animation: fadeInSlideIn 1s linear 0.5s forwards;
+        }
+
+        h3 {
+            animation: fadeInSlideIn 1s linear 0.8s forwards;
+        }
+
+        p {
+            animation: fadeInSlideIn 1s linear 1.1s forwards;
+        }
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInSlideIn {
+    from {
+        opacity: 0;
+        left: -10px;
+    }
+
+    to {
+        opacity: 1;
+        left: 0;
+    }
+}
