@@ -5,3 +5,45 @@ body {
 app-root {
     min-height: 100vh;
 }
+
+.parent-lang-pt-br {
+    .lang-pt-br {
+        display: block;
+    }
+
+    .lang-en-us {
+        display: none;
+    }
+
+    .lang-es {
+        display: none;
+    }
+}
+
+.parent-lang-en-us {
+    .lang-pt-br {
+        display: none;
+    }
+
+    .lang-en-us {
+        display: block;
+    }
+
+    .lang-es {
+        display: none;
+    }
+}
+
+.parent-lang-es {
+    .lang-pt-br {
+        display: none;
+    }
+
+    .lang-en-us {
+        display: none;
+    }
+
+    .lang-es {
+        display: block;
+    }
+}

@@ -1,6 +1,6 @@
 <app-loader title="Carregando" *ngIf="!artigo"></app-loader>
 
-<div class="mt-3"></div>
+<div class="padding-adjust"></div>
 <app-breadcrumb *ngIf="artigo"></app-breadcrumb>
 
 <div class="container" *ngIf="artigo">
@@ -34,7 +34,7 @@
 
             <div class="pl-5 pr-5 mb-5">
                 <figure *ngIf="artigo.imagens[0]">
-                    <img [src]="imagemProduto(artigo.imagens[0].id_imagem)" [alt]="artigo.titulo">
+                    <img [src]="utilService.imagemArtigo(artigo.imagens[0].id_imagem)" [alt]="artigo.titulo">
                 </figure>
                 <div class="conteudo" [innerHTML]="safeConteudo()"></div>
             </div>

@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Categoria } from 'src/app/models/categoria';
 import { CategoriaService } from 'src/app/services/categoria/categoria.service';
+import { UtilService } from 'src/app/services/util/util.service';
 
 @Component({
     selector: 'app-navbar',
@@ -9,12 +10,15 @@ import { CategoriaService } from 'src/app/services/categoria/categoria.service';
 })
 export class NavbarComponent implements OnInit {
 
+    @Input() classe: string;
+
     active = '';
     categorias: Categoria[] = [];
     idCategoria: number;
 
     constructor(
         private categoriaService: CategoriaService,
+        public utilService: UtilService
     ) { }
 
     ngOnInit() {
@@ -23,9 +27,18 @@ export class NavbarComponent implements OnInit {
 
         this.categoriaService.categoriaEvent
             .subscribe(idCategoria => this.idCategoria = idCategoria);
+
+        this.verificaIdiomaLocalStorage();
     }
 
-    nomeAmigavel(nome: string) {
-        return nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ /g, '-').toLowerCase();
+    verificaIdiomaLocalStorage() {
+        const idioma = window.localStorage.getItem('selected-language') || 'pt-br';
+
+        this.selecionaIdioma(idioma);
+    }
+
+    selecionaIdioma(idioma: string) {
+        window.localStorage.setItem('selected-language', idioma);
+        this.utilService.idiomaEvent.emit(idioma);
     }
 }

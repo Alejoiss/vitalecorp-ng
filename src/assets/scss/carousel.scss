@@ -1,5 +1,9 @@
+.text-muted {
+    color: #444 !important;
+}
+
 .carousel.slide {
-    height: 300px;
+    height: 100vh;
     overflow: hidden;
 
     &:focus {
@@ -7,10 +11,10 @@
     }
 
     .carousel-inner {
-        height: 300px;
+        height: 100vh;
 
         .back-slide {
-            height: 300px;
+            height: 100vh;
             object-fit: cover;
         }
     }
@@ -19,20 +23,10 @@
 .slide-1 {
     .back-image {
         height: 100%;
-        width: 70%;
+        width: 100%;
         position: absolute;
         top: 0;
-        left: 50%;
-        background: #020024;
-        background: linear-gradient(
-            90deg,
-            rgba(0, 212, 255, 0) 0%,
-            rgba(9, 9, 121, 0.7) 30%,
-            rgba(2, 0, 36, 0.8) 50%,
-            rgba(9, 9, 121, 0.7) 70%,
-            rgba(0, 212, 255, 0) 100%
-        );
-        transform: translateX(-50%);
+        background-color: #0000009e;
         opacity: 0;
     }
 
@@ -73,23 +67,23 @@
 
     &.active {
         .back-image {
-            animation: fadeIn 1s ease forwards;
+            animation: fadeIn 0.75s ease forwards;
         }
 
         .img-logo {
-            animation: fadeInSlideIn 1s linear 0.5s forwards;
+            animation: fadeInSlideIn 0.75s linear 0.5s forwards;
         }
 
         .img-certificado:nth-child(1) {
-            animation: fadeInSlideIn 1s linear 0.8s forwards;
+            animation: fadeInSlideIn 0.75s linear 0.8s forwards;
         }
 
         .img-certificado:nth-child(2) {
-            animation: fadeInSlideIn 1s linear 1.1s forwards;
+            animation: fadeInSlideIn 0.75s linear 1.1s forwards;
         }
 
         .img-certificado:nth-child(3) {
-            animation: fadeInSlideIn 1s linear 1.4s forwards;
+            animation: fadeInSlideIn 0.75s linear 1.4s forwards;
         }
     }
 }
@@ -97,15 +91,15 @@
 .slide-2 {
     .back-image {
         height: 100%;
-        width: 70%;
+        width: 100%;
         position: absolute;
         top: 0;
         background: #fff;
         background: linear-gradient(
             90deg,
             rgba(255, 255, 255, 0.8) 0%,
-            rgba(255, 255, 255, 0.7) 35%,
-            rgba(255, 255, 255, 0) 100%
+            rgba(255, 255, 255, 0.7) 30%,
+            rgba(0, 0, 0, 0.7) 100%
         );
         opacity: 0;
     }
@@ -138,19 +132,19 @@
 
     &.active {
         .back-image {
-            animation: fadeIn 1s ease forwards;
+            animation: fadeIn 0.75s ease forwards;
         }
 
         .img-vaga {
-            animation: fadeInSlideIn 1s linear 0.5s forwards;
+            animation: fadeInSlideIn 0.75s linear 0.5s forwards;
         }
 
         p:nth-of-type(1) {
-            animation: fadeInSlideIn 1s linear 0.8s forwards;
+            animation: fadeInSlideIn 0.75s linear 0.8s forwards;
         }
 
         p:nth-of-type(2) {
-            animation: fadeInSlideIn 1s linear 1.1s forwards;
+            animation: fadeInSlideIn 0.75s linear 1.1s forwards;
         }
     }
 }
@@ -158,7 +152,7 @@
 .slide-3 {
     .back-image {
         height: 100%;
-        width: 70%;
+        width: 100%;
         position: absolute;
         top: 0;
         background: #fff;
@@ -166,7 +160,7 @@
             90deg,
             rgba(255, 255, 255, 0.8) 0%,
             rgba(255, 255, 255, 0.7) 35%,
-            rgba(255, 255, 255, 0) 100%
+            rgba(0, 0, 0, 0.7) 100%
         );
         opacity: 0;
     }
@@ -196,7 +190,7 @@
 
         p {
             font-size: 21px;
-            text-align: right;
+            text-align: center;
             margin-top: -50px;
             position: relative;
             opacity: 0;
@@ -205,19 +199,19 @@
 
     &.active {
         .back-image {
-            animation: fadeIn 1s ease forwards;
+            animation: fadeIn 0.75s ease forwards;
         }
 
         .img-representante {
-            animation: fadeInSlideIn 1s linear 0.5s forwards;
+            animation: fadeInSlideIn 0.75s linear 0.5s forwards;
         }
 
         h3 {
-            animation: fadeInSlideIn 1s linear 0.8s forwards;
+            animation: fadeInSlideIn 0.75s linear 0.8s forwards;
         }
 
         p {
-            animation: fadeInSlideIn 1s linear 1.1s forwards;
+            animation: fadeInSlideIn 0.75s linear 1.1s forwards;
         }
     }
 }

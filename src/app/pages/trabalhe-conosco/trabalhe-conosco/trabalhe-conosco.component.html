@@ -2,8 +2,7 @@
     <div class="back-image"></div>
     <div class="container">
         <h1>
-            <span>Trabalhe </span>
-            <strong>Conosco</strong>
+            <span>Trabalhe Conosco</span>
         </h1>
     </div>
 </header>
@@ -45,7 +44,7 @@
                                     <i class="fas fa-chevron-down"></i>
                                     {{ vaga.nome }}
                                 </button>
-                                <button class="btn btn-link pull-right" type="button" (click)="toggleVaga(vaga)">
+                                <button class="btn btn-outline-success pull-right" type="button" (click)="toggleVaga(vaga)">
                                     <input type="checkbox" [checked]="vaga.selecionada">
                                     Selecionar esta vaga
                                 </button>
@@ -69,7 +68,7 @@
 
         <div class="row">
             <div class="col-12 text-right">
-                <button class="btn btn-secondary" (click)="proximoPasso()">Avançar</button>
+                <button class="btn btn-outline-success" (click)="proximoPasso()">Avançar</button>
             </div>
         </div>
     </div>
@@ -158,7 +157,7 @@
         <div class="row">
             <div class="col text-right">
                 <button type="button" class="btn btn-link" (click)="passoAnterior()">Voltar</button>
-                <button type="button" class="btn btn-secondary" (click)="salvar()">
+                <button type="button" class="btn btn-outline-success" (click)="salvar()">
                     <span *ngIf="!sending">Candidatar-se</span>
                     <i class="fas fa-spinner fa-pulse" *ngIf="sending"></i>
                 </button>

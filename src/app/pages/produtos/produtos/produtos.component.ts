@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute, Event, NavigationEnd, Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Categoria } from 'src/app/models/categoria';
 import { Produto } from 'src/app/models/produto';
 import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
 import { CategoriaService } from 'src/app/services/categoria/categoria.service';
 import { ProdutosService } from 'src/app/services/produtos/produtos.service';
-import { environment } from 'src/environments/environment';
-import { Categoria } from 'src/app/models/categoria';
+import { UtilService } from 'src/app/services/util/util.service';
 
 @Component({
     selector: 'app-produtos',
@@ -26,7 +26,8 @@ export class ProdutosComponent {
         public router: Router,
         private breadcrumbService: BreadcrumbService,
         private activeRoute: ActivatedRoute,
-        private categoriaService: CategoriaService
+        private categoriaService: CategoriaService,
+        public utilService: UtilService
     ) {
         this.activeRoute.params.subscribe(() => {
             this.verificaUrl();
@@ -66,19 +67,11 @@ export class ProdutosComponent {
             });
     }
 
-    imagemProduto(imagem: string) {
-        return `${environment.url}/images/site/produto/${imagem}.jpg`;
-    }
-
     filtrarProdutos(valor: string) {
         if (valor) {
             this.produtosFiltrados = this.produtos.filter(produto => produto.nome.toLowerCase().includes(valor.toLowerCase()));
         } else {
             this.produtosFiltrados = this.produtos;
         }
-    }
-
-    nomeAmigavel(nome: string) {
-        return nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ /g, '-').toLowerCase();
     }
 }

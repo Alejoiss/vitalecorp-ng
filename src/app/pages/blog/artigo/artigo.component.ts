@@ -1,11 +1,11 @@
-import { Component, OnInit, ViewEncapsulation, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { Artigo } from 'src/app/models/artigo';
 import { ArtigoService } from 'src/app/services/artigo/artigo.service';
-import { environment } from 'src/environments/environment';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { MetatagsService } from 'src/app/services/metatags/metatags.service';
 import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
+import { MetatagsService } from 'src/app/services/metatags/metatags.service';
+import { UtilService } from 'src/app/services/util/util.service';
 
 @Component({
     selector: 'app-artigo',
@@ -22,7 +22,8 @@ export class ArtigoComponent implements OnInit, OnDestroy {
         private activeRoute: ActivatedRoute,
         private domSanitizer: DomSanitizer,
         private metatagsService: MetatagsService,
-        private breadcrumbService: BreadcrumbService
+        private breadcrumbService: BreadcrumbService,
+        public utilService: UtilService
     ) { }
 
     ngOnInit() {
@@ -45,10 +46,6 @@ export class ArtigoComponent implements OnInit, OnDestroy {
                     { name: this.artigo.titulo }
                 ]);
             });
-    }
-
-    imagemProduto(imagem: string) {
-        return `${environment.url}/images/site/artigo/${imagem}_full.jpg`;
     }
 
     safeConteudo(): SafeHtml {

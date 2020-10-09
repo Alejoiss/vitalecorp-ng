@@ -36,25 +36,35 @@
     </slide>
 </carousel>
 
-<section>
-    <div class="container">
-        <div class="row">
-            <div class="col">
-                <h1 class="text-center mt-4 mb-4">Vitale Corp Agroscience</h1>
-                <p class="indent">
-                    Contribuindo com o desenvolvimento sustentável do agronegócio com vasta experiência no mercado
-                    agrícola, a Vitale Corp Agroscience oferece qualidade e tecnologia de última geração, inovando com o
-                    melhor conjunto de soluções agronômicas do mercado.
-                </p>
-                <p class="indent">
-                    Sempre ao lado do produtor rural, comercializando produtos de alta qualidade, a empresa preza pela
-                    utilização de tecnologias adequadas e seguras na preservação alimentar e ambiental, contribuindo com
-                    a sustentabilidade do agronegócio.
-                </p>
-                <p class="indent">
-                    Vitale Corp uma empresa desenvolvida em 3 pilares, tecnologia, qualidade e respeito ao meio
-                    ambiente.
-                </p>
+<section class="bg-dark">
+    <div class="container-fluid">
+        <div class="container">
+            <div class="row">
+                <div class="col-7 text-white">
+                    <p class="indent">
+                        Contribuindo com o desenvolvimento sustentável do agronegócio com vasta experiência no mercado
+                        agrícola, a Vitale Corp Agroscience oferece qualidade e tecnologia de última geração, inovando
+                        com o
+                        melhor conjunto de soluções agronômicas do mercado.
+                    </p>
+                    <p class="indent">
+                        Sempre ao lado do produtor rural, comercializando produtos de alta qualidade, a empresa preza
+                        pela
+                        utilização de tecnologias adequadas e seguras na preservação alimentar e ambiental, contribuindo
+                        com
+                        a sustentabilidade do agronegócio.
+                    </p>
+                    <p class="indent">
+                        Vitale Corp uma empresa desenvolvida em 3 pilares, tecnologia, qualidade e respeito ao meio
+                        ambiente.
+                    </p>
+                </div>
+                <div class="col-5 container-image text-center">
+                    <div>
+                        <img src="assets/images/logo.png" alt="Vitalecorp" class="img-logo">
+                        <a routerLink="/sobre" class="btn btn-link">Conheça mais nossa história</a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -81,6 +91,92 @@
                     feugiat condimentum leo, eu gravida turpis lobortis eget. Donec nibh neque, pharetra a rutrum sit
                     amet, placerat in leo.
                 </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ultimas-noticias">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="header">
+                    <h2>Últimas notícias</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row row-noticias">
+            <div class="col-4" *ngFor="let artigo of artigos">
+                <a [routerLink]="['/blog/', artigo.id_artigo, utilService.nomeAmigavel(artigo.titulo)]">
+                    <div class="card" [title]="artigo.titulo">
+                        <figure>
+                            <img [src]="utilService.imagemArtigo(artigo.imagens[0].id_imagem)" class="card-img-top"
+                                [alt]="artigo.titulo">
+                        </figure>
+                        <div class="card-body">
+                            <h5 class="card-title">{{ artigo.titulo }}</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-auto mt-5 mb-3">
+                <a [routerLink]="['/blog']" class="btn btn-outline-success btn-lg">Veja todas</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container-depoimento">
+    <div class="back"></div>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-4">
+                <figure class="depoimento">
+                    <div class="author">
+                        <img src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/331810/sq-sample7.jpg"
+                            alt="sq-sample7" />
+                        <h5>Pelican Steve</h5><span>Produtor rural</span>
+                    </div>
+                    <blockquote>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla non congue nisi, at
+                        rhoncus purus. Nullam vestibulum placerat maximus. Sed faucibus nisi mauris, id dignissim tellus
+                        scelerisque nec. Morbi rutrum tristique mauris. Integer sem metus, vestibulum ac bibendum sed,
+                        euismod ac ante. Donec eget viverra erat, ac hendrerit nisl. Cras aliquet, massa vel tempor
+                        facilisis, metus tortor luctus purus, sit amet vehicula ante nulla eget augue. Phasellus
+                        vulputate eros non quam tempus, ac pulvinar dui sagittis. </blockquote>
+                </figure>
+            </div>
+            <div class="col-4">
+                <figure class="depoimento">
+                    <div class="author">
+                        <img src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/331810/sq-sample10.jpg"
+                            alt="sq-sample10" />
+                        <h5>Max Conversion</h5><span>Agricultor</span>
+                    </div>
+                    <blockquote>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla non congue nisi, at
+                        rhoncus purus. Nullam vestibulum placerat maximus. Sed faucibus nisi mauris, id dignissim tellus
+                        scelerisque nec. Morbi rutrum tristique mauris. Integer sem metus, vestibulum ac bibendum sed,
+                        euismod ac ante. Donec eget viverra erat, ac hendrerit nisl. Cras aliquet, massa vel tempor
+                        facilisis, metus tortor luctus purus, sit amet vehicula ante nulla eget augue. Phasellus
+                        vulputate eros non quam tempus, ac pulvinar dui sagittis. </blockquote>
+                </figure>
+            </div>
+            <div class="col-4">
+                <figure class="depoimento">
+                    <div class="author">
+                        <img src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/331810/sq-sample12.jpg"
+                            alt="sq-sample12" />
+                        <h5>Eleanor Faint</h5><span>Latifundiário</span>
+                    </div>
+                    <blockquote>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla non congue nisi, at
+                        rhoncus purus. Nullam vestibulum placerat maximus. Sed faucibus nisi mauris, id dignissim tellus
+                        scelerisque nec. Morbi rutrum tristique mauris. Integer sem metus, vestibulum ac bibendum sed,
+                        euismod ac ante. Donec eget viverra erat, ac hendrerit nisl. Cras aliquet, massa vel tempor
+                        facilisis, metus tortor luctus purus, sit amet vehicula ante nulla eget augue. Phasellus
+                        vulputate eros non quam tempus, ac pulvinar dui sagittis. </blockquote>
+                </figure>
             </div>
         </div>
     </div>

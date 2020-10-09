@@ -2,8 +2,7 @@
     <div class="back-image"></div>
     <div class="container">
         <h1>
-            <span>Nossos </span>
-            <strong>Produtos</strong>
+            <span>Nossos produtos</span>
         </h1>
     </div>
 </header>
@@ -29,10 +28,10 @@
 
     <div class="row justify-content-center">
         <div class="col-md-3 produto-item" *ngFor="let produto of produtosFiltrados">
-            <a [routerLink]="['/produtos/detalhes/' + produto.id_produto + '/' + nomeAmigavel(produto.nome)]"
+            <a [routerLink]="['/produtos/detalhes/' + produto.id_produto + '/' + utilService.nomeAmigavel(produto.nome)]"
                 [queryParams]="{backTo: idCategoria || 0}">
                 <div class="produto-container">
-                    <img *ngIf="produto.imagem" [src]="imagemProduto(produto.imagem)" [alt]="produto.nome"
+                    <img *ngIf="produto.imagem" [src]="utilService.imagemProduto(produto.imagem)" [alt]="produto.nome"
                         class="imagem-produto">
                     <img *ngIf="!produto.imagem" src="assets/images/product.png" [alt]="produto.nome"
                         class="imagem-produto">

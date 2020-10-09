@@ -7,6 +7,7 @@ import { MetatagsService } from 'src/app/services/metatags/metatags.service';
 import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
 import { CategoriaService } from 'src/app/services/categoria/categoria.service';
 import { Categoria } from 'src/app/models/categoria';
+import { UtilService } from 'src/app/services/util/util.service';
 
 @Component({
     selector: 'app-produto-detalhe',
@@ -28,7 +29,8 @@ export class ProdutoDetalheComponent implements OnInit, OnDestroy {
         private produtoService: ProdutosService,
         private metatagsService: MetatagsService,
         private breadcrumbService: BreadcrumbService,
-        private categoriaService: CategoriaService
+        private categoriaService: CategoriaService,
+        public utilService: UtilService
     ) { }
 
     ngOnInit() {
@@ -55,7 +57,7 @@ export class ProdutoDetalheComponent implements OnInit, OnDestroy {
                     this.breadcrumbService.addRoute([
                         {
                             name: this.categoria.descricao,
-                            url: `/produtos/${this.categoria.id_categoria}/${this.nomeAmigavel(this.categoria.descricao)}`
+                            url: `/produtos/${this.categoria.id_categoria}/${this.utilService.nomeAmigavel(this.categoria.descricao)}`
                         },
                         { name: this.produto.nome }
                     ]);
@@ -86,14 +88,6 @@ export class ProdutoDetalheComponent implements OnInit, OnDestroy {
                 this.metatagsService.atualizaMetatagsPorProduto(this.produto);
                 this.setBreadcrumb();
             });
-    }
-
-    imagemProduto(imagem: string) {
-        return `${environment.url}/images/site/produto/${imagem}.jpg`;
-    }
-
-    nomeAmigavel(nome: string) {
-        return nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ /g, '-').toLowerCase();
     }
 
     ngOnDestroy() {

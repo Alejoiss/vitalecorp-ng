@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Coda+Caption:wght@800&display=swap");
+
 .close:focus {
     outline: none !important;
 }
@@ -7,7 +9,7 @@
 }
 
 .title-header {
-    height: 200px;
+    height: 95vh;
     margin-bottom: 15px;
     padding: 30px;
     background-size: cover !important;
@@ -15,30 +17,35 @@
 
     .back-image {
         height: 100%;
-        width: 70%;
+        width: 100%;
         background-color: rgba(234, 232, 141, 0.54);
         position: absolute;
         top: 0;
         left: 0;
-        background: rgb(2,0,36);
-        background: linear-gradient(90deg, rgba(2,0,36,0.8) 0%, rgba(9,9,121,0.7) 35%, rgba(0,212,255,0) 100%);
+        background: #0000009e;
     }
 
     h1 {
-        position: relative;
         z-index: 1;
         color: #fff;
         position: absolute;
         top: 50%;
-        transform: translateY(-50%);
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-transform: uppercase;
+        font-weight: bold;
+        text-align: center;
+        font-size: 50px;
+        border-top: 1px solid #fff;
+        border-bottom: 1px solid #fff;
+        padding: 30px;
+
+        span {
+            font-family: "Coda Caption", sans-serif;
+        }
 
         * {
             display: block;
-        }
-
-        strong {
-            text-transform: uppercase;
-            padding-left: 20px;
         }
     }
 }

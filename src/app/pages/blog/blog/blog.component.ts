@@ -5,6 +5,7 @@ import { Artigo } from 'src/app/models/artigo';
 import { ArtigoService } from 'src/app/services/artigo/artigo.service';
 import { environment } from 'src/environments/environment';
 import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
+import { UtilService } from 'src/app/services/util/util.service';
 
 @Component({
     selector: 'app-blog',
@@ -27,7 +28,8 @@ export class BlogComponent implements OnInit {
 
     constructor(
         private artigoService: ArtigoService,
-        private breadcrumbService: BreadcrumbService
+        private breadcrumbService: BreadcrumbService,
+        public utilService: UtilService
     ) { }
 
     ngOnInit() {
@@ -46,6 +48,12 @@ export class BlogComponent implements OnInit {
         this.breadcrumbService.addRoute([
             {name: 'Blog'}
         ]);
+
+        window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: 'smooth'
+        });
     }
 
     getArtigos() {
@@ -58,17 +66,8 @@ export class BlogComponent implements OnInit {
             });
     }
 
-    scapeText(text: string) {
-        const textoSemHTML = text.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/\\n/g, ' ');
-        return textoSemHTML.length > 200 ? (textoSemHTML.substr(0, 200) + '... Ver mais') : textoSemHTML;
-    }
-
     filtrarArtigos(pesquisa: string) {
         this.pesquisaSubject.next(pesquisa);
-    }
-
-    imagemArtigo(imagem: string) {
-        return `${environment.url}/images/site/artigo/${imagem}.jpg`;
     }
 
     verificaScroll() {
@@ -79,9 +78,5 @@ export class BlogComponent implements OnInit {
                 this.getArtigos();
             }
         }
-    }
-
-    artigoAmigavel(nome: string) {
-        return nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ /g, '-').toLowerCase();
     }
 }

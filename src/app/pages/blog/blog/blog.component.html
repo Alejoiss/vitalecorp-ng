@@ -2,8 +2,7 @@
     <div class="back-image"></div>
     <div class="container">
         <h1>
-            <span>Acompanhe nosso</span>
-            <strong>Blog</strong>
+            <span>Blog</span>
         </h1>
     </div>
 </header>
@@ -26,12 +25,12 @@
     <div class="row" *ngIf="!loading">
         <div class="col-12">
             <div class="card-columns">
-                <a *ngFor="let artigo of artigos" [routerLink]="['/blog/', artigo.id_artigo, artigoAmigavel(artigo.titulo)]">
+                <a *ngFor="let artigo of artigos" [routerLink]="['/blog/', artigo.id_artigo, utilService.nomeAmigavel(artigo.titulo)]">
                     <div class="card" [title]="artigo.titulo">
-                        <img [src]="imagemArtigo(artigo.imagens[0].id_imagem)" class="card-img-top" [alt]="artigo.titulo">
+                        <img [src]="utilService.imagemArtigo(artigo.imagens[0].id_imagem)" class="card-img-top" [alt]="artigo.titulo">
                         <div class="card-body">
                             <h5 class="card-title">{{ artigo.titulo }}</h5>
-                            <p class="card-text">{{ scapeText(artigo.conteudo) }}</p>
+                            <p class="card-text">{{ utilService.scapeText(artigo.conteudo) }}</p>
                             <p class="card-text"><small
                                     class="text-muted">{{ artigo.data_cadastro | date:'dd/MM/yyyy'}}</small></p>
                         </div>
