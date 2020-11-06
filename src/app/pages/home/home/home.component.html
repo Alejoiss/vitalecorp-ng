@@ -93,6 +93,52 @@
     </div>
 </section>
 
+<section class="infography">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h2 class="font-weight-bold mb-3">Nossos números</h2>
+            </div>
+            <div class="col-md-3 d-flex">
+                <div>
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div>
+                    <h5><strong class="fs-40">20%</strong></h5>
+                    <span>Crescimento anual do mercado de insumos biológicos</span>
+                </div>
+            </div>
+            <div class="col-md-3 d-flex">
+                <div>
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div>
+                    <h5><strong class="fs-40">10mi</strong></h5>
+                    <span>Hectares cultivados por ano com nossos produtos</span>
+                </div>
+            </div>
+            <div class="col-md-3 d-flex">
+                <div>
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <div>
+                    <h5><strong class="fs-40">10</strong></h5>
+                    <span>Países no mundo utilizam produtos Vitalecorp</span>
+                </div>
+            </div>
+            <div class="col-md-3 d-flex">
+                <div>
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                    <h5><strong class="fs-40">27</strong></h5>
+                    <span>Estados atendidos no Brasil</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <section class="culturas-homepage" *ngIf="artigos.length">
     <div class="container-fluid">
         <div class="row">
@@ -104,7 +150,8 @@
         </div>
         <div class="row row-culturas justify-content-center">
             <div class="col-md-2" *ngFor="let cultura of culturasHomepage">
-                <a [routerLink]="['/produtos/por-cultura/', cultura.id_cultura_homepage, utilService.nomeAmigavel(cultura.nome)]">
+                <a
+                    [routerLink]="['/produtos/por-cultura/', cultura.id_cultura_homepage, utilService.nomeAmigavel(cultura.nome)]">
                     <div class="card" [title]="cultura.nome">
                         <figure>
                             <img [src]="utilService.imagemCulturaHomepage(cultura.id_imagem)" class="card-img-top"
