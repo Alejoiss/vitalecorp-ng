@@ -24,4 +24,8 @@ export class UtilService {
     imagemProduto(imagem: string) {
         return `${environment.url}/images/site/produto/${imagem}.jpg`;
     }
+
+    imagemCulturaHomepage(imagem: string) {
+        return `${environment.url}/images/site/cultura-homepage/${imagem}.jpg`;
+    }
 }

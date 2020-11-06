@@ -12,12 +12,16 @@ export class ProdutosService {
         private http: HttpClient
     ) { }
 
-    getProdutos(categoria: number): Observable<any> {
-        if (categoria) {
-            return this.http.get(`${environment.url}api/produto/list?categoria=${categoria}`);
+    getProdutos(idCategoria: number): Observable<any> {
+        if (idCategoria) {
+            return this.http.get(`${environment.url}api/produto/list?idCategoria=${idCategoria}`);
         }
 
         return this.http.get(`${environment.url}api/produto/list`);
+    }
+
+    getProdutosPorCultura(idCultura: number): Observable<any> {
+        return this.http.get(`${environment.url}api/produto/list-por-cultura?idCultura=${idCultura}`);
     }
 
     getProdutoDetalhe(id: number): Observable<any> {

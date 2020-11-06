@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { ProdutosComponent } from './produtos/produtos.component';
 import { ProdutoDetalheComponent } from './produto-detalhe/produto-detalhe.component';
+import { ProdutosPorCulturaComponent } from './produtos-por-cultura/produtos-por-cultura.component';
 
 
 const routes: Routes = [
@@ -14,12 +15,16 @@ const routes: Routes = [
         component: ProdutosComponent
     },
     {
-        path: 'destalhes/:id',
+        path: 'detalhes/:id',
         component: ProdutoDetalheComponent
     },
     {
         path: 'detalhes/:id/:nome',
         component: ProdutoDetalheComponent
+    },
+    {
+        path: 'por-cultura/:idCultura/:nome',
+        component: ProdutosPorCulturaComponent
     }
 ];
 

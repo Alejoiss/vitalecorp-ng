@@ -5,10 +5,11 @@ import { ComponentsModule } from 'src/app/components/components.module';
 import { ProdutoDetalheComponent } from './produto-detalhe/produto-detalhe.component';
 import { ProdutosRoutingModule } from './produtos-routing.module';
 import { ProdutosComponent } from './produtos/produtos.component';
+import { ProdutosPorCulturaComponent } from './produtos-por-cultura/produtos-por-cultura.component';
 
 
 @NgModule({
-    declarations: [ProdutosComponent, ProdutoDetalheComponent],
+    declarations: [ProdutosComponent, ProdutoDetalheComponent, ProdutosPorCulturaComponent],
     imports: [
         CommonModule,
         ProdutosRoutingModule,

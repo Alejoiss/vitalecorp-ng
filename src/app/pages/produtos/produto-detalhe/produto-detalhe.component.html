@@ -2,8 +2,8 @@
     <div class="back-image"></div>
     <div class="container">
         <h1>
-            <span>Nossos </span>
-            <strong>Produtos</strong>
+            <span>Nossos produtos</span>
+            <small *ngIf="!loading">{{ produto.nome }}</small>
         </h1>
     </div>
 </header>
@@ -15,7 +15,7 @@
 <div class="container p-b-20" *ngIf="!loading" id="topo">
     <div class="row">
         <div class="col-2">
-            <img *ngIf="imagens[0]" [src]="imagemProduto(imagens[0].id_imagem)" [alt]="produto.nome"
+            <img *ngIf="imagens[0]" [src]="utilService.imagemProduto(imagens[0].id_imagem)" [alt]="produto.nome"
                 class="imagem-produto">
             <img *ngIf="!imagens[0]" src="assets/images/product.png" [alt]="produto.nome" class="imagem-produto">
         </div>

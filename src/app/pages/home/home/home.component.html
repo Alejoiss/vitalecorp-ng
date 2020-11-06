@@ -44,15 +44,12 @@
                     <p class="indent">
                         Contribuindo com o desenvolvimento sustentável do agronegócio com vasta experiência no mercado
                         agrícola, a Vitale Corp Agroscience oferece qualidade e tecnologia de última geração, inovando
-                        com o
-                        melhor conjunto de soluções agronômicas do mercado.
+                        com o melhor conjunto de soluções agronômicas do mercado.
                     </p>
                     <p class="indent">
                         Sempre ao lado do produtor rural, comercializando produtos de alta qualidade, a empresa preza
-                        pela
-                        utilização de tecnologias adequadas e seguras na preservação alimentar e ambiental, contribuindo
-                        com
-                        a sustentabilidade do agronegócio.
+                        pela utilização de tecnologias adequadas e seguras na preservação alimentar e ambiental,
+                        contribuindo com a sustentabilidade do agronegócio.
                     </p>
                     <p class="indent">
                         Vitale Corp uma empresa desenvolvida em 3 pilares, tecnologia, qualidade e respeito ao meio
@@ -96,7 +93,40 @@
     </div>
 </section>
 
-<section class="ultimas-noticias">
+<section class="culturas-homepage" *ngIf="artigos.length">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="header">
+                    <h2>O produto certo para sua cultura</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row row-culturas justify-content-center">
+            <div class="col-md-2" *ngFor="let cultura of culturasHomepage">
+                <a [routerLink]="['/produtos/por-cultura/', cultura.id_cultura_homepage, utilService.nomeAmigavel(cultura.nome)]">
+                    <div class="card" [title]="cultura.nome">
+                        <figure>
+                            <img [src]="utilService.imagemCulturaHomepage(cultura.id_imagem)" class="card-img-top"
+                                [alt]="cultura.nome">
+                        </figure>
+                        <div class="card-body">
+                            <h5 class="card-title">{{ cultura.nome }}</h5>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-auto mt-5 mb-3">
+                <a [routerLink]="['/produtos']" class="btn btn-outline-success btn-lg">Todos os produtos</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ultimas-noticias bg-gray" *ngIf="artigos.length">
     <div class="container-fluid">
         <div class="row">
             <div class="col-12">
@@ -123,7 +153,7 @@
 
         <div class="row justify-content-center">
             <div class="col-md-auto mt-5 mb-3">
-                <a [routerLink]="['/blog']" class="btn btn-outline-success btn-lg">Veja todas</a>
+                <a [routerLink]="['/blog']" class="btn btn-outline-success btn-lg">Veja todas as notícias</a>
             </div>
         </div>
     </div>

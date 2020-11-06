@@ -1,0 +1,37 @@
+.title-header {
+    background: url("/assets/images/headers/produtos.jpg") no-repeat scroll center center;
+}
+
+a {
+    color: #333;
+    text-decoration: none;
+}
+
+h1 small {
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+.produto-item {
+    padding: 20px;
+
+    .produto-container {
+        cursor: pointer;
+        padding: 10px;
+        text-align: center;
+        transition: all .4s ease;
+
+        .imagem-produto {
+            max-width: 100%;
+        }
+
+        .titulo {
+            margin-top: 10px;
+        }
+
+        &:hover {
+            background-color: #f2f2f2;
+            box-shadow: 0 0 5px 1px #ccc;
+        }
+    }
+}

@@ -3,6 +3,7 @@
     <div class="container">
         <h1>
             <span>Nossos produtos</span>
+            <small *ngIf="idCategoria">{{ categoria.descricao }}</small>
         </h1>
     </div>
 </header>
