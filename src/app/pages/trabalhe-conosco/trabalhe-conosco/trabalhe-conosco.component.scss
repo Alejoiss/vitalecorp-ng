@@ -11,6 +11,59 @@ select {
     padding: 20px;
 }
 
+.card-vaga,
+.card-vaga-nao-encontrada {
+    padding: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: none;
+
+    .card-body {
+        color: #fff;
+        transition: all 0.4s ease;
+        position: relative;
+
+        * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-back {
+            position: absolute;
+            width: 100%;
+            bottom: 0;
+            left: 0;
+            z-index: 0;
+            height: 200px;
+
+            background: -moz-linear-gradient(top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.65) 100%);
+            background: -webkit-linear-gradient(top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.65) 100%);
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.65) 100%);
+            filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00000000', endColorstr='#a6000000',GradientType=0 );
+        }
+    }
+}
+
+.card-vaga {
+    .card-body {
+        background: #3f51b5;
+
+        &.selecionada {
+            background: #81c233;
+        }
+    }
+}
+
+.card-vaga-nao-encontrada {
+    .card-body {
+        background: #c2336f;
+
+        &.selecionada {
+            background: #c23333;
+        }
+    }
+}
+
 .documentoContainer {
     width: 100%;
     margin: 10px auto;
@@ -30,67 +83,12 @@ select {
     }
 }
 
-.accordion {
-    button:active, button:focus {
-        outline: none !important;
-        box-shadow: none !important;
-        text-decoration: none;
-    }
-
-    .card {
-        border-style: dotted;
-        margin-bottom: 10px;
-        border-color: rgba(0, 0, 0, 0.5);
-    }
-
-    .card-header {
-        background-color: #fff;
-        padding: 5px;
-        transition: all .4s ease;
-
-        button {
-            transition: all .4s ease;
-            color: #333;
-
-            i {
-                transition: all .4s ease;
-                transform: rotate(0deg);
-            }
-
-            &.collapsed {
-                i {
-                    transform: rotate(-90deg);
-                }
-            }
-        }
-    }
-
-    .body {
-        transition: all .4s ease;
-        background-color: #f8f8f8;
-    }
-
-    &.selecionada {
-        .card-header {
-            background-color: #C8E6C9;
-        }
-
-        button {
-            color: #114c14 !important;
-        }
-
-        .body {
-            background-color: #f1fff1;
-        }
-    }
-}
-
 .form-group {
     margin-bottom: 2rem;
 }
 
 .vaga-nao-encontrada {
-    transition: all .4s ease;
+    transition: all 0.4s ease;
     position: relative;
     word-wrap: break-word;
     background-color: #fff;

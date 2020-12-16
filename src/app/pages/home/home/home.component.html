@@ -17,7 +17,7 @@
             style="display: block; width: 100%;" class="back-slide">
         <div class="back-image"></div>
         <div class="vagas">
-            <img src="assets/images/temos-vagas.png" alt="Vitalecorp" class="img-vaga">
+            <img src="assets/images/temos-vagas.png" alt="Vitale Corp" class="img-vaga">
             <p>Venha fazer parte da nossa equipe</p>
             <p class="text-muted">Clique aqui e conheça as nossas vagas</p>
         </div>
@@ -28,65 +28,51 @@
         <div class="back-image"></div>
         <div class="representantes">
             <div class="row-container">
-                <img src="assets/images/lupa-representante.png" alt="Vitalecorp" class="img-representante">
+                <img src="assets/images/lupa-representante.png" alt="Vitale Corp" class="img-representante">
                 <h3>Encontre o representante mais próximo a você!</h3>
             </div>
-            <p class="text-muted">Clique aqui saber mais</p>
+            <p class="text-muted">Clique aqui para saber mais</p>
         </div>
     </slide>
 </carousel>
 
-<section class="bg-dark">
-    <div class="container-fluid">
-        <div class="container">
-            <div class="row">
-                <div class="col-7 text-white">
-                    <p class="indent">
-                        Contribuindo com o desenvolvimento sustentável do agronegócio com vasta experiência no mercado
-                        agrícola, a Vitale Corp Agroscience oferece qualidade e tecnologia de última geração, inovando
-                        com o melhor conjunto de soluções agronômicas do mercado.
-                    </p>
-                    <p class="indent">
-                        Sempre ao lado do produtor rural, comercializando produtos de alta qualidade, a empresa preza
-                        pela utilização de tecnologias adequadas e seguras na preservação alimentar e ambiental,
-                        contribuindo com a sustentabilidade do agronegócio.
-                    </p>
-                    <p class="indent">
-                        Vitale Corp uma empresa desenvolvida em 3 pilares, tecnologia, qualidade e respeito ao meio
-                        ambiente.
-                    </p>
-                </div>
-                <div class="col-5 container-image text-center">
-                    <div>
-                        <img src="assets/images/logo.png" alt="Vitalecorp" class="img-logo">
-                        <a routerLink="/sobre" class="btn btn-link">Conheça mais nossa história</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
 <section class="bg-gray">
     <div class="container">
         <div class="row">
-            <div class="col-6 embed-responsive embed-responsive-16by9">
+            <div class="col-4 embed-responsive embed-responsive-16by9">
                 <iframe src="https://www.youtube.com/embed/IhpQRvN-qhQ" frameborder="0"
                     allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
-            <div class="col-6">
-                <h5 class="font-weight-bold">Nossa missão</h5>
-                <p class="indent text-justify">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque vel purus quis ante pharetra
-                    volutpat. Phasellus nec leo tortor. Etiam semper lacus vel eros porta tempor. Suspendisse eleifend,
-                    sem non scelerisque ullamcorper, urna dui rutrum odio, et posuere dolor tellus nec sem. Sed accumsan
-                    odio quis vehicula faucibus.
+            <div class="col-8">
+                <p class="indent lang-pt-br">
+                    Empresa 100% brasileira que contribui para o desenvolvimento do agronegócio com fabricação de
+                    fertilizantes foliares especiais e biológicos voltados ao aumento da produtividade nas lavouras.
                 </p>
-                <p class="indent text-justify">
-                    Vivamus in dignissim lacus. Maecenas leo magna, sollicitudin et turpis vestibulum, pellentesque
-                    ultricies risus. Aenean sollicitudin nisi nibh. Aliquam lobortis accumsan urna eu maximus. Phasellus
-                    feugiat condimentum leo, eu gravida turpis lobortis eget. Donec nibh neque, pharetra a rutrum sit
-                    amet, placerat in leo.
+                <p class="indent lang-pt-br">
+                    Buscando sempre inovação para o setor, realiza pesquisas em parceira com as principais
+                    universidades e centros de estudos agronômicos do País, o que reforça a credibilidade de seu
+                    portfólio, com mais de 100 produtos distribuídos no Brasil.
+                </p>
+
+                <p class="indent lang-en-us">
+                    100% Brazilian company that contributes to the development of agribusiness with the manufacture of
+                    special and biological foliar fertilizers aimed at increasing productivity in crops.
+                </p>
+                <p class="indent lang-en-us">
+                    Always seeking innovation for the sector, it conducts research in partnership with the main
+                    universities and centers of agronomic studies in the country, which reinforces the credibility of
+                    its portfolio, with more than 100 products distributed in Brazil.
+                </p>
+
+                <p class="indent lang-es">
+                    Empresa 100% brasileña que contribuye al desarrollo de la agroindustria con la fabricación de
+                    fertilizantes foliares especiales y biológicos destinados a incrementar la productividad de los
+                    cultivos.
+                </p>
+                <p class="indent lang-es">
+                    Buscando siempre la innovación para el sector, realiza investigaciones en alianza con las
+                    principales universidades y centros de estudios agronómicos del país, lo que refuerza la
+                    credibilidad de su portafolio, con más de 100 productos distribuidos en Brasil.
                 </p>
             </div>
         </div>
@@ -123,7 +109,7 @@
                 </div>
                 <div>
                     <h5><strong class="fs-40">10</strong></h5>
-                    <span>Países no mundo utilizam produtos Vitalecorp</span>
+                    <span>Países no mundo utilizam produtos Vitale Corp</span>
                 </div>
             </div>
             <div class="col-md-3 d-flex">
@@ -174,7 +160,7 @@
 </section>
 
 <section class="ultimas-noticias bg-gray" *ngIf="artigos.length">
-    <div class="container-fluid">
+    <div class="container">
         <div class="row">
             <div class="col-12">
                 <div class="header">
@@ -185,13 +171,17 @@
         <div class="row row-noticias">
             <div class="col-4" *ngFor="let artigo of artigos">
                 <a [routerLink]="['/blog/', artigo.id_artigo, utilService.nomeAmigavel(artigo.titulo)]">
-                    <div class="card" [title]="artigo.titulo">
+                    <div class="card card-noticia">
                         <figure>
                             <img [src]="utilService.imagemArtigo(artigo.imagens[0].id_imagem)" class="card-img-top"
                                 [alt]="artigo.titulo">
                         </figure>
-                        <div class="card-body">
-                            <h5 class="card-title">{{ artigo.titulo }}</h5>
+                        <div class="card-body text-center">
+                            <h6 class="card-title bold">{{ artigo.titulo }}</h6>
+                            <a class="btn btn-outline-success btn-sm">
+                                Ver notícia
+                            </a>
+                            <div class="card-back"></div>
                         </div>
                     </div>
                 </a>
@@ -208,7 +198,7 @@
 
 <section class="container-depoimento">
     <div class="back"></div>
-    <div class="container-fluid">
+    <div class="container">
         <div class="row">
             <div class="col-4">
                 <figure class="depoimento">

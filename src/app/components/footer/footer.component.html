@@ -4,7 +4,7 @@
             <div class="col-3">
                 <div class="logo-container">
                     <a [routerLink]="['/']" routerLinkActive="active">
-                        <img src="assets/images/logo.png" alt="Vitalecorp Agroscience" class="img-logo">
+                        <img src="assets/images/logo.png" alt="Vitale Corp Agroscience" class="img-logo">
                     </a>
                     <div class="social">
                         <a href="https://www.facebook.com/VitaleCorpAgroscience" target="_blank"
@@ -22,7 +22,7 @@
                 <h4>Mapa do site</h4>
                 <div class="row m-t-20">
                     <div class="col-12">
-                        <a [routerLink]="['/sobre']">Sobre nós</a>
+                        <a [routerLink]="['/quem-somos']">Quem somos</a>
                         <a [routerLink]="['/produtos']">Produtos</a>
                         <a [routerLink]="['/representantes']">Representantes</a>
                         <a [routerLink]="['/downloads']">Downloads</a>
@@ -35,8 +35,8 @@
                 <div class="row m-t-20">
                     <div class="col-md-3">
                         <h4><i class="fa fa-phone"></i>Telefones</h4>
-                        <span>+55 66 3498 9460</span><br>
-                        <span>+55 66 3498 9450</span>
+                        <a target="_blank" href="tel:+556634989460">+55 66 3498 9460</a><br>
+                        <a target="_blank" href="tel:+556634989450">+55 66 3498 9450</a>
                     </div>
                     <div class="col-md-3">
                         <h4><i class="fa fa-map-marker"></i>Endereço</h4>
@@ -55,5 +55,5 @@
 </footer>
 
 <div id="copyright">
-    Vitalecorp Agroscience® | Todos os direitos revervados {{ hoje | date:'yyyy' }}
+    Vitale Corp Agroscience® | Todos os direitos revervados {{ hoje | date:'yyyy' }}
 </div>

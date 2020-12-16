@@ -14,6 +14,10 @@ const routes: Routes = [
         loadChildren: './pages/sobre/sobre.module#SobreModule',
     },
     {
+        path: 'quem-somos',
+        loadChildren: './pages/sobre/sobre.module#SobreModule',
+    },
+    {
         path: 'produtos',
         loadChildren: './pages/produtos/produtos.module#ProdutosModule',
     },

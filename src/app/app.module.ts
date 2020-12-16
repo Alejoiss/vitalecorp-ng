@@ -12,12 +12,14 @@ import { ToastrModule } from 'ngx-toastr';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { ComponentsModule } from './components/components.module';
+import { ModalVagaComponent } from './components/modal-vaga/modal-vaga.component';
 
 registerLocaleData(localeBr, 'pt');
 
 @NgModule({
     declarations: [
         AppComponent,
+        ModalVagaComponent
     ],
     imports: [
         BrowserModule,
@@ -34,5 +36,8 @@ registerLocaleData(localeBr, 'pt');
         { provide: LOCALE_ID, useValue: 'pt' }
     ],
     bootstrap: [AppComponent],
+    entryComponents: [
+        ModalVagaComponent
+    ]
 })
 export class AppModule { }

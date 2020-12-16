@@ -1,0 +1,23 @@
+<div class="card mb-3" style="max-width: 540px;">
+    <button type="button" class="close" (click)="closeModal()">
+        <span aria-hidden="true">&times;</span>
+    </button>
+    <div class="row no-gutters">
+        <div class="col-md-4">
+            <img [src]="utilService.imagemVaga(vaga.id_imagem)" class="card-img" [alt]="vaga.nome">
+        </div>
+        <div class="col-md-8">
+            <div class="card-body">
+                <h5 class="card-title">{{ vaga.nome }} </h5>
+                <p class="card-text" [innerHTML]="getVagaDescricao()"></p>
+            </div>
+            <div class="card-footer full-width">
+                <div class="pull-right">
+                    <a class="pointer card-link pointer mr-2" (click)="closeModal()">Fechar</a>
+                    <button class="pointer btn btn-outline-success" (click)="closeModal(true)">Selecionar vaga</button>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>

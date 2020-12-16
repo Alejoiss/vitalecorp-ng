@@ -33,6 +33,8 @@
 
     a {
         font-weight: bold;
+        text-transform: uppercase;
+        font-size: 14px;
     }
 }
 
@@ -60,4 +62,10 @@
 
 .dropdown-menu a{
     color: #333 !important;
+}
+
+.img-previsao {
+    cursor: default !important;
+    position: relative;
+    top: -2px;
 }

@@ -25,6 +25,10 @@ export class AppComponent implements OnInit {
             if (event instanceof NavigationEnd) {
                 this.url = event.url;
                 this.verificaScroll();
+                window.scrollTo({
+                    top: 0,
+                    left: 0,
+                });
             }
         });
     }

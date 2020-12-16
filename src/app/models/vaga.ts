@@ -1,9 +1,10 @@
+// tslint:disable: variable-name
 export class Vaga {
     ativa: string;
     descricao: string;
-    // tslint:disable-next-line: variable-name
     id_vaga: number;
     nome: string;
+    id_imagem: string;
 
     selecionada?: boolean;
     arquivo?: File;

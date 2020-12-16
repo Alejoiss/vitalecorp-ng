@@ -64,7 +64,7 @@ section {
         border-top: 1px solid #000;
         border-bottom: 1px solid #000;
         padding: 20px;
-        font-family: "Coda Caption", sans-serif;
+        font-family: "Raleway", sans-serif;
         display: table;
         margin: 0.5em auto;
     }
@@ -84,37 +84,6 @@ section {
 
     h5 {
         text-align: center;
-    }
-}
-
-.ultimas-noticias {
-    .row-noticias a {
-        color: inherit;
-    }
-
-    .header h2 {
-        text-transform: uppercase;
-        font-weight: bold;
-        text-align: center;
-        font-size: 40px;
-        border-top: 1px solid #000;
-        border-bottom: 1px solid #000;
-        padding: 20px;
-        font-family: "Coda Caption", sans-serif;
-        display: table;
-        margin: 0.5em auto;
-    }
-
-    figure {
-        max-height: 300px;
-        overflow: hidden;
-
-        img {
-            width: 100%;
-            object-fit: cover;
-            height: 300px;
-            object-position: top;
-        }
     }
 }
 
@@ -221,6 +190,72 @@ section {
                 color: #000000;
                 top: 50%;
                 font-weight: 500;
+            }
+        }
+    }
+}
+
+.ultimas-noticias {
+    .header h2 {
+        text-transform: uppercase;
+        font-weight: bold;
+        text-align: center;
+        font-size: 40px;
+        border-top: 1px solid #000;
+        border-bottom: 1px solid #000;
+        padding: 20px;
+        font-family: "Raleway", sans-serif;
+        display: table;
+        margin: 0.5em auto;
+    }
+
+    .card-noticia {
+        padding: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        border: none;
+        transition: all .4s ease;
+
+        &:hover {
+            box-shadow: 0 0 5px 1px #ccc;
+        }
+
+        figure {
+            max-height: 300px;
+            overflow: hidden;
+            margin: 0;
+
+            img {
+                width: 100%;
+                object-fit: cover;
+                height: 300px;
+                object-position: top;
+            }
+        }
+
+        .card-body {
+            color: #fff;
+            transition: all 0.4s ease;
+            position: relative;
+            background: #81c233;
+
+            * {
+                position: relative;
+                z-index: 1;
+            }
+
+            .card-back {
+                position: absolute;
+                width: 100%;
+                bottom: 0;
+                left: 0;
+                z-index: 0;
+                height: 200px;
+
+                background: -moz-linear-gradient(top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.65) 100%);
+                background: -webkit-linear-gradient(top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.65) 100%);
+                background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.65) 100%);
+                filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00000000', endColorstr='#a6000000',GradientType=0 );
             }
         }
     }

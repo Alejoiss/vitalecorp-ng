@@ -6,6 +6,9 @@ import { VagaService } from 'src/app/services/vaga/vaga.service';
 import { ToastrService } from 'ngx-toastr';
 import { Candidato } from '../../../models/candidato';
 import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
+import { UtilService } from 'src/app/services/util/util.service';
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { ModalVagaComponent } from '../../../components/modal-vaga/modal-vaga.component';
 
 @Component({
     selector: 'app-trabalhe-conosco',
@@ -27,11 +30,13 @@ export class TrabalheConoscoComponent implements OnInit {
     sending: boolean;
 
     constructor(
+        public utilService: UtilService,
         private formBuilder: FormBuilder,
         private vagaService: VagaService,
         private domSanitizer: DomSanitizer,
         private toastrService: ToastrService,
-        private breadcrumbService: BreadcrumbService
+        private breadcrumbService: BreadcrumbService,
+        private bsModalService: BsModalService
     ) { }
 
     ngOnInit() {
@@ -131,7 +136,25 @@ export class TrabalheConoscoComponent implements OnInit {
     }
 
     passoAnterior() {
+        this.vagaNaoEncontrada = false;
         this.passo = 1;
+    }
+
+    abrirDescricaoVaga(vaga: Vaga) {
+        const modal = this.bsModalService.show(ModalVagaComponent, {
+            initialState: {
+                vaga
+            },
+            class: 'modal-lg'
+        });
+
+        modal.content.onSeleciona.subscribe(
+            (selecionada: boolean) => {
+                if (selecionada) {
+                    vaga.selecionada = true;
+                }
+            }
+        );
     }
 
     salvar() {

@@ -1,5 +1,10 @@
 <div [class]="classe">
     <div class="sub-navbar">
+        <span class="d-inline-block mr-5" *ngIf="weather">
+            {{ weather.location.name }} |
+            {{ weather.current.temp_c }}º
+            <img class="img-previsao" [src]="weather.current.condition.icon" [alt]="weather.current.condition.text">
+        </span>
         <span class="d-inline-block">
             <span class="lang-pt-br">Selecione o seu idioma</span>
             <span class="lang-en-us">Select your language</span>
@@ -21,10 +26,10 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav ml-auto">
                 <li class="nav-item">
-                    <a class="nav-link" [routerLink]="['/sobre']" routerLinkActive="active">
-                        <span class="lang-pt-br">Sobre nós</span>
+                    <a class="nav-link" [routerLink]="['/quem-somos']" routerLinkActive="active">
+                        <span class="lang-pt-br">Quem somos</span>
                         <span class="lang-en-us">About us</span>
-                        <span class="lang-es">Sobre nosotros</span>
+                        <span class="lang-es">Quien somos</span>
                     </a>
                 </li>
                 <li class="nav-item dropdown">

@@ -19,7 +19,7 @@ export class SobreComponent implements OnInit {
 
     ngOnInit() {
         this.breadcrumbService.addRoute([
-            { name: 'Sobre nós' }
+            { name: 'Quem somos' }
         ]);
     }
 

@@ -28,4 +28,8 @@ export class UtilService {
     imagemCulturaHomepage(imagem: string) {
         return `${environment.url}/images/site/cultura-homepage/${imagem}.jpg`;
     }
+
+    imagemVaga(imagem: string) {
+        return `${environment.url}/images/site/vaga/${imagem}.jpg`;
+    }
 }

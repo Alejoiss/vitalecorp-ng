@@ -5,7 +5,6 @@ import { RouterModule } from '@angular/router';
 
 import { FooterComponent } from './footer/footer.component';
 import { LoaderComponent } from './loader/loader.component';
-import { ModalRepresentanteComponent } from './modal-representante/modal-representante.component';
 import { NavbarComponent } from './navbar/navbar.component';
 import { BreadcrumbComponent } from './breadcrumb/breadcrumb.component';
 
@@ -13,7 +12,6 @@ import { BreadcrumbComponent } from './breadcrumb/breadcrumb.component';
     declarations: [
         FooterComponent,
         LoaderComponent,
-        ModalRepresentanteComponent,
         NavbarComponent,
         BreadcrumbComponent
     ],
@@ -28,8 +26,5 @@ import { BreadcrumbComponent } from './breadcrumb/breadcrumb.component';
         NavbarComponent,
         BreadcrumbComponent
     ],
-    entryComponents: [
-        ModalRepresentanteComponent
-    ]
 })
 export class ComponentsModule { }

@@ -1,20 +1,20 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ModalRepresentanteComponent } from './modal-representante.component';
+import { ModalVagaComponent } from './modal-vaga.component';
 
-describe('ModalRepresentanteComponent', () => {
-  let component: ModalRepresentanteComponent;
-  let fixture: ComponentFixture<ModalRepresentanteComponent>;
+describe('ModalVagaComponent', () => {
+  let component: ModalVagaComponent;
+  let fixture: ComponentFixture<ModalVagaComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ModalRepresentanteComponent ]
+      declarations: [ ModalVagaComponent ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ModalRepresentanteComponent);
+    fixture = TestBed.createComponent(ModalVagaComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

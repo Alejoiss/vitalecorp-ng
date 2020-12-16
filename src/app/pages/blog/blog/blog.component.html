@@ -25,14 +25,19 @@
     <div class="row" *ngIf="!loading">
         <div class="col-12">
             <div class="card-columns">
-                <a *ngFor="let artigo of artigos" [routerLink]="['/blog/', artigo.id_artigo, utilService.nomeAmigavel(artigo.titulo)]">
-                    <div class="card" [title]="artigo.titulo">
-                        <img [src]="utilService.imagemArtigo(artigo.imagens[0].id_imagem)" class="card-img-top" [alt]="artigo.titulo">
-                        <div class="card-body">
-                            <h5 class="card-title">{{ artigo.titulo }}</h5>
-                            <p class="card-text">{{ utilService.scapeText(artigo.conteudo) }}</p>
-                            <p class="card-text"><small
-                                    class="text-muted">{{ artigo.data_cadastro | date:'dd/MM/yyyy'}}</small></p>
+                <a *ngFor="let artigo of artigos"
+                    [routerLink]="['/blog/', artigo.id_artigo, utilService.nomeAmigavel(artigo.titulo)]">
+                    <div class="card card-noticia">
+                        <figure>
+                            <img [src]="utilService.imagemArtigo(artigo.imagens[0].id_imagem)" class="card-img-top"
+                                [alt]="artigo.titulo">
+                        </figure>
+                        <div class="card-body text-center">
+                            <h6 class="card-title">{{ artigo.titulo }}</h6>
+                            <a class="btn btn-outline-success btn-sm">
+                                Ver notícia
+                            </a>
+                            <div class="card-back"></div>
                         </div>
                     </div>
                 </a>
@@ -41,7 +46,8 @@
     </div>
     <div class="row" *ngIf="loadingMore">
         <div class="col-md-12">
-            <h3 class="text-muted text-center pt-3 pb-3">Carregando mais notícias <i class="fas fa-spinner fa-pulse"></i></h3>
+            <h3 class="text-muted text-center pt-3 pb-3">Carregando mais notícias <i
+                    class="fas fa-spinner fa-pulse"></i></h3>
         </div>
     </div>
 </div>

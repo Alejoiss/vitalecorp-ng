@@ -36,7 +36,7 @@ export class ContatoComponent implements OnInit {
         });
 
         this.breadcrumbService.addRoute([
-            {name: 'Contato'}
+            { name: 'Contato' }
         ]);
     }
 
@@ -47,10 +47,12 @@ export class ContatoComponent implements OnInit {
     setTelefoneValue() {
         const value = this.f.telefone.value;
 
-        if (value.length > 10) {
-            this.maskTelefone = '(00) 00000-0000';
-        } else {
-            this.maskTelefone = '(00) 0000-00009';
+        if (value) {
+            if (value.length > 10) {
+                this.maskTelefone = '(00) 00000-0000';
+            } else {
+                this.maskTelefone = '(00) 0000-00009';
+            }
         }
     }
 
@@ -62,11 +64,11 @@ export class ContatoComponent implements OnInit {
             this.contatoService.enviaEmail(contato)
                 .subscribe(() => {
                     this.sending = false;
-                    this.form.reset();
+                    // this.form.reset();
                     this.toastr.success('Mensagem enviada com sucesso! Aguarde, entraremos em contato o mais rápido possível.');
                 }, () => {
                     this.sending = false;
-                    this.form.reset();
+                    // this.form.reset();
                     this.toastr.error('Houve um problema ao enviar sua mensagem. Tente novamente mais tarde.');
                 });
         } else {

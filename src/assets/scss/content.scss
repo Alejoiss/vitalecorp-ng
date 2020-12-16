@@ -47,3 +47,15 @@ app-root {
         display: block;
     }
 }
+
+@media (max-width: 768px) {
+    .modal .img-card-container {
+        text-align: center;
+
+        .card-img {
+            width: 85px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+    }
+}

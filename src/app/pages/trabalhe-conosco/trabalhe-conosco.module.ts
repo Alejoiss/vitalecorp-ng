@@ -7,6 +7,7 @@ import { DragDropDirective } from 'src/app/directives/drag-drop.directive';
 
 import { TrabalheConoscoRoutingModule } from './trabalhe-conosco-routing.module';
 import { TrabalheConoscoComponent } from './trabalhe-conosco/trabalhe-conosco.component';
+import { ModalVagaComponent } from '../../components/modal-vaga/modal-vaga.component';
 
 export let options: Partial<IConfig> | (() => Partial<IConfig>) = {};
 
@@ -14,7 +15,7 @@ export let options: Partial<IConfig> | (() => Partial<IConfig>) = {};
 @NgModule({
     declarations: [
         TrabalheConoscoComponent,
-        DragDropDirective
+        DragDropDirective,
     ],
     imports: [
         CommonModule,
@@ -23,6 +24,6 @@ export let options: Partial<IConfig> | (() => Partial<IConfig>) = {};
         NgxMaskModule.forRoot(options),
         FormsModule,
         ReactiveFormsModule,
-    ]
+    ],
 })
 export class TrabalheConoscoModule { }
