@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { Categoria } from 'src/app/models/categoria';
 import { Produto } from 'src/app/models/produto';
 import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
@@ -12,14 +13,15 @@ import { UtilService } from 'src/app/services/util/util.service';
     templateUrl: './produtos.component.html',
     styleUrls: ['./produtos.component.scss']
 })
-export class ProdutosComponent {
+export class ProdutosComponent implements OnInit, OnDestroy {
 
     loading = true;
     produtos: Produto[] = [];
     produtosFiltrados: Produto[] = [];
-    title = 'Conheça toda a nossa linha de produtos';
     idCategoria: number;
     categoria: Categoria;
+    idioma: string;
+    subscription = new Subscription();
 
     constructor(
         private produtoService: ProdutosService,
@@ -34,6 +36,18 @@ export class ProdutosComponent {
         });
     }
 
+    ngOnInit() {
+        this.subscription.add(
+            this.utilService.idiomaEvent
+                .subscribe((idioma: string) => {
+                    this.idioma = idioma;
+                    this.atualizaBreadcrumbs();
+                })
+        );
+
+        this.idioma = this.utilService.idioma || 'pt-br';
+    }
+
     verificaUrl(): void {
         this.idCategoria = parseInt(this.activeRoute.snapshot.paramMap.get('idCategoria'), 10);
         this.categoriaService.categoriaEvent.emit(this.idCategoria);
@@ -46,13 +60,29 @@ export class ProdutosComponent {
             this.categoriaService.getCategorias(this.idCategoria)
                 .subscribe(categorias => {
                     this.categoria = categorias[0];
-                    this.breadcrumbService.addRoute([
-                        { name: this.categoria.descricao }
-                    ]);
+                    this.atualizaBreadcrumbs();
                 });
         } else {
+            this.atualizaBreadcrumbs();
+        }
+    }
+
+    atualizaBreadcrumbs() {
+        if (this.idCategoria) {
             this.breadcrumbService.addRoute([
-                { name: 'Todos os produtos' }
+                { name: this.categoriaPorIdioma(this.categoria) }
+            ]);
+        } else {
+            let titulo = '';
+            if (this.idioma === 'pt-br') {
+                titulo = 'Todos os produtos';
+            } else if (this.idioma === 'en-us') {
+                titulo = 'All the products';
+            } else {
+                titulo = 'Todos los productos';
+            }
+            this.breadcrumbService.addRoute([
+                { name: titulo }
             ]);
         }
     }
@@ -73,5 +103,39 @@ export class ProdutosComponent {
         } else {
             this.produtosFiltrados = this.produtos;
         }
+    }
+
+    title() {
+        if (this.idioma === 'pt-br') {
+            return 'Carregando produtos';
+        } else if (this.idioma === 'en-us') {
+            return 'Loading products';
+        } else {
+            return 'Cargando productos';
+        }
+    }
+
+    placeholder() {
+        if (this.idioma === 'pt-br') {
+            return 'Encontrar produto';
+        } else if (this.idioma === 'en-us') {
+            return 'Find product';
+        } else {
+            return 'Encontrar producto';
+        }
+    }
+
+    categoriaPorIdioma(categoria: Categoria) {
+        if (this.idioma === 'pt-br') {
+            return categoria.descricao;
+        } else if (this.idioma === 'en-us') {
+            return categoria.descricao_us || categoria.descricao;
+        } else {
+            return categoria.descricao_es || categoria.descricao;
+        }
+    }
+
+    ngOnDestroy() {
+        this.subscription.unsubscribe();
     }
 }

@@ -17,6 +17,7 @@ export class MetatagsService {
     ) { }
 
     atualizaMetatagsPorProduto(produto: Produto) {
+        const idioma = this.utilService.idioma || 'pt-br';
         this.titleService.setTitle(`Vitale Corp Agroscience - ${produto.nome}`);
         this.metaService.updateTag({ property: 'og:title', content: `Vitale Corp Agroscience - ${produto.nome}` });
         this.metaService.updateTag({

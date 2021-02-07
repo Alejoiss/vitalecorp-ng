@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { CulturaHomepage } from 'src/app/models/cultura-homepage';
 import { Produto } from 'src/app/models/produto';
 import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
@@ -12,13 +13,14 @@ import { UtilService } from 'src/app/services/util/util.service';
     templateUrl: './produtos-por-cultura.component.html',
     styleUrls: ['./produtos-por-cultura.component.scss']
 })
-export class ProdutosPorCulturaComponent {
+export class ProdutosPorCulturaComponent implements OnInit, OnDestroy {
     loading = true;
     produtos: Produto[] = [];
     produtosFiltrados: Produto[] = [];
-    title = 'Todos os produtos para a sua cultura';
     idCultura: number;
     culturaHomepage: CulturaHomepage;
+    idioma: string;
+    subscription = new Subscription();
 
     constructor(
         private produtoService: ProdutosService,
@@ -33,6 +35,18 @@ export class ProdutosPorCulturaComponent {
         });
     }
 
+    ngOnInit() {
+        this.subscription.add(
+            this.utilService.idiomaEvent
+                .subscribe((idioma: string) => {
+                    this.idioma = idioma;
+                    this.atualizaBreadcrumbs();
+                })
+        );
+
+        this.idioma = this.utilService.idioma || 'pt-br';
+    }
+
     verificaUrl(): void {
         this.idCultura = parseInt(this.activeRoute.snapshot.paramMap.get('idCultura'), 10);
         this.getProdutos();
@@ -43,10 +57,14 @@ export class ProdutosPorCulturaComponent {
         this.culturaHomepageService.getCulturas(this.idCultura)
             .subscribe(culturaHomepage => {
                 this.culturaHomepage = culturaHomepage[0];
-                this.breadcrumbService.addRoute([
-                    { name: this.culturaHomepage.nome }
-                ]);
+                this.atualizaBreadcrumbs();
             });
+    }
+
+    atualizaBreadcrumbs() {
+        this.breadcrumbService.addRoute([
+            { name: this.culturaPorIdioma(this.culturaHomepage) }
+        ]);
     }
 
     getProdutos() {
@@ -65,5 +83,39 @@ export class ProdutosPorCulturaComponent {
         } else {
             this.produtosFiltrados = this.produtos;
         }
+    }
+
+    title() {
+        if (this.idioma === 'pt-br') {
+            return 'Carregando produtos';
+        } else if (this.idioma === 'en-us') {
+            return 'Loading products';
+        } else {
+            return 'Cargando productos';
+        }
+    }
+
+    placeholder() {
+        if (this.idioma === 'pt-br') {
+            return 'Encontrar produto';
+        } else if (this.idioma === 'en-us') {
+            return 'Find product';
+        } else {
+            return 'Encontrar producto';
+        }
+    }
+
+    culturaPorIdioma(cultura: CulturaHomepage) {
+        if (this.idioma === 'pt-br') {
+            return cultura.nome;
+        } else if (this.idioma === 'en-us') {
+            return cultura.nome_us || cultura.nome;
+        } else {
+            return cultura.nome_es || cultura.nome;
+        }
+    }
+
+    ngOnDestroy() {
+        this.subscription.unsubscribe();
     }
 }

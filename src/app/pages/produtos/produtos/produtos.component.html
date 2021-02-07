@@ -2,26 +2,30 @@
     <div class="back-image"></div>
     <div class="container">
         <h1>
-            <span>Nossos produtos</span>
-            <small *ngIf="idCategoria">{{ categoria.descricao }}</small>
+            <span class="lang-pt-br">Nossos produtos</span>
+            <span class="lang-en-us">Our products</span>
+            <span class="lang-es">Nuestros productos</span>
+            <small *ngIf="idCategoria">{{ categoriaPorIdioma(categoria) }}</small>
         </h1>
     </div>
 </header>
 
 <app-breadcrumb></app-breadcrumb>
 
-<app-loader title="Carregando produtos" *ngIf="loading"></app-loader>
+<app-loader [title]="title()" *ngIf="loading"></app-loader>
 
 <div class="container p-b-20" *ngIf="!loading">
     <div class="row">
         <div class="col-9">
             <h2>
-                {{ title }}
+                <span class="lang-pt-br">Conheça toda a nossa linha de produtos</span>
+                <span class="lang-en-us">Discover our entire product line</span>
+                <span class="lang-es">Descubra toda nuestra línea de productos</span>
             </h2>
         </div>
         <div class="col-md-3">
             <div class="form-group">
-                <input type="search" #pesquisa placeholder="Encontrar produto" class="form-control"
+                <input type="search" #pesquisa [placeholder]="placeholder()" class="form-control"
                     (input)="filtrarProdutos(pesquisa.value)">
             </div>
         </div>

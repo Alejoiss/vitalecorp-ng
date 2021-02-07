@@ -1,4 +1,4 @@
-<carousel [noPause]="false" [isAnimated]="true" interval="800000">
+<carousel [noPause]="false" [isAnimated]="true" interval="10000">
     <slide class="slide-1">
         <img src="/assets/images/headers/produtos.jpg" alt="Vitale Corp Agroscience"
             style="display: block; width: 100%;" class="back-slide">
@@ -18,8 +18,12 @@
         <div class="back-image"></div>
         <div class="vagas">
             <img src="assets/images/temos-vagas.png" alt="Vitale Corp" class="img-vaga">
-            <p>Venha fazer parte da nossa equipe</p>
-            <p class="text-muted">Clique aqui e conheça as nossas vagas</p>
+            <p class="title lang-pt-br">Venha fazer parte da nossa equipe</p>
+            <p class="title lang-en-us">Come and be part of our team.</p>
+            <p class="title lang-es">Ven y sé parte de nuestro equipo.</p>
+            <p class="subtitle text-muted lang-pt-br">Clique aqui e conheça as nossas vagas</p>
+            <p class="subtitle text-muted lang-en-us">Click here and see our vacancies</p>
+            <p class="subtitle text-muted lang-es">Haga clic aquí y vea nuestras vacantes.</p>
         </div>
     </slide>
     <slide class="slide-3 pointer" (click)="abrirRepresentantes()">
@@ -29,9 +33,17 @@
         <div class="representantes">
             <div class="row-container">
                 <img src="assets/images/lupa-representante.png" alt="Vitale Corp" class="img-representante">
-                <h3>Encontre o representante mais próximo a você!</h3>
+                <h3>
+                    <span class="lang-pt-br">Encontre o representante mais próximo a você!</span>
+                    <span class="lang-en-us">Find the representative closest to you!</span>
+                    <span class="lang-es fs-36">¡Encuentre al representante más cercano a usted!</span>
+                </h3>
             </div>
-            <p class="text-muted">Clique aqui para saber mais</p>
+            <p class="text-muted">
+                <span class="lang-pt-br">Clique aqui para saber mais</span>
+                <span class="lang-en-us">Click here to learn more</span>
+                <span class="lang-es fs-14">Haga clic aquí para obtener más información.</span>
+            </p>
         </div>
     </slide>
 </carousel>
@@ -83,42 +95,84 @@
     <div class="container">
         <div class="row">
             <div class="col-md-12">
-                <h2 class="font-weight-bold mb-3">Nossos números</h2>
+                <h2 class="font-weight-bold mb-3">
+                    <span class="lang-pt-br">Nossos números</span>
+                    <span class="lang-en-us">Our numbers</span>
+                    <span class="lang-es">Nuestros números</span>
+                </h2>
             </div>
-            <div class="col-md-3 d-flex">
+        </div>
+        <div class="row">
+            <div class="col-md-4 d-flex">
                 <div>
                     <i class="fas fa-chart-line"></i>
                 </div>
                 <div>
-                    <h5><strong class="fs-40">20%</strong></h5>
-                    <span>Crescimento anual do mercado de insumos biológicos</span>
+                    <h5><strong class="fs-35">20%</strong></h5>
+                    <span class="lang-pt-br">Crescimento anual do mercado de insumos</span>
+                    <span class="lang-en-us">Annual growth of the input market</span>
+                    <span class="lang-es">Crecimiento anual del mercado de insumos</span>
                 </div>
             </div>
-            <div class="col-md-3 d-flex">
+            <div class="col-md-4 d-flex">
                 <div>
                     <i class="fas fa-seedling"></i>
                 </div>
                 <div>
-                    <h5><strong class="fs-40">10mi</strong></h5>
-                    <span>Hectares cultivados por ano com nossos produtos</span>
+                    <h5><strong class="fs-35">+504M há</strong></h5>
+                    <span class="lang-pt-br">Área tratada anualmente</span>
+                    <span class="lang-en-us">Area treated annually</span>
+                    <span class="lang-es">Área tratada anualmente</span>
                 </div>
             </div>
-            <div class="col-md-3 d-flex">
+            <div class="col-md-4 d-flex">
                 <div>
-                    <i class="fas fa-globe-americas"></i>
+                    <i class="far fa-smile-wink"></i>
                 </div>
                 <div>
-                    <h5><strong class="fs-40">10</strong></h5>
-                    <span>Países no mundo utilizam produtos Vitale Corp</span>
+                    <h5><strong class="fs-35">95%</strong></h5>
+                    <span class="lang-pt-br">De satisfação de nossos clientes</span>
+                    <span class="lang-en-us">Satisfaction of our customers</span>
+                    <span class="lang-es">De satisfacción de nuestros clientes</span>
                 </div>
             </div>
-            <div class="col-md-3 d-flex">
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-4 d-flex">
+                <div>
+                    <i class="fas fa-coins"></i>
+                </div>
+                <div>
+                    <h5><strong class="fs-35">100%</strong></h5>
+                    <span class="lang-pt-br">De retorno do investimento</span>
+                    <span class="lang-en-us">Return on investment</span>
+                    <span class="lang-es">Retorno de la inversión</span>
+                </div>
+            </div>
+            <div class="col-md-4 d-flex">
                 <div>
                     <i class="fas fa-map-marker-alt"></i>
                 </div>
                 <div>
-                    <h5><strong class="fs-40">27</strong></h5>
-                    <span>Estados atendidos no Brasil</span>
+                    <h5><strong class="fs-35">16</strong></h5>
+                    <span class="lang-pt-br">Estados de atuação no Brasil</span>
+                    <span class="lang-en-us">Operating states in Brazil</span>
+                    <span class="lang-es">Estados operativos en Brasil</span>
+                </div>
+            </div>
+            <div class="col-md-4 d-flex">
+                <div>
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <div>
+                    <h5>
+                        <strong class="fs-35 lang-pt-br">3 países</strong>
+                        <strong class="fs-35 lang-en-us">3 countries</strong>
+                        <strong class="fs-35 lang-es">3 países</strong>
+                    </h5>
+                    <span class="lang-pt-br">Em nosso processo de expansão</span>
+                    <span class="lang-en-us">In our expansion process</span>
+                    <span class="lang-es">En nuestro proceso de expansión</span>
                 </div>
             </div>
         </div>
@@ -130,21 +184,25 @@
         <div class="row">
             <div class="col-12">
                 <div class="header">
-                    <h2>O produto certo para sua cultura</h2>
+                    <h2>
+                        <span class="lang-pt-br">O produto certo para sua cultura</span>
+                        <span class="lang-en-us">The right product for your culture</span>
+                        <span class="lang-es">El producto adecuado para su cultura</span>
+                    </h2>
                 </div>
             </div>
         </div>
         <div class="row row-culturas justify-content-center">
             <div class="col-md-2" *ngFor="let cultura of culturasHomepage">
                 <a
-                    [routerLink]="['/produtos/por-cultura/', cultura.id_cultura_homepage, utilService.nomeAmigavel(cultura.nome)]">
+                    [routerLink]="['/produtos/por-cultura/', cultura.id_cultura_homepage, utilService.nomeAmigavel(culturaPorIdioma(cultura))]">
                     <div class="card" [title]="cultura.nome">
                         <figure>
                             <img [src]="utilService.imagemCulturaHomepage(cultura.id_imagem)" class="card-img-top"
-                                [alt]="cultura.nome">
+                                [alt]="culturaPorIdioma(cultura)">
                         </figure>
                         <div class="card-body">
-                            <h5 class="card-title">{{ cultura.nome }}</h5>
+                            <h5 class="card-title">{{ culturaPorIdioma(cultura) }}</h5>
                         </div>
                     </div>
                 </a>
@@ -153,7 +211,11 @@
 
         <div class="row justify-content-center">
             <div class="col-md-auto mt-5 mb-3">
-                <a [routerLink]="['/produtos']" class="btn btn-outline-success btn-lg">Todos os produtos</a>
+                <a [routerLink]="['/produtos']" class="btn btn-outline-success btn-lg">
+                    <span class="lang-pt-br">Todos os produtos</span>
+                    <span class="lang-en-us">All products</span>
+                    <span class="lang-es">Todos los productos</span>
+                </a>
             </div>
         </div>
     </div>
@@ -164,22 +226,28 @@
         <div class="row">
             <div class="col-12">
                 <div class="header">
-                    <h2>Últimas notícias</h2>
+                    <h2>
+                        <span class="lang-pt-br">Últimas notícias</span>
+                        <span class="lang-en-us">Latest news</span>
+                        <span class="lang-es">Últimas noticias</span>
+                    </h2>
                 </div>
             </div>
         </div>
         <div class="row row-noticias">
             <div class="col-4" *ngFor="let artigo of artigos">
-                <a [routerLink]="['/blog/', artigo.id_artigo, utilService.nomeAmigavel(artigo.titulo)]">
+                <a [routerLink]="['/blog/', artigo.id_artigo, utilService.nomeAmigavel(artigoPorIdioma(artigo))]">
                     <div class="card card-noticia">
                         <figure>
                             <img [src]="utilService.imagemArtigo(artigo.imagens[0].id_imagem)" class="card-img-top"
-                                [alt]="artigo.titulo">
+                                [alt]="artigoPorIdioma(artigo)">
                         </figure>
                         <div class="card-body text-center">
-                            <h6 class="card-title bold">{{ artigo.titulo }}</h6>
+                            <h6 class="card-title bold">{{ artigoPorIdioma(artigo) }}</h6>
                             <a class="btn btn-outline-success btn-sm">
-                                Ver notícia
+                                <span class="lang-pt-br">Ver notícia</span>
+                                <span class="lang-en-us">See news</span>
+                                <span class="lang-es">Ver noticia</span>
                             </a>
                             <div class="card-back"></div>
                         </div>
@@ -190,7 +258,11 @@
 
         <div class="row justify-content-center">
             <div class="col-md-auto mt-5 mb-3">
-                <a [routerLink]="['/blog']" class="btn btn-outline-success btn-lg">Veja todas as notícias</a>
+                <a [routerLink]="['/blog']" class="btn btn-outline-success btn-lg">
+                    <span class="lang-pt-br">Veja todas as notícias</span>
+                    <span class="lang-en-us">See all news</span>
+                    <span class="lang-es">Ver todas las noticias</span>
+                </a>
             </div>
         </div>
     </div>

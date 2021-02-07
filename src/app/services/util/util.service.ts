@@ -7,6 +7,7 @@ import { environment } from 'src/environments/environment';
 export class UtilService {
 
     idiomaEvent: EventEmitter<string> = new EventEmitter<string>();
+    idioma: string;
 
     nomeAmigavel(nome: string) {
         return nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ /g, '-').toLowerCase();

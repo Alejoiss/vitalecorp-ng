@@ -14,6 +14,7 @@ export class ModalVagaComponent implements OnInit {
 
     @Input() vaga: Vaga;
     onSeleciona: Subject<boolean>;
+    idioma: string;
 
     constructor(
         public utilService: UtilService,
@@ -23,6 +24,7 @@ export class ModalVagaComponent implements OnInit {
 
     ngOnInit() {
         this.onSeleciona = new Subject();
+        this.idioma = this.utilService.idioma || 'pt-br';
     }
 
     closeModal(selecionada = false) {

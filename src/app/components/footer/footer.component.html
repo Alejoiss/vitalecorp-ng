@@ -22,24 +22,48 @@
                 <h4>Mapa do site</h4>
                 <div class="row m-t-20">
                     <div class="col-12">
-                        <a [routerLink]="['/quem-somos']">Quem somos</a>
-                        <a [routerLink]="['/produtos']">Produtos</a>
-                        <a [routerLink]="['/representantes']">Representantes</a>
-                        <a [routerLink]="['/downloads']">Downloads</a>
-                        <a [routerLink]="['/trabalhe-conosco']">Trabalhe conosco</a>
-                        <a [routerLink]="['/blog']">Blog</a>
-                        <a [routerLink]="['/contato']">Contato</a>
+                        <a class="lang-pt-br" [routerLink]="['/quem-somos']">Quem somos</a>
+                        <a class="lang-pt-br" [routerLink]="['/produtos']">Produtos</a>
+                        <a class="lang-pt-br" [routerLink]="['/representantes']">Representantes</a>
+                        <a class="lang-pt-br" [routerLink]="['/downloads']">Downloads</a>
+                        <a class="lang-pt-br" [routerLink]="['/blog']">Blog</a>
+                        <a class="lang-pt-br" [routerLink]="['/trabalhe-conosco']">Trabalhe conosco</a>
+                        <a class="lang-pt-br" [routerLink]="['/contato']">Contato</a>
+
+                        <a class="lang-en-us" [routerLink]="['/quem-somos']">About us</a>
+                        <a class="lang-en-us" [routerLink]="['/produtos']">Products</a>
+                        <a class="lang-en-us" [routerLink]="['/representantes']">Representatives</a>
+                        <a class="lang-en-us" [routerLink]="['/downloads']">Downloads</a>
+                        <a class="lang-en-us" [routerLink]="['/blog']">Blog</a>
+                        <a class="lang-en-us" [routerLink]="['/trabalhe-conosco']">Work with us</a>
+                        <a class="lang-en-us" [routerLink]="['/contato']">Contact</a>
+
+                        <a class="lang-es" [routerLink]="['/quem-somos']">Quien somos</a>
+                        <a class="lang-es" [routerLink]="['/produtos']">Productos</a>
+                        <a class="lang-es" [routerLink]="['/representantes']">Representantes</a>
+                        <a class="lang-es" [routerLink]="['/downloads']">Downloads</a>
+                        <a class="lang-es" [routerLink]="['/blog']">Blog</a>
+                        <a class="lang-es" [routerLink]="['/trabalhe-conosco']">Trabaja con nosotros</a>
+                        <a class="lang-es" [routerLink]="['/contato']">Contacto</a>
                     </div>
                 </div>
 
                 <div class="row m-t-20">
                     <div class="col-md-3">
-                        <h4><i class="fa fa-phone"></i>Telefones</h4>
+                        <h4><i class="fa fa-phone"></i>
+                            <span class="lang-pt-br">Telefones</span>
+                            <span class="lang-en-us">Phone numbers</span>
+                            <span class="lang-es">Telefonos</span>
+                        </h4>
                         <a target="_blank" href="tel:+556634989460">+55 66 3498 9460</a><br>
                         <a target="_blank" href="tel:+556634989450">+55 66 3498 9450</a>
                     </div>
                     <div class="col-md-3">
-                        <h4><i class="fa fa-map-marker"></i>Endereço</h4>
+                        <h4><i class="fa fa-map-marker"></i>
+                            <span class="lang-pt-br">Endereço</span>
+                            <span class="lang-en-us">Address</span>
+                            <span class="lang-es">Direccion</span>
+                        </h4>
                         <span>Rua Oliverio Porta, 2880</span><br>
                         <span>Sala 2 - Primavera II</span><br>
                         <span>78850-000 - Primavera do Leste - MT</span>
@@ -55,5 +79,9 @@
 </footer>
 
 <div id="copyright">
-    Vitale Corp Agroscience® | Todos os direitos revervados {{ hoje | date:'yyyy' }}
+    Vitale Corp Agroscience® |
+    <span class="lang-pt-br">Todos os direitos revervados</span>
+    <span class="lang-en-us">All rights reserved</span>
+    <span class="lang-es">Todos los derechos reservados</span>
+    {{ hoje | date:'yyyy' }}
 </div>

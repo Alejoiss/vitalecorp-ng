@@ -2,7 +2,9 @@
     <div class="back-image"></div>
     <div class="container">
         <h1>
-            <span>Nossos representantes</span>
+            <span class="lang-pt-br">Nossos representantes</span>
+            <span class="lang-en-us">Our representatives</span>
+            <span class="lang-es">Nuestros representantes</span>
         </h1>
     </div>
 </header>
@@ -14,13 +16,27 @@
         <div class="col-6 selecao" *ngIf="!nomeEstado">
             <div>
                 <h2>
-                    <strong>Estamos sempre perto de você</strong>
+                    <strong>
+                        <span class="lang-pt-br">Estamos sempre perto de você</span>
+                        <span class="lang-en-us">We are always close to you</span>
+                        <span class="lang-es">Siempre estamos cerca de ti</span>
+                    </strong>
                 </h2>
-                <p>Nossos representantes estão sempre dispostos a lhe ajudar, oferecendo os melhores produtos do
-                    mercado.
+                <p>
+                    <span class="lang-pt-br">Nossos representantes estão sempre dispostos a lhe ajudar, oferecendo os
+                        melhores produtos do mercado.</span>
+                    <span class="lang-en-us">Our representatives are always ready to help you, offering the best
+                        products on the market.</span>
+                    <span class="lang-es">Nuestros representantes están siempre dispuestos a ayudarlo, ofreciéndole los
+                        mejores productos del mercado.</span>
                 </p>
                 <p>
-                    Selecione o estado mais próximo de você para obter contato de um dos nossos representantes.
+                    <span class="lang-pt-br">Selecione o estado mais próximo de você para obter contato de um dos nossos
+                        representantes.</span>
+                    <span class="lang-en-us">Select the state closest to you to get contact from one of our
+                        representatives.</span>
+                    <span class="lang-es">Seleccione el estado más cercano a usted para comunicarse con uno de nuestros
+                        representantes.</span>
                 </p>
             </div>
         </div>
@@ -30,17 +46,49 @@
                 <div *ngIf="representantesSelecionados.length">
                     <div *ngFor="let representante of representantesSelecionados">
                         <p>
-                            <strong>{{ representante.nome }}</strong><br>
-                            Cidade: {{ representante.nomecidade }} | Telefone: <a
-                                href="tel:+55 {{representante.telefone}}">{{ telefone(representante.telefone) | mask:'(99) 99999-9999'}}</a>
+                            <span class="lang-pt-br">
+                                <strong>{{ representante.nome }}</strong><br>
+                                Cidade: {{ representante.nomecidade }} | Telefone: <a
+                                    href="tel:+55 {{representante.telefone}}">
+                                    {{ telefone(representante.telefone) | mask:'(99) 99999-9999'}}
+                                </a>
+                            </span>
+                            <span class="lang-en-us">
+                                <strong>{{ representante.nome }}</strong><br>
+                                City: {{ representante.nomecidade }} | Phone: <a
+                                    href="tel:+55 {{representante.telefone}}">
+                                    {{ telefone(representante.telefone) | mask:'(99) 99999-9999'}}
+                                </a>
+                            </span>
+                            <span class="lang-es">
+                                <strong>{{ representante.nome }}</strong><br>
+                                Ciudad: {{ representante.nomecidade }} | Teléfono: <a
+                                    href="tel:+55 {{representante.telefone}}">
+                                    {{ telefone(representante.telefone) | mask:'(99) 99999-9999'}}
+                                </a>
+                            </span>
                         </p>
                     </div>
                 </div>
                 <div *ngIf="!representantesSelecionados.length">
                     <p>
-                        Infelizmente, ainda não possuímos representantes nesse estado. Por favor, entre em contato com nossa
-                        matriz através do nosso telefone <a href="tel: +55 6634989460">(66) 3498-9460</a> ou de nosso
-                        e-mail <a href="mailto:vitalecorp@vitalecorp.com.br">vitalecorp@vitalecorp.com.br</a>
+                        <span class="lang-pt-br">
+                            Infelizmente, ainda não possuímos representantes nesse estado. Por favor, entre em contato
+                            com nossa matriz através do nosso telefone <a href="tel: +55 6634989460">(66) 3498-9460</a>
+                            ou de nosso e-mail <a
+                                href="mailto:vitalecorp@vitalecorp.com.br">vitalecorp@vitalecorp.com.br</a>
+                        </span>
+                        <span class="lang-en-us">
+                            Unfortunately, we do not yet have representatives in that state. Please contact our
+                            headquarters via our phone <a href="tel: +55 6634989460">(66) 3498-9460</a> or our email
+                            <a href="mailto:vitalecorp@vitalecorp.com.br">vitalecorp@vitalecorp.com.br</a>
+                        </span>
+                        <span class="lang-es">
+                            Desafortunadamente, todavía no tenemos representantes en ese estado. Póngase encontacto con
+                            nuestra sede a través de nuestro teléfono <a href="tel: +55 6634989460">(66) 3498-9460</a>
+                            o nuestro correo electrónico <a
+                                href="mailto:vitalecorp@vitalecorp.com.br">vitalecorp@vitalecorp.com.br</a>
+                        </span>
                     </p>
                 </div>
             </div>

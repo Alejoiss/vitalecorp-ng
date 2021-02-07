@@ -2,7 +2,9 @@
     <div class="back-image"></div>
     <div class="container">
         <h1>
-            <span>Trabalhe Conosco</span>
+            <span class="lang-pt-br">Trabalhe conosco</span>
+            <span class="lang-en-us">Work with us</span>
+            <span class="lang-es">Trabaja con nosotros</span>
         </h1>
     </div>
 </header>
@@ -15,24 +17,74 @@
     <div class="row download-description">
         <div class="col-12">
             <h2>
-                Venha crescer com a gente!
+                <span class="lang-pt-br">Venha crescer com a gente!</span>
+                <span class="lang-en-us">Come and grow with us!</span>
+                <span class="lang-es">Ven y crece con nosotros!</span>
             </h2>
-            <p>Quer fazer parte de um time que está sempre evoluindo e presente no cenário nacional?</p>
-            <p *ngIf="vagas.length">Aqui na <b>VitaleCorp Agroscience</b> você encontra um ambiente profissional
-                que pode te proporcionar tudo isso e muito mais. Então, escolha a sua vaga e preencha algumas
-                informações suas para que possamos entrar em contato.</p>
+            <p>
+                <span class="lang-pt-br">
+                    Quer fazer parte de um time que está sempre evoluindo e presente no cenário nacional?
+                </span>
+                <span class="lang-en-us">
+                    Do you want to be part of a team that is always evolving and present on the national scene?
+                </span>
+                <span class="lang-es">
+                    Quieres formar parte de un equipo en constante evolución y presente en el panorama nacional?
+                </span>
+            </p>
 
-            <p *ngIf="!vagas.length">Estamos sempre em busca de novos profissionais que possam estar evoluindo com a
-                gente, mas no momento, não possuímos nenhuma vaga em aberto. Mas não fique triste, mesmo assim você
-                ainda pode preencher seus dados e participar do nosso banco de talentos.</p>
+            <p *ngIf="vagas.length">
+                <span class="lang-pt-br">
+                    Aqui na <b>VitaleCorp Agroscience</b> você encontra um ambiente profissional que pode te
+                    proporcionar tudo isso e muito mais. Então, escolha a sua vaga e preencha algumas informações suas
+                    para que possamos entrar em contato.
+                </span>
+                <span class="lang-en-us">
+                    Here at <b>VitaleCorp Agroscience</b> you will find a professional environment that can provide you
+                    with all this and more. So, choose your vacancy and fill in some of your information so we can get
+                    in touch.
+                </span>
+                <span class="lang-es">
+                    Aquí, en <b>VitaleCorp Agroscience</b>, encontrará un entorno profesional que puede brindarle todo
+                    esto y más. Por lo tanto, elija su vacante y complete algunos de sus datos para que podamos ponernos
+                    en contacto.
+                </span>
+            </p>
+
+            <p *ngIf="!vagas.length">
+                <span class="lang-pt-br">
+                    Estamos sempre em busca de novos profissionais que possam estar evoluindo com a gente, mas no
+                    momento, não possuímos nenhuma vaga em aberto. Mas não fique triste, mesmo assim você ainda pode
+                    preencher seus dados e participar do nosso banco de talentos.
+                </span>
+                <span class="lang-en-us">
+                    We are always looking for new professionals who may be evolving with us, but at the moment, we do
+                    not have any open positions. But don't be sad, you can still fill in your details and participate in
+                    our talent bank.
+                </span>
+                <span class="lang-es">
+                    Siempre estamos buscando nuevos profesionales que puedan estar evolucionando con nosotros, pero de
+                    momento no tenemos vacantes. Pero no estés triste, aún puedes completar tus datos y participar en
+                    nuestro banco de talentos.
+                </span>
+            </p>
         </div>
     </div>
 
     <div *ngIf="passo === 1" class="container">
         <div class="row">
             <div class="col-md-12">
-                <p>Primeiro, precisamos que você selecione qual vaga você quer se candidatar.</p>
-
+                <p>
+                    <span class="lang-pt-br">
+                        Primeiro, precisamos que você selecione qual vaga você quer se candidatar.
+                    </span>
+                    <span class="lang-en-us">
+                        First, we need you to select which job you want to apply for.
+                    </span>
+                    <span class="lang-es">
+                        Primero, necesitamos que seleccione el trabajo al que desea postularse.
+                    </span>
+                </p>
                 <div class="row">
                     <div class="col-3" *ngFor="let vaga of vagas">
                         <div class="card card-vaga">
@@ -40,13 +92,21 @@
                             <div class="card-body text-center" [class.selecionada]="vaga.selecionada">
                                 <h6 class="card-title bold">{{ vaga.nome }}</h6>
                                 <a class="btn btn-outline-secondary btn-sm mb-2" (click)="abrirDescricaoVaga(vaga)">
-                                    <i class="fa fa-plus" aria-hidden="true"></i> Saiba Mais
+                                    <i class="fa fa-plus" aria-hidden="true"></i>
+                                    <span class="lang-pt-br"> Saiba Mais</span>
+                                    <span class="lang-en-us"> Learn more</span>
+                                    <span class="lang-es"> Más información</span>
                                 </a>
                                 <a class="btn btn-outline-success btn-sm" (click)="toggleVaga(vaga)">
-                                    <span *ngIf="!vaga.selecionada"> Selecionar esta vaga</span>
+                                    <span class="lang-pt-br" *ngIf="!vaga.selecionada">Selecionar esta vaga</span>
+                                    <span class="lang-en-us" *ngIf="!vaga.selecionada">Select this vacancy</span>
+                                    <span class="lang-es" *ngIf="!vaga.selecionada">Seleccione esta vacante</span>
+
                                     <span *ngIf="vaga.selecionada">
                                         <i class="fa fa-check" aria-hidden="true"></i>
-                                        Vaga selecionada
+                                        <span class="lang-pt-br"> Vaga selecionada</span>
+                                        <span class="lang-en-us"> Vacancy selected</span>
+                                        <span class="lang-es"> Vacante seleccionada</span>
                                     </span>
                                 </a>
                                 <div class="card-back"></div>
@@ -59,10 +119,27 @@
                             <img src="http://vitalecorp.com.br/img/legal/og_logo_full.jpg" class="card-img-top"
                                 alt="Vitale Corp Agroscience">
                             <div class="card-body text-center" [class.selecionada]="vagaNaoEncontrada">
-                                <h6 class="card-title bold">Não encontrou sua vaga?</h6>
-                                <p> Você ainda pode se cadastrar em nossa base de talentos.</p>
+                                <h6 class="card-title bold">
+                                    <span class="lang-pt-br">Não encontrou sua vaga?</span>
+                                    <span class="lang-en-us">Did't find your spot?</span>
+                                    <span class="lang-es">No encontraste tu lugar?</span>
+                                </h6>
+                                <p>
+                                    <span class="lang-pt-br">
+                                        Você ainda pode se cadastrar em nossa base de talentos.
+                                    </span>
+                                    <span class="lang-en-us">
+                                        You can still register with our talent base.
+                                    </span>
+                                    <span class="lang-es">
+                                        Aún puede registrarse en nuestra base de talentos.
+                                    </span>
+                                </p>
                                 <a class="btn btn-outline-danger btn-sm" (click)="toggleVagaNaoEncontrada()">
-                                    <i class="fa fa-plus" aria-hidden="true"></i> Continuar
+                                    <i class="fa fa-plus" aria-hidden="true"></i>
+                                    <span class="lang-pt-br"> Continuar</span>
+                                    <span class="lang-en-us"> Continue</span>
+                                    <span class="lang-es"> Seguir</span>
                                 </a>
                                 <div class="card-back"></div>
                             </div>
@@ -74,18 +151,47 @@
 
         <div class="row">
             <div class="col-12 text-right">
-                <button class="btn btn-outline-success" (click)="proximoPasso()">Avançar</button>
+                <button class="btn btn-outline-success" (click)="proximoPasso()">
+                    <span class="lang-pt-br">Avançar</span>
+                    <span class="lang-en-us">Next</span>
+                    <span class="lang-es">Avanzar</span>
+                </button>
             </div>
         </div>
     </div>
 
     <form [formGroup]="form" *ngIf="passo === 2">
-        <p *ngIf="vagas.length">Por último, precisamos que você preencha seus dados e capriche no currículo.</p>
+        <p *ngIf="vagas.length">
+            <span class="lang-pt-br">
+                Por último, precisamos que você preencha seus dados e capriche no currículo.
+            </span>
+            <span class="lang-en-us">
+                Finally, we need you to fill in your details and complete the curriculum.
+            </span>
+            <span class="lang-es">
+                Finalmente, necesitamos que complete sus datos y complete el plan de estudios.
+            </span>
+        </p>
         <div class="row" *ngIf="quantidadeVagasSelecionadas">
             <div class="col-md-12">
                 <div class="form-group">
-                    <label for="vaga">Vaga<span *ngIf="quantidadeVagasSelecionadas > 1">s</span>
-                        selecionada<span *ngIf="quantidadeVagasSelecionadas > 1">s</span>:</label>
+                    <span class="lang-pt-br">
+                        <label for="vaga">
+                            Vaga<span *ngIf="quantidadeVagasSelecionadas > 1">s</span>
+                            selecionada<span *ngIf="quantidadeVagasSelecionadas > 1">s</span>:
+                        </label>
+                    </span>
+                    <span class="lang-en-us">
+                        <label for="vaga">
+                            Selected job<span *ngIf="quantidadeVagasSelecionadas > 1">s</span>:
+                        </label>
+                    </span>
+                    <span class="lang-es">
+                        <label for="vaga">
+                            Vacante<span *ngIf="quantidadeVagasSelecionadas > 1">s</span>
+                            seleccionada<span *ngIf="quantidadeVagasSelecionadas > 1">s</span>:
+                        </label>
+                    </span>
                     <div>
                         <ul *ngFor="let vaga of vagas">
                             <li *ngIf="vaga.selecionada">
@@ -99,22 +205,42 @@
         <div class="row">
             <div class="col-md-6">
                 <div class="form-group">
-                    <label>Nome completo</label>
+                    <label>
+                        <span class="lang-pt-br">Nome completo</span>
+                        <span class="lang-en-us">Full name</span>
+                        <span class="lang-es">Nombre completo</span>
+                    </label>
                     <input type="text" class="form-control" placeholder="João da Silva" id="name"
                         formControlName="nome">
                     <ul class="error" *ngIf="f.nome.invalid && (f.nome.touched || f.nome.dirty)">
-                        <li>Este campo é obrigatório.</li>
+                        <li>
+                            <span class="lang-pt-br">Este campo é obrigatório.</span>
+                            <span class="lang-en-us">This field is mandatory.</span>
+                            <span class="lang-es">Este campo es obligatorio.</span>
+                        </li>
                     </ul>
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-                    <label>Telefone</label>
+                    <label>
+                        <span class="lang-pt-br">Telefone</span>
+                        <span class="lang-en-us">Phone number</span>
+                        <span class="lang-es">Telefono</span>
+                    </label>
                     <input type="text" class="form-control" placeholder="(xx) xxxxx-xxxx" id="telefone"
                         [mask]="maskTelefone" formControlName="telefone" (keyup)="setTelefoneValue()">
                     <ul class="error" *ngIf="f.telefone.invalid && (f.telefone.touched || f.telefone.dirty)">
-                        <li *ngIf="f.telefone.errors.required">Este campo é obrigatório.</li>
-                        <li *ngIf="f.telefone.errors.mask">Informe um telefone válido.</li>
+                        <li *ngIf="f.telefone.errors.required">
+                            <span class="lang-pt-br">Este campo é obrigatório.</span>
+                            <span class="lang-en-us">This field is mandatory.</span>
+                            <span class="lang-es">Este campo es obligatorio.</span>
+                        </li>
+                        <li *ngIf="f.telefone.errors.mask">
+                            <span class="lang-pt-br">Informe um telefone válido.</span>
+                            <span class="lang-en-us">Enter a valid phone number.</span>
+                            <span class="lang-es">Ingrese un número de teléfono válido.</span>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -123,18 +249,30 @@
             <div class="col-md-6">
                 <div class="form-group">
                     <label>E-mail</label>
-                    <input type="text" class="form-control" placeholder="seu@email.com.br" id="email"
+                    <input type="text" class="form-control" [placeholder]="placeholders().email" id="email"
                         formControlName="email">
                     <ul class="error" *ngIf="f.email.invalid && (f.email.touched || f.email.dirty)">
-                        <li *ngIf="f.email.errors.required">Este campo é obrigatório.</li>
-                        <li *ngIf="f.email.errors.email">Informe um e-mail válido.</li>
+                        <li *ngIf="f.email.errors.required">
+                            <span class="lang-pt-br">Este campo é obrigatório.</span>
+                            <span class="lang-en-us">This field is mandatory.</span>
+                            <span class="lang-es">Este campo es obligatorio.</span>
+                        </li>
+                        <li *ngIf="f.email.errors.email">
+                            <span class="lang-pt-br">Informe um e-mail válido.</span>
+                            <span class="lang-en-us">Enter a valid e-mail.</span>
+                            <span class="lang-es">Ingrese un e-mail válido.</span>
+                        </li>
                     </ul>
                 </div>
             </div>
             <div class="col-md-6" *ngIf="vagaNaoEncontrada">
                 <div class="form-group">
-                    <label>Área de interesse</label>
-                    <input type="text" class="form-control" placeholder="Ex.: representante comercial"
+                    <label>
+                        <span class="lang-pt-br">Área de interesse</span>
+                        <span class="lang-en-us">Area of ​​interest</span>
+                        <span class="lang-es">Área de interés</span>
+                    </label>
+                    <input type="text" class="form-control" [placeholder]="placeholders().representante"
                         id="area_interesse" formControlName="area_interesse" maxlength="255">
                 </div>
             </div>
@@ -142,29 +280,54 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="form-group">
-                    <label>Currículo</label>
+                    <label>
+                        <span class="lang-pt-br">Currículo</span>
+                        <span class="lang-en-us">Curriculum</span>
+                        <span class="lang-es">Currículo</span>
+                    </label>
                     <div class="documentoContainer" (click)="clickInput()" appDragDrop
                         (fileDropped)="enviaArquivo($event)">
                         <input type="file" hidden accept=".pdf,.doc,.docx,.odt" #fileInput
                             (change)="enviaArquivo($event.target.files)">
-                        <span class="dica" *ngIf="!arquivo">Arraste seus arquivos no formato DOCX, DOC, ODT ou PDF aqui
-                            ou clique para procurá-los no seu computador.</span>
+                        <span class="dica lang-pt-br" *ngIf="!arquivo">
+                            Arraste seus arquivos no formato DOCX, DOC, ODT ou PDF aqui ou clique para procurá-los no
+                            seu computador.
+                        </span>
+                        <span class="dica lang-en-us" *ngIf="!arquivo">
+                            Drag your files in DOCX, DOC, ODT or PDF format here or click to browse your computer.
+                        </span>
+                        <span class="dica lang-es" *ngIf="!arquivo">
+                            Arrastre sus archivos en formato DOCX, DOC, ODT o PDF aquí o haga clic para buscaren su
+                            computadora.
+                        </span>
                         <span class="arquivo" *ngIf="arquivo">
                             <i class="far fa-file-alt"></i> {{ arquivo.name }}
                         </span>
                     </div>
                     <ul class="error"
                         *ngIf="f.arquivo_curriculo.invalid && (f.arquivo_curriculo.touched || f.arquivo_curriculo.dirty)">
-                        <li>Currículo é obrigatório.</li>
+                        <li>
+                            <span class="lang-pt-br">Currículo é obrigatório</span>
+                            <span class="lang-en-us">Curriculum is required</span>
+                            <span class="lang-es">Currículo es obligatorio</span>
+                        </li>
                     </ul>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col text-right">
-                <button type="button" class="btn btn-link" (click)="passoAnterior()">Voltar</button>
+                <button type="button" class="btn btn-link" (click)="passoAnterior()">
+                    <span class="lang-pt-br">Voltar</span>
+                    <span class="lang-en-us">Previous</span>
+                    <span class="lang-es">Vuelve</span>
+                </button>
                 <button type="button" class="btn btn-outline-success" (click)="salvar()">
-                    <span *ngIf="!sending">Candidatar-se</span>
+                    <span *ngIf="!sending">
+                        <span class="lang-pt-br">Candidatar-se</span>
+                        <span class="lang-en-us">Apply</span>
+                        <span class="lang-es">Aplicar</span>
+                    </span>
                     <i class="fas fa-spinner fa-pulse" *ngIf="sending"></i>
                 </button>
             </div>

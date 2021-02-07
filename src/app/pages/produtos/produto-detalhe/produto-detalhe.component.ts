@@ -1,12 +1,12 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { Categoria } from 'src/app/models/categoria';
 import { Produto } from 'src/app/models/produto';
-import { ProdutosService } from 'src/app/services/produtos/produtos.service';
-import { environment } from 'src/environments/environment';
-import { MetatagsService } from 'src/app/services/metatags/metatags.service';
 import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
 import { CategoriaService } from 'src/app/services/categoria/categoria.service';
-import { Categoria } from 'src/app/models/categoria';
+import { MetatagsService } from 'src/app/services/metatags/metatags.service';
+import { ProdutosService } from 'src/app/services/produtos/produtos.service';
 import { UtilService } from 'src/app/services/util/util.service';
 
 @Component({
@@ -23,6 +23,8 @@ export class ProdutoDetalheComponent implements OnInit, OnDestroy {
     culturas = [];
     relacionados = [];
     categoria: Categoria;
+    idioma: string;
+    subscription = new Subscription();
 
     constructor(
         private activeRoute: ActivatedRoute,
@@ -40,6 +42,15 @@ export class ProdutoDetalheComponent implements OnInit, OnDestroy {
             this.idProduto = params.id;
             this.getProduto();
         });
+
+        this.subscription.add(
+            this.utilService.idiomaEvent
+                .subscribe((idioma: string) => {
+                    this.idioma = idioma;
+                })
+        );
+
+        this.idioma = this.utilService.idioma || 'pt-br';
     }
 
     setBreadcrumb() {
@@ -90,7 +101,18 @@ export class ProdutoDetalheComponent implements OnInit, OnDestroy {
             });
     }
 
+    title() {
+        if (this.idioma === 'pt-br') {
+            return 'Carregando produtos';
+        } else if (this.idioma === 'en-us') {
+            return 'Loading products';
+        } else {
+            return 'Cargando productos';
+        }
+    }
+
     ngOnDestroy() {
         this.metatagsService.atualizaMetatagsDefault();
+        this.subscription.unsubscribe();
     }
 }

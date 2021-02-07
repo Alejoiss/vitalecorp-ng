@@ -1,21 +1,23 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { Vaga } from 'src/app/models/vaga';
-import { VagaService } from 'src/app/services/vaga/vaga.service';
+import { BsModalService } from 'ngx-bootstrap/modal';
 import { ToastrService } from 'ngx-toastr';
-import { Candidato } from '../../../models/candidato';
+import { Subscription } from 'rxjs';
+import { Vaga } from 'src/app/models/vaga';
 import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
 import { UtilService } from 'src/app/services/util/util.service';
-import { BsModalService } from 'ngx-bootstrap/modal';
+import { VagaService } from 'src/app/services/vaga/vaga.service';
+
 import { ModalVagaComponent } from '../../../components/modal-vaga/modal-vaga.component';
+import { Candidato } from '../../../models/candidato';
 
 @Component({
     selector: 'app-trabalhe-conosco',
     templateUrl: './trabalhe-conosco.component.html',
     styleUrls: ['./trabalhe-conosco.component.scss']
 })
-export class TrabalheConoscoComponent implements OnInit {
+export class TrabalheConoscoComponent implements OnInit, OnDestroy {
 
     @ViewChild('fileInput', { static: false }) fileInput: ElementRef;
     form: FormGroup;
@@ -28,6 +30,8 @@ export class TrabalheConoscoComponent implements OnInit {
     passo = 1;
     vagaNaoEncontrada = false;
     sending: boolean;
+    idioma: string;
+    subscription = new Subscription();
 
     constructor(
         public utilService: UtilService,
@@ -60,6 +64,15 @@ export class TrabalheConoscoComponent implements OnInit {
         this.breadcrumbService.addRoute([
             { name: 'Trabalhe conosco' }
         ]);
+
+        this.subscription.add(
+            this.utilService.idiomaEvent
+                .subscribe((idioma: string) => {
+                    this.idioma = idioma;
+                })
+        );
+
+        this.idioma = this.utilService.idioma || 'pt-br';
     }
 
     get f() {
@@ -185,5 +198,28 @@ export class TrabalheConoscoComponent implements OnInit {
         this.vagaNaoEncontrada = false;
         this.vagas.forEach(v => v.selecionada = false);
         this.passoAnterior();
+    }
+
+    placeholders() {
+        if (this.idioma === 'pt-br') {
+            return {
+                email: 'seu@email.com.br',
+                representante: 'Ex.: Representante comercial',
+            };
+        } else if (this.idioma === 'en-us') {
+            return {
+                email: 'your@email.com',
+                representante: 'Ex.: Sales representative',
+            };
+        } else {
+            return {
+                email: 'tu@email.com',
+                representante: 'Ex.: Representante comercial',
+            };
+        }
+    }
+
+    ngOnDestroy() {
+        this.subscription.unsubscribe();
     }
 }

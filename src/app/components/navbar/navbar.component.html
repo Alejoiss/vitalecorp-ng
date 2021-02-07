@@ -42,7 +42,9 @@
                     <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                         <a class="dropdown-item" [class.active]="idCategoria == categoria.id_categoria"
                             [routerLink]="['/produtos', categoria.id_categoria, utilService.nomeAmigavel(categoria.descricao)]"
-                            *ngFor="let categoria of categorias">{{ categoria.descricao }}</a>
+                            *ngFor="let categoria of categorias">
+                            {{ categoriaPorIdioma(categoria) }}
+                        </a>
 
                         <div class="dropdown-divider" *ngIf="categorias.length"></div>
                         <a class="dropdown-item" [routerLink]="['/produtos']" [class.active]="active === 'produtos'">

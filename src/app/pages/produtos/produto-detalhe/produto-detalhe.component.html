@@ -2,7 +2,9 @@
     <div class="back-image"></div>
     <div class="container">
         <h1>
-            <span>Nossos produtos</span>
+            <span class="lang-pt-br">Nossos produtos</span>
+            <span class="lang-en-us">Our products</span>
+            <span class="lang-es">Nuestros productos</span>
             <small *ngIf="!loading">{{ produto.nome }}</small>
         </h1>
     </div>
@@ -10,7 +12,7 @@
 
 <app-breadcrumb *ngIf="!loading"></app-breadcrumb>
 
-<app-loader title="Carregando produtos" *ngIf="loading"></app-loader>
+<app-loader [title]="title()" *ngIf="loading"></app-loader>
 
 <div class="container p-b-20" *ngIf="!loading" id="topo">
     <div class="row">
@@ -30,25 +32,45 @@
 
             <div class="row">
                 <div class="col-12">
-                    <h3>Informações técnicas</h3>
+                    <h3>
+                        <span class="lang-pt-br">Informações técnicas</span>
+                        <span class="lang-en-us">Technical information</span>
+                        <span class="lang-es">Información técnica</span>
+                    </h3>
 
                     <p *ngIf="produto.aplicacao">
-                        <strong>Aplicação: </strong>
+                        <strong>
+                            <span class="lang-pt-br">Aplicação: </span>
+                            <span class="lang-en-us">Application: </span>
+                            <span class="lang-es">Aplicación: </span>
+                        </strong>
                         <span>{{ produto.aplicacao }}</span>
                     </p>
 
                     <p *ngIf="produto.embalagem">
-                        <strong>Embalagem: </strong>
+                        <strong>
+                            <span class="lang-pt-br">Embalagem: </span>
+                            <span class="lang-en-us">Packaging: </span>
+                            <span class="lang-es">Embalaje: </span>
+                        </strong>
                         <span>{{ produto.embalagem }}</span>
                     </p>
 
                     <div class="row" *ngIf="garantias.length">
                         <div class="col-6">
                             <table id="tableGarantia" class="table table-hover table-striped">
-                                <caption>Garantias</caption>
+                                <caption>
+                                    <span class="lang-pt-br">Garantias</span>
+                                    <span class="lang-en-us">Warranties</span>
+                                    <span class="lang-es">Garantías</span>
+                                </caption>
                                 <thead>
                                     <tr>
-                                        <th>Composição Garantida</th>
+                                        <th>
+                                            <span class="lang-pt-br">Composição Garantida</span>
+                                            <span class="lang-en-us">Guaranteed Membership</span>
+                                            <span class="lang-es">Membresía garantizada</span>
+                                        </th>
                                         <th class="text-right">p/p</th>
                                         <th class="text-right">g/l</th>
                                     </tr>
@@ -65,7 +87,11 @@
 
                         <div class="col-6" *ngIf="culturas.length">
                             <p class="margin-ajuste">
-                                <strong>Dosagens e culturas </strong>
+                                <strong>
+                                    <span class="lang-pt-br">Dosagens e culturas</span>
+                                    <span class="lang-en-us">Dosages and cultures</span>
+                                    <span class="lang-es">Dosis y cultivos</span>
+                                </strong>
                             </p>
 
                             <div id="accordion">
@@ -87,44 +113,95 @@
                                         <div class="card-body">
                                             <ul>
                                                 <li *ngIf="cultura.dosesha">
-                                                    <strong>Doses / há:
-                                                    </strong>{{ cultura.dosesha }}
+                                                    <strong>
+                                                        <span class="lang-pt-br">Doses / há: </span>
+                                                        <span class="lang-en-us">Doses / ha: </span>
+                                                        <span class="lang-es">Dosis / ha: </span>
+                                                    </strong>
+                                                    {{ cultura.dosesha }}
                                                 </li>
                                                 <li *ngIf="cultura.kg100l">
-                                                    <strong>Doses kg / 100 litros de água:
-                                                    </strong>{{ cultura.kg100l }}
+                                                    <strong>
+                                                        <span class="lang-pt-br">Doses kg / 100 litros de água: </span>
+                                                        <span class="lang-en-us">Doses kg / 100 liters of water: </span>
+                                                        <span class="lang-es">Dosis kg / 100 litros de agua: </span>
+                                                    </strong>
+                                                    {{ cultura.kg100l }}
                                                 </li>
                                                 <li *ngIf="cultura.lha">
-                                                    <strong>Doses L / há: </strong>{{ cultura.lha }}
+                                                    <strong>
+                                                        <span class="lang-pt-br">Doses L / há: </span>
+                                                        <span class="lang-en-us">Doses L / ha: </span>
+                                                        <span class="lang-es">Dosis L / ha: </span>
+                                                    </strong>
+                                                    {{ cultura.lha }}
                                                 </li>
                                                 <li *ngIf="cultura.lts100lts">
-                                                    <strong>Doses lts / 100 lts de água:
-                                                    </strong>{{ cultura.lts100lts }}
+                                                    <strong>
+                                                        <span class="lang-pt-br">Doses lts / 100 lts de água: </span>
+                                                        <span class="lang-en-us">Doses lts / 100 lts of water: </span>
+                                                        <span class="lang-es">Dosis lts / 100 lts de agua: </span>
+                                                    </strong>
+                                                    {{ cultura.lts100lts }}
                                                 </li>
                                                 <li *ngIf="cultura.mlha">
-                                                    <strong>Doses ml / há:
-                                                    </strong>{{ cultura.mlha }}
+                                                    <strong>
+                                                        <span class="lang-pt-br">Doses ml / há: </span>
+                                                        <span class="lang-en-us">Doses ml / ha: </span>
+                                                        <span class="lang-es">Dosis ml / ha: </span>
+                                                    </strong>
+                                                    {{ cultura.mlha }}
                                                 </li>
                                                 <li *ngIf="cultura.mlhaplantio">
-                                                    <strong>Doses ml / há no sulco de
-                                                        plantio: </strong>{{ cultura.mlhaplantio }}
+                                                    <strong>
+                                                        <span class="lang-pt-br">Doses ml / há no sulco de plantio:
+                                                        </span>
+                                                        <span class="lang-en-us">ml / ha doses in the:
+                                                        </span>
+                                                        <span class="lang-es">dosis de ml / ha en el: </span>
+                                                    </strong>
+                                                    {{ cultura.mlhaplantio }}
                                                 </li>
                                                 <li *ngIf="cultura.mlhafoliar">
-                                                    <strong>Doses ml / há via foliar:
-                                                    </strong>{{ cultura.mlhafoliar }}
+                                                    <strong>
+                                                        <span class="lang-pt-br">Doses ml / há via foliar: </span>
+                                                        <span class="lang-en-us">ml doses / there are foliar ways:
+                                                        </span>
+                                                        <span class="lang-es">dosis ml / existen vías foliares: </span>
+                                                    </strong>
+                                                    {{ cultura.mlhafoliar }}
                                                 </li>
                                                 <li *ngIf="cultura.doses100l">
-                                                    <strong>Doses para cada 100 L de água:
-                                                    </strong>{{ cultura.doses100l }}
+                                                    <strong>
+                                                        <span class="lang-pt-br">Doses para cada 100 L de água: </span>
+                                                        <span class="lang-en-us">Doses for every 100 L of water: </span>
+                                                        <span class="lang-es">Dosis por cada 100 L de agua: </span>
+                                                    </strong>
+                                                    {{ cultura.doses100l }}
                                                 </li>
                                                 <li *ngIf="cultura.kgha">
-                                                    <strong>Kg / há: </strong>{{ cultura.kgha }}
+                                                    <strong>
+                                                        <span class="lang-pt-br">Kg / há: </span>
+                                                        <span class="lang-en-us">Kg / ha: </span>
+                                                        <span class="lang-es">Kg / ha: </span>
+                                                    </strong>
+                                                    {{ cultura.kgha }}
                                                 </li>
                                                 <li *ngIf="cultura.ltsha">
-                                                    <strong>lts / há: </strong>{{ cultura.ltsha }}
+                                                    <strong>
+                                                        <span class="lang-pt-br">lts / há: </span>
+                                                        <span class="lang-en-us">lts / ha: </span>
+                                                        <span class="lang-es">lts / ha: </span>
+                                                    </strong>
+                                                    {{ cultura.ltsha }}
                                                 </li>
                                                 <li *ngIf="cultura.epoca">
-                                                    <strong>Época de aplicação: </strong>{{ cultura.epoca }}
+                                                    <strong>
+                                                        <span class="lang-pt-br">Época de aplicação: </span>
+                                                        <span class="lang-en-us">Time of application: </span>
+                                                        <span class="lang-es">Hora de aplicación: </span>
+                                                    </strong>
+                                                    {{ cultura.epoca }}
                                                 </li>
                                             </ul>
                                         </div>
@@ -138,16 +215,21 @@
 
             <div class="row" *ngIf="relacionados.length">
                 <div class="col-12">
-                    <h3>Outros produtos desta categoria</h3>
+                    <h3>
+                        <span class="lang-pt-br">Outros produtos desta categoria</span>
+                        <span class="lang-en-us">Other products in this category</span>
+                        <span class="lang-es">Otros productos en esta categoría</span>
+                    </h3>
                 </div>
 
                 <div class="row justify-content-center">
                     <div class="col-md-2 produto-item-relacionado" *ngFor="let produto of relacionados"
                         [hidden]="produto.id_produto == idProduto">
-                        <a [routerLink]="['/produtos/' + produto.id_produto + '/' + utilService.nomeAmigavel(produto.nome)]">
+                        <a
+                            [routerLink]="['/produtos/' + produto.id_produto + '/' + utilService.nomeAmigavel(produto.nome)]">
                             <div class="produto-container">
-                                <img *ngIf="produto.imagem" [src]="utilService.imagemProduto(produto.imagem)" [alt]="produto.nome"
-                                    class="imagem-produto-relacionado">
+                                <img *ngIf="produto.imagem" [src]="utilService.imagemProduto(produto.imagem)"
+                                    [alt]="produto.nome" class="imagem-produto-relacionado">
                                 <img *ngIf="!produto.imagem" src="assets/images/product.png" [alt]="produto.nome"
                                     class="imagem-produto-relacionado">
                                 <div class="text-center titulo">

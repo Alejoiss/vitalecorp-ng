@@ -11,6 +11,10 @@ app-root {
         display: block;
     }
 
+    span.lang-pt-br, a.lang-pt-br {
+        display: inline !important;
+    }
+
     .lang-en-us {
         display: none;
     }
@@ -29,6 +33,10 @@ app-root {
         display: block;
     }
 
+    span.lang-en-us, a.lang-en-us {
+        display: inline !important;
+    }
+
     .lang-es {
         display: none;
     }
@@ -45,6 +53,10 @@ app-root {
 
     .lang-es {
         display: block;
+    }
+
+    span.lang-es, a.lang-es {
+        display: inline !important;
     }
 }
 

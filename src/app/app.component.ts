@@ -1,5 +1,6 @@
-import { Component, HostListener, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
 import { NavigationEnd, Router, Event } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { UtilService } from './services/util/util.service';
 
 @Component({
@@ -8,10 +9,11 @@ import { UtilService } from './services/util/util.service';
     styleUrls: ['./app.component.scss'],
     encapsulation: ViewEncapsulation.None
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements OnInit, OnDestroy {
     classe = 'top';
     url: string;
     idioma: string;
+    subscription = new Subscription();
 
     @HostListener('window:scroll') onScroll() {
         this.verificaScroll();
@@ -35,10 +37,12 @@ export class AppComponent implements OnInit {
 
     ngOnInit() {
         this.verificaScroll();
-        this.utilService.idiomaEvent
-            .subscribe((idioma: string) => {
-                this.idioma = idioma;
-            });
+        this.subscription.add(
+            this.utilService.idiomaEvent
+                .subscribe((idioma: string) => {
+                    this.idioma = idioma;
+                })
+        );
     }
 
     verificaScroll() {
@@ -51,5 +55,9 @@ export class AppComponent implements OnInit {
                 this.classe = 'top';
             }
         }
+    }
+
+    ngOnDestroy() {
+        this.subscription.unsubscribe();
     }
 }

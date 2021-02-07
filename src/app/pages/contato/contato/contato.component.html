@@ -2,7 +2,9 @@
     <div class="back-image"></div>
     <div class="container">
         <h1>
-            <span>Contato</span>
+            <span class="lang-pt-br">Contato</span>
+            <span class="lang-en-us">Contact</span>
+            <span class="lang-es">Contacto</span>
         </h1>
     </div>
 </header>
@@ -13,10 +15,22 @@
     <div class="row download-description">
         <div class="col-12">
             <h2>
-                Estamos sempre à sua disposição!
+                <span class="lang-pt-br">Estamos sempre à sua disposição!</span>
+                <span class="lang-en-us">We are always at your disposal!</span>
+                <span class="lang-es">We are always at your disposal!</span>
             </h2>
-            <p>Possui alguma dúvida? Podemos lhe ajudar em alguma coisa?</p>
-            <p>Não hesite! Estamos sempre a postos para pode lhe ajudar em tudo o que você precisa.
+            <p>
+                <span class="lang-pt-br">Possui alguma dúvida? Podemos lhe ajudar em alguma coisa?</span>
+                <span class="lang-en-us">Do you have any questions? Can we help you with anything?</span>
+                <span class="lang-es">Tiene alguna pregunta? Podemos ayudarte en algo?</span>
+            </p>
+            <p>
+                <span class="lang-pt-br">Não hesite! Estamos sempre a postos para pode lhe ajudar em tudo o que você
+                    precisa.</span>
+                <span class="lang-en-us">Do not hesitate! We are always ready to help you with everything you
+                    need.</span>
+                <span class="lang-es">No lo dudes! Siempre estamos dispuestos a ayudarte con todo lo que
+                    necesites.</span>
             </p>
         </div>
     </div>
@@ -26,22 +40,42 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Nome completo</label>
+                            <label>
+                                <span class="lang-pt-br">Nome completo</span>
+                                <span class="lang-en-us">Full name</span>
+                                <span class="lang-es">Nombre completo</span>
+                            </label>
                             <input type="text" class="form-control" placeholder="João da Silva" id="name"
                                 formControlName="nome">
                             <ul class="error" *ngIf="f.nome.invalid && (f.nome.touched || f.nome.dirty)">
-                                <li>Este campo é obrigatório.</li>
+                                <li>
+                                    <span class="lang-pt-br">Este campo é obrigatório.</span>
+                                    <span class="lang-en-us">This field is mandatory.</span>
+                                    <span class="lang-es">Este campo es obligatorio.</span>
+                                </li>
                             </ul>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Telefone</label>
+                            <label>
+                                <span class="lang-pt-br">Telefone</span>
+                                <span class="lang-en-us">Phone number</span>
+                                <span class="lang-es">Telefono</span>
+                            </label>
                             <input type="text" class="form-control" placeholder="(xx) xxxxx-xxxx" id="telefone"
                                 [mask]="maskTelefone" formControlName="telefone" (keyup)="setTelefoneValue()">
                             <ul class="error" *ngIf="f.telefone.invalid && (f.telefone.touched || f.telefone.dirty)">
-                                <li *ngIf="f.telefone.errors.required">Este campo é obrigatório.</li>
-                                <li *ngIf="f.telefone.errors.mask">Informe um telefone válido.</li>
+                                <li *ngIf="f.telefone.errors.required">
+                                    <span class="lang-pt-br">Este campo é obrigatório.</span>
+                                    <span class="lang-en-us">This field is mandatory.</span>
+                                    <span class="lang-es">Este campo es obligatorio.</span>
+                                </li>
+                                <li *ngIf="f.telefone.errors.mask">
+                                    <span class="lang-pt-br">Informe um telefone válido.</span>
+                                    <span class="lang-en-us">Enter a valid phone number.</span>
+                                    <span class="lang-es">Ingrese un número de teléfono válido.</span>
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -50,21 +84,37 @@
                     <div class="col-md-6">
                         <div class="form-group">
                             <label>E-mail</label>
-                            <input type="text" class="form-control" placeholder="seu@email.com.br" id="email"
+                            <input type="text" class="form-control" [placeholder]="placeholders().email" id="email"
                                 formControlName="email">
                             <ul class="error" *ngIf="f.email.invalid && (f.email.touched || f.email.dirty)">
-                                <li *ngIf="f.email.errors.required">Este campo é obrigatório.</li>
-                                <li *ngIf="f.email.errors.email">Informe um e-mail válido.</li>
+                                <li *ngIf="f.email.errors.required">
+                                    <span class="lang-pt-br">Este campo é obrigatório.</span>
+                                    <span class="lang-en-us">This field is mandatory.</span>
+                                    <span class="lang-es">Este campo es obligatorio.</span>
+                                </li>
+                                <li *ngIf="f.email.errors.email">
+                                    <span class="lang-pt-br">Informe um e-mail válido.</span>
+                                    <span class="lang-en-us">Enter a valid e-mail.</span>
+                                    <span class="lang-es">Ingrese un e-mail válido.</span>
+                                </li>
                             </ul>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Estado</label>
-                            <input type="text" class="form-control" placeholder="Seu estado" id="estado"
+                            <label>
+                                <span class="lang-pt-br">Estado</span>
+                                <span class="lang-en-us">State</span>
+                                <span class="lang-es">Estado</span>
+                            </label>
+                            <input type="text" class="form-control" [placeholder]="placeholders().estado" id="estado"
                                 formControlName="estado">
                             <ul class="error" *ngIf="f.estado.invalid && (f.estado.touched || f.estado.dirty)">
-                                <li>Este campo é obrigatório.</li>
+                                <li>
+                                    <span class="lang-pt-br">Este campo é obrigatório.</span>
+                                    <span class="lang-en-us">This field is mandatory.</span>
+                                    <span class="lang-es">Este campo es obligatorio.</span>
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -72,11 +122,19 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Cidade</label>
-                            <input type="text" class="form-control" placeholder="Sua cidade" id="cidade"
+                            <label>
+                                <span class="lang-pt-br">Cidade</span>
+                                <span class="lang-en-us">City</span>
+                                <span class="lang-es">Ciudad</span>
+                            </label>
+                            <input type="text" class="form-control" [placeholder]="placeholders().cidade" id="cidade"
                                 formControlName="cidade">
                             <ul class="error" *ngIf="f.cidade.invalid && (f.cidade.touched || f.cidade.dirty)">
-                                <li>Este campo é obrigatório.</li>
+                                <li>
+                                    <span class="lang-pt-br">Este campo é obrigatório.</span>
+                                    <span class="lang-en-us">This field is mandatory.</span>
+                                    <span class="lang-es">Este campo es obligatorio.</span>
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -84,18 +142,30 @@
                 <div class="row">
                     <div class="col-md-10">
                         <div class="form-group">
-                            <label for="message">Mensagem</label>
-                            <textarea rows="5" class="form-control" placeholder="Mensagem" id="message"
+                            <label for="message">
+                                <span class="lang-pt-br">Mensagem</span>
+                                <span class="lang-en-us">Message</span>
+                                <span class="lang-es">Mensaje</span>
+                            </label>
+                            <textarea rows="5" class="form-control" [placeholder]="placeholders().mensagem" id="message"
                                 formControlName="mensagem"></textarea>
                             <ul class="error" *ngIf="f.mensagem.invalid && (f.mensagem.touched || f.mensagem.dirty)">
-                                <li>Este campo é obrigatório.</li>
+                                <li>
+                                    <span class="lang-pt-br">Este campo é obrigatório.</span>
+                                    <span class="lang-en-us">This field is mandatory.</span>
+                                    <span class="lang-es">Este campo es obligatorio.</span>
+                                </li>
                             </ul>
                         </div>
                     </div>
                     <div class="col-md-2">
                         <div class="form-group btn-send">
                             <button type="button" class="btn btn-outline-success" (click)="send()">
-                                <span *ngIf="!sending">Enviar mensagem</span>
+                                <span *ngIf="!sending">
+                                    <span class="lang-pt-br">Enviar mensagem</span>
+                                    <span class="lang-en-us">Send message</span>
+                                    <span class="lang-es">Enviar mensaje</span>
+                                </span>
                                 <i class="fas fa-spinner fa-pulse" *ngIf="sending"></i>
                             </button>
                         </div>
@@ -113,14 +183,22 @@
                 <div class="row">
                     <div class="col-md-4 text-center">
                         <div>
-                            <h3>Telefones</h3>
+                            <h3>
+                                <span class="lang-pt-br">Telefones</span>
+                                <span class="lang-en-us">Phone numbers</span>
+                                <span class="lang-es">Telefonos</span>
+                            </h3>
                             <a href="tel:+556634989460">+55 66 3498 9460</a><br>
                             <a href="tel:+556634989450">+55 66 3498 9450</a>
                         </div>
                     </div>
                     <div class="col-md-4 text-center">
                         <div>
-                            <h3>Endereço</h3>
+                            <h3>
+                                <span class="lang-pt-br">Endereço</span>
+                                <span class="lang-en-us">Address</span>
+                                <span class="lang-es">Direccion</span>
+                            </h3>
                             <span>Rua Oliverio Porta, 2880</span><br>
                             <span>Sala 2 - Primavera II</span><br>
                             <span>78850-000 - Primavera do Leste - MT</span>

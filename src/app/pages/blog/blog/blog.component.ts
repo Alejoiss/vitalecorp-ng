@@ -1,9 +1,8 @@
-import { Component, OnInit, Host, HostListener } from '@angular/core';
-import { Subject } from 'rxjs';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
+import { Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Artigo } from 'src/app/models/artigo';
 import { ArtigoService } from 'src/app/services/artigo/artigo.service';
-import { environment } from 'src/environments/environment';
 import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
 import { UtilService } from 'src/app/services/util/util.service';
 
@@ -12,7 +11,7 @@ import { UtilService } from 'src/app/services/util/util.service';
     templateUrl: './blog.component.html',
     styleUrls: ['./blog.component.scss']
 })
-export class BlogComponent implements OnInit {
+export class BlogComponent implements OnInit, OnDestroy {
 
     page = 1;
     artigos: Artigo[] = [];
@@ -21,6 +20,8 @@ export class BlogComponent implements OnInit {
     total: number;
     loading = true;
     loadingMore = false;
+    idioma: string;
+    subscription = new Subscription();
 
     @HostListener('window:scroll') onScroll() {
         this.verificaScroll();
@@ -46,7 +47,7 @@ export class BlogComponent implements OnInit {
             });
 
         this.breadcrumbService.addRoute([
-            {name: 'Blog'}
+            { name: 'Blog' }
         ]);
 
         window.scrollTo({
@@ -54,6 +55,15 @@ export class BlogComponent implements OnInit {
             left: 0,
             behavior: 'smooth'
         });
+
+        this.subscription.add(
+            this.utilService.idiomaEvent
+                .subscribe((idioma: string) => {
+                    this.idioma = idioma;
+                })
+        );
+
+        this.idioma = this.utilService.idioma || 'pt-br';
     }
 
     getArtigos() {
@@ -78,5 +88,29 @@ export class BlogComponent implements OnInit {
                 this.getArtigos();
             }
         }
+    }
+
+    placeholder() {
+        if (this.idioma === 'pt-br') {
+            return 'Pesquisar por notícia';
+        } else if (this.idioma === 'en-us') {
+            return 'Search for news';
+        } else {
+            return 'Buscar noticias';
+        }
+    }
+
+    tituloArtigo(artigo: Artigo) {
+        if (this.idioma === 'pt-br') {
+            return artigo.titulo;
+        } else if (this.idioma === 'en-us') {
+            return artigo.titulo_us || artigo.titulo;
+        } else {
+            return artigo.titulo_es || artigo.titulo;
+        }
+    }
+
+    ngOnDestroy() {
+        this.subscription.unsubscribe();
     }
 }

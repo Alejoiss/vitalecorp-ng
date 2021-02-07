@@ -1,4 +1,4 @@
-<div class="card mb-3" style="max-width: 540px;">
+<div class="card mb-3 parent-lang-{{ idioma }}" style="max-width: 540px;">
     <button type="button" class="close" (click)="closeModal()">
         <span aria-hidden="true">&times;</span>
     </button>
@@ -13,8 +13,16 @@
             </div>
             <div class="card-footer full-width">
                 <div class="pull-right">
-                    <a class="pointer card-link pointer mr-2" (click)="closeModal()">Fechar</a>
-                    <button class="pointer btn btn-outline-success" (click)="closeModal(true)">Selecionar vaga</button>
+                    <a class="pointer card-link pointer mr-2" (click)="closeModal()">
+                        <span class="lang-pt-br">Fechar</span>
+                        <span class="lang-en-us">Close</span>
+                        <span class="lang-es">Fechar</span>
+                    </a>
+                    <button class="pointer btn btn-outline-success" (click)="closeModal(true)">
+                        <span class="lang-pt-br" *ngIf="!vaga.selecionada">Selecionar esta vaga</span>
+                        <span class="lang-en-us" *ngIf="!vaga.selecionada">Select this vacancy</span>
+                        <span class="lang-es" *ngIf="!vaga.selecionada">Seleccione esta vacante</span>
+                    </button>
                 </div>
                 <div class="clearfix"></div>
             </div>
