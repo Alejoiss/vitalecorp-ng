@@ -33,6 +33,12 @@ export class ModalVagaComponent implements OnInit {
     }
 
     getVagaDescricao(): SafeHtml {
-        return this.domSanitizer.bypassSecurityTrustHtml(this.vaga.descricao);
+        let vaga = this.vaga.descricao;
+        if (this.idioma === 'en-us') {
+            vaga = this.vaga.descricao_us || this.vaga.descricao;
+        } else if (this.idioma === 'es') {
+            vaga = this.vaga.descricao_es || this.vaga.descricao;
+        }
+        return this.domSanitizer.bypassSecurityTrustHtml(vaga);
     }
 }

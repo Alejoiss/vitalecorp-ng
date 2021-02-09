@@ -8,7 +8,11 @@
         </div>
         <div class="col-md-8">
             <div class="card-body">
-                <h5 class="card-title">{{ vaga.nome }} </h5>
+                <h5 class="card-title">
+                    <span class="lang-pt-br">{{ vaga.nome }}</span>
+                    <span class="lang-en-us">{{ vaga.nome_us || vaga.nome }}</span>
+                    <span class="lang-es">{{ vaga.nome_es || vaga.nome }}</span>
+                </h5>
                 <p class="card-text" [innerHTML]="getVagaDescricao()"></p>
             </div>
             <div class="card-footer full-width">

@@ -90,7 +90,11 @@
                         <div class="card card-vaga">
                             <img [src]="utilService.imagemVaga(vaga.id_imagem)" class="card-img-top" [alt]="vaga.nome">
                             <div class="card-body text-center" [class.selecionada]="vaga.selecionada">
-                                <h6 class="card-title bold">{{ vaga.nome }}</h6>
+                                <h6 class="card-title bold">
+                                    <span class="lang-pt-br">{{ vaga.nome }}</span>
+                                    <span class="lang-en-us">{{ vaga.nome_us || vaga.nome }}</span>
+                                    <span class="lang-es">{{ vaga.nome_es || vaga.nome }}</span>
+                                </h6>
                                 <a class="btn btn-outline-secondary btn-sm mb-2" (click)="abrirDescricaoVaga(vaga)">
                                     <i class="fa fa-plus" aria-hidden="true"></i>
                                     <span class="lang-pt-br"> Saiba Mais</span>
