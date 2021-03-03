@@ -19,7 +19,7 @@ import { Candidato } from '../../../models/candidato';
 })
 export class TrabalheConoscoComponent implements OnInit, OnDestroy {
 
-    @ViewChild('fileInput', { static: false }) fileInput: ElementRef;
+    @ViewChild('fileInput') fileInput: ElementRef;
     form: FormGroup;
 
     vagas: Vaga[];

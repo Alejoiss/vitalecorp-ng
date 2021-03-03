@@ -22,7 +22,7 @@
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
-            "aot": false,
+            "aot": true,
             "assets": [
               "src/favicon.ico",
               "src/assets"
@@ -49,7 +49,6 @@
               "sourceMap": false,
               "extractCss": true,
               "namedChunks": false,
-              "aot": true,
               "extractLicenses": true,
               "vendorChunk": false,
               "buildOptimizer": true,
@@ -131,5 +130,8 @@
       }
     }
   },
-  "defaultProject": "vitalecorp"
+  "defaultProject": "vitalecorp",
+  "cli": {
+    "analytics": "875ca4ba-7c07-400e-8750-116e8170bd65"
+  }
 }

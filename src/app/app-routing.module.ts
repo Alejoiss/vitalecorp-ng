@@ -7,39 +7,39 @@ const routes: Routes = [
     },
     {
         path: 'inicio',
-        loadChildren: './pages/home/home.module#HomeModule',
+        loadChildren: () => import('./pages/home/home.module').then(m => m.HomeModule),
     },
     {
         path: 'sobre',
-        loadChildren: './pages/sobre/sobre.module#SobreModule',
+        loadChildren: () => import('./pages/sobre/sobre.module').then(m => m.SobreModule),
     },
     {
         path: 'quem-somos',
-        loadChildren: './pages/sobre/sobre.module#SobreModule',
+        loadChildren: () => import('./pages/sobre/sobre.module').then(m => m.SobreModule),
     },
     {
         path: 'produtos',
-        loadChildren: './pages/produtos/produtos.module#ProdutosModule',
+        loadChildren: () => import('./pages/produtos/produtos.module').then(m => m.ProdutosModule),
     },
     {
         path: 'representantes',
-        loadChildren: './pages/representantes/representantes.module#RepresentantesModule',
+        loadChildren: () => import('./pages/representantes/representantes.module').then(m => m.RepresentantesModule),
     },
     {
         path: 'downloads',
-        loadChildren: './pages/downloads/downloads.module#DownloadsModule',
+        loadChildren: () => import('./pages/downloads/downloads.module').then(m => m.DownloadsModule),
     },
     {
         path: 'trabalhe-conosco',
-        loadChildren: './pages/trabalhe-conosco/trabalhe-conosco.module#TrabalheConoscoModule',
+        loadChildren: () => import('./pages/trabalhe-conosco/trabalhe-conosco.module').then(m => m.TrabalheConoscoModule),
     },
     {
         path: 'contato',
-        loadChildren: './pages/contato/contato.module#ContatoModule',
+        loadChildren: () => import('./pages/contato/contato.module').then(m => m.ContatoModule),
     },
     {
         path: 'blog',
-        loadChildren: './pages/blog/blog.module#BlogModule',
+        loadChildren: () => import('./pages/blog/blog.module').then(m => m.BlogModule),
     },
 ];
 

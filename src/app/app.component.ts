@@ -1,4 +1,4 @@
-import { Component, HostListener, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
+import { AfterViewChecked, ChangeDetectorRef, Component, HostListener, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
 import { NavigationEnd, Router, Event } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { UtilService } from './services/util/util.service';
@@ -9,7 +9,7 @@ import { UtilService } from './services/util/util.service';
     styleUrls: ['./app.component.scss'],
     encapsulation: ViewEncapsulation.None
 })
-export class AppComponent implements OnInit, OnDestroy {
+export class AppComponent implements OnInit, OnDestroy, AfterViewChecked {
     classe = 'top';
     url: string;
     idioma: string;
@@ -21,7 +21,8 @@ export class AppComponent implements OnInit, OnDestroy {
 
     constructor(
         private router: Router,
-        private utilService: UtilService
+        private utilService: UtilService,
+        private changeDetectorRef: ChangeDetectorRef
     ) {
         this.router.events.subscribe((event: Event) => {
             if (event instanceof NavigationEnd) {
@@ -33,6 +34,10 @@ export class AppComponent implements OnInit, OnDestroy {
                 });
             }
         });
+    }
+
+    ngAfterViewChecked() {
+        this.changeDetectorRef.detectChanges();
     }
 
     ngOnInit() {

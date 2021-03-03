@@ -272,49 +272,19 @@
     <div class="back"></div>
     <div class="container">
         <div class="row">
-            <div class="col-4">
-                <figure class="depoimento">
-                    <div class="author">
-                        <img src="/assets/images/depoimentos/edelson-ferreira-da-silva.jpg"
-                            alt="Edelson Ferreira da Silva" />
-                        <h5>Edelson Ferreira da Silva</h5><span>Ouro Branco Rep Guaira - SP</span>
-                    </div>
-                    <blockquote>
-                        Na safra 2020/21 fizemos uma grande parceiria com a Vitale Corp. A linha de Produtos
-                        Biológicos nos possibilitou abrir um leque no mercado agricola e nos proporcionou uma
-                        experiência, pois a linha deles é bem completa e tem um portfólio bem variado!
-                        E cada dia estamos crescendo juntos mais e mais!!! Eu Edelson estou bastante satisfeito com o
-                        trabalho da Vitale e com todos os produtos que estamos trabalhando.
-                        <br>
-                        Parabéns Vitale!
-                    </blockquote>
-                </figure>
-            </div>
-            <div class="col-4">
-                <figure class="depoimento">
-                    <div class="author">
-                        <img src="/assets/images/depoimentos/paulino-das-neves.jpg"
-                            alt="Paulino das Neves" />
-                        <h5>Paulino das Neves</h5><span>Cabeceiras-GO</span>
-                    </div>
-                    <blockquote>Estou satisfeito com os produtos da Vitale Corp. Facilitou meu operacional e mostrou um
-                        potencial que não vi nas últimas safras com a mesma cultivar e área semeada. Assistência e
-                        produtos de excelência.</blockquote>
-                </figure>
-            </div>
-            <div class="col-4">
-                <figure class="depoimento">
-                    <div class="author">
-                        <img src="/assets/images/depoimentos/santiago-gabriel-silva-borges.jpg"
-                            alt="Santiago Gabriel Silva Borges" />
-                        <h5>Santiago Gabriel Silva Borges</h5><span>Rio Verde - GO</span>
-                    </div>
-                    <blockquote>Usei Revigori da vitale na segunda e na terceira aplicação de fungicidas usando 0.8 por
-                        hectare. Obtive um ótimo resultado, pois na primeira a soja havia passsado por um severo estresse
-                        hídrico de 22 dias. Pois percebi uma grande melhora tanto no crescimento quanto nas folhas. Pois
-                        nas partes que estava bem amarela houve uma ótima melhora.</blockquote>
-                </figure>
-            </div>
+            <ngu-carousel #myCarousel [inputs]="carouselTileConfig" [dataSource]="depoimentos">
+                <ngu-tile *nguCarouselDef="let depoimento; let i = index; let ani = animate">
+                    <app-depoimentos [autor]="depoimento.autor" [local]="depoimento.local" [img]="depoimento.img"
+                        [depoimento]="depoimento.depoimento" [fazenda]="depoimento.fazenda"></app-depoimentos>
+                </ngu-tile>
+
+                <button NguCarouselPrev class="leftRs">
+                    <i class="fa fa-chevron-left"></i>
+                </button>
+                <button NguCarouselNext class="rightRs">
+                    <i class="fa fa-chevron-right"></i>
+                </button>
+            </ngu-carousel>
         </div>
     </div>
 </section>

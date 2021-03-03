@@ -1,0 +1,13 @@
+<figure class="depoimento">
+    <div class="author">
+        <img [src]="img" [alt]="autor" />
+        <h5>{{ autor }}</h5>
+        <span>{{ local }}</span>
+    </div>
+    <div class="depoimento">
+        <blockquote [innerHTML]="depoimento"></blockquote>
+        <p class="text-right">
+            <em>{{ fazenda }} <span *ngIf="fazenda"> - </span> {{ local }}</em>
+        </p>
+    </div>
+</figure>
