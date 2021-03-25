@@ -37,10 +37,7 @@ export class HomeComponent implements OnInit, OnDestroy {
             depoimento: `Na safra 2020/21 fizemos uma grande parceiria com a Vitale Corp. A linha de Produtos
             Biológicos nos possibilitou abrir um leque no mercado agricola e nos proporcionou uma
             experiência, pois a linha deles é bem completa e tem um portfólio bem variado!
-            E cada dia estamos crescendo juntos mais e mais!!! Eu Edelson estou bastante satisfeito com o
-            trabalho da Vitale e com todos os produtos que estamos trabalhando.
-            <br>
-            Parabéns Vitale!`
+            E cada dia estamos crescendo juntos mais e mais!!!`
         },
         {
             img: '/assets/images/depoimentos/paulino-das-neves.jpg',
@@ -67,6 +64,23 @@ export class HomeComponent implements OnInit, OnDestroy {
             nítido na coloração da Soja, suprindo as necessidades nutricionais melhorando nossos reaultados.`,
             fazenda: 'Serra do Piraja'
         },
+        {
+            img: '/assets/images/depoimentos/narcisio-de-andrade.jpg',
+            autor: 'Nacisio de Andrade',
+            local: 'Diamantino - MT',
+            depoimento: `A linha da Vitale é muito boa, não conhecia, usei gostei, uso em 100% da área safra
+            e safrinha. Recomendo`,
+            fazenda: 'Sítio Luis dos Reis'
+        },
+        {
+            img: '/assets/images/depoimentos/dirceu-alberti.jpg',
+            autor: 'Dirceu Alberti',
+            local: 'Currais - PI',
+            depoimento: `Segundo ano consecutivo utilizando a linha de produtos biológicos da Vitalecorp. Estou
+            contente com os resultados que os produtos entregam. Estamos recuperndo manchas que não produziam.
+            Hoje, estamos produzindo novamente sem nematóides.`,
+            fazenda: 'Santa Catarina'
+        },
     ]
 
     constructor(
@@ -79,6 +93,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     ngOnInit() {
         this.getArtigos();
         this.getCulturasHomepage();
+        this.depoimentos = this.shuffle(this.depoimentos);
 
         this.subscription.add(
             this.utilService.idiomaEvent
@@ -132,5 +147,26 @@ export class HomeComponent implements OnInit, OnDestroy {
 
     ngOnDestroy() {
         this.subscription.unsubscribe();
+    }
+
+    shuffle(array: any[]): any[] {
+        let currentIndex = array.length;
+        let temporaryValue: number;
+        let randomIndex: number;
+
+        // While there remain elements to shuffle...
+        while (0 !== currentIndex) {
+
+            // Pick a remaining element...
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex -= 1;
+
+            // And swap it with the current element.
+            temporaryValue = array[currentIndex];
+            array[currentIndex] = array[randomIndex];
+            array[randomIndex] = temporaryValue;
+        }
+
+        return array;
     }
 }

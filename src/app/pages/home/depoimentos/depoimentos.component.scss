@@ -28,9 +28,13 @@ figure.depoimento {
         background-color: #fafafa;
         border-radius: 8px;
         padding: 65px 50px 35px 50px;
-        box-shadow: 0 0 5px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 0 5px rgb(0 0 0 / 15%);
         margin: -40px 0 0;
         position: relative;
+        min-height: 315px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
 
         blockquote {
             margin: 0;
