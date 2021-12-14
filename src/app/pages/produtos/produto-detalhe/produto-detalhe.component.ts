@@ -26,6 +26,21 @@ export class ProdutoDetalheComponent implements OnInit, OnDestroy {
     idioma: string;
     subscription = new Subscription();
 
+    mostradosesha: boolean;
+    mostrakg100l: boolean;
+    mostralha: boolean;
+    mostralts100lts: boolean;
+    mostramlha: boolean;
+    mostramlhaplantio: boolean;
+    mostramlhafoliar: boolean;
+    mostradoses100l: boolean;
+    mostrakgha: boolean;
+    mostraltsha: boolean;
+    mostraepoca: boolean;
+
+    garantiasAbertas = false;
+    dosagensECulturasAbertas = false;
+
     constructor(
         private activeRoute: ActivatedRoute,
         private produtoService: ProdutosService,
@@ -98,6 +113,18 @@ export class ProdutoDetalheComponent implements OnInit, OnDestroy {
                 this.relacionados = detalhes.relacionados;
                 this.metatagsService.atualizaMetatagsPorProduto(this.produto);
                 this.setBreadcrumb();
+
+                this.dosesha();
+                this.kg100l();
+                this.lha();
+                this.lts100lts();
+                this.mlha();
+                this.mlhaplantio();
+                this.mlhafoliar();
+                this.doses100l();
+                this.kgha();
+                this.ltsha();
+                this.epoca();
             });
     }
 
@@ -114,5 +141,59 @@ export class ProdutoDetalheComponent implements OnInit, OnDestroy {
     ngOnDestroy() {
         this.metatagsService.atualizaMetatagsDefault();
         this.subscription.unsubscribe();
+    }
+
+    dosesha() {
+        this.mostradosesha = this.temValor('dosesha');
+    }
+
+    kg100l() {
+        this.mostrakg100l = this.temValor('kg100l');
+    }
+
+    lha() {
+        this.mostralha = this.temValor('lha');
+    }
+
+    lts100lts() {
+        this.mostralts100lts = this.temValor('lts100lts');
+    }
+
+    mlha() {
+        this.mostramlha = this.temValor('mlha');
+    }
+
+    mlhaplantio() {
+        this.mostramlhaplantio = this.temValor('mlhaplantio');
+    }
+
+    mlhafoliar() {
+        this.mostramlhafoliar = this.temValor('mlhafoliar');
+    }
+
+    doses100l() {
+        this.mostradoses100l = this.temValor('doses100l');
+    }
+
+    kgha() {
+        this.mostrakgha = this.temValor('kgha');
+    }
+
+    ltsha() {
+        this.mostraltsha = this.temValor('ltsha');
+    }
+
+    epoca() {
+        this.mostraepoca = this.temValor('epoca');
+    }
+
+    temValor(atributo: string): boolean {
+        return this.culturas.some(cultura => {
+            return cultura[atributo];
+        });
+    }
+
+    resetPage() {
+        this.loading = true;
     }
 }

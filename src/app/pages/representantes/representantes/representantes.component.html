@@ -1,12 +1,10 @@
 <header class="title-header">
     <div class="back-image"></div>
-    <div class="container">
-        <h1>
-            <span class="lang-pt-br">Nossos representantes</span>
-            <span class="lang-en-us">Our representatives</span>
-            <span class="lang-es">Nuestros representantes</span>
-        </h1>
-    </div>
+    <h1>
+        <span class="lang-pt-br">Nossos representantes</span>
+        <span class="lang-en-us">Our representatives</span>
+        <span class="lang-es">Nuestros representantes</span>
+    </h1>
 </header>
 
 <app-breadcrumb></app-breadcrumb>
@@ -48,23 +46,23 @@
                         <p>
                             <span class="lang-pt-br">
                                 <strong>{{ representante.nome }}</strong><br>
-                                Cidade: {{ representante.nomecidade }} | Telefone: <a
-                                    href="tel:+55 {{representante.telefone}}">
-                                    {{ telefone(representante.telefone) | mask:'(99) 99999-9999'}}
+                                Cidade: {{ representante.nomecidade }} | Telefone:
+                                <a href="tel:+55 {{representante.telefone}}">
+                                    {{ telefone(representante.telefone) | mask:getMask(representante.telefone) }}
                                 </a>
                             </span>
                             <span class="lang-en-us">
                                 <strong>{{ representante.nome }}</strong><br>
-                                City: {{ representante.nomecidade }} | Phone: <a
-                                    href="tel:+55 {{representante.telefone}}">
-                                    {{ telefone(representante.telefone) | mask:'(99) 99999-9999'}}
+                                City: {{ representante.nomecidade }} | Phone:
+                                <a href="tel:+55 {{representante.telefone}}">
+                                    {{ telefone(representante.telefone) | mask:getMask(representante.telefone) }}
                                 </a>
                             </span>
                             <span class="lang-es">
                                 <strong>{{ representante.nome }}</strong><br>
-                                Ciudad: {{ representante.nomecidade }} | Teléfono: <a
-                                    href="tel:+55 {{representante.telefone}}">
-                                    {{ telefone(representante.telefone) | mask:'(99) 99999-9999'}}
+                                Ciudad: {{ representante.nomecidade }} | Teléfono:
+                                <a href="tel:+55 {{representante.telefone}}">
+                                    {{ telefone(representante.telefone) | mask:getMask(representante.telefone) }}
                                 </a>
                             </span>
                         </p>

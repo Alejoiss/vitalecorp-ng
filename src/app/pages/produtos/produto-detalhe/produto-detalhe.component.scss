@@ -3,10 +3,13 @@
 }
 
 .imagem-produto {
-    max-width: 100%;
+    max-width: 150px;
+    margin-left: 30px;
     border-radius: 5000px;
     overflow: hidden;
     border: 5px solid #ccc;
+    position: relative;
+    top: -30px;
 }
 
 h1 small {
@@ -15,18 +18,16 @@ h1 small {
 }
 
 h2 {
-    border-bottom: 1px solid #ccc;
     margin-bottom: 20px;
 }
 
 td,
 th {
-    padding: 8px;
+    padding: 4px 10px;
     line-height: 1.42857143;
     vertical-align: top;
     border-top: 1px solid #ddd;
     color: white;
-    transform: skew(-13deg);
 }
 
 tr {
@@ -43,29 +44,21 @@ caption {
     color: #333;
 }
 
-#tableGarantia {
-    thead th:nth-child(3) {
-        background-color: #353535;
-    }
-
-    thead th:nth-child(2) {
-        background-color: #545454;
+.table {
+    thead th {
+        background-color: #565656;
     }
 
     thead th:nth-child(1) {
-        background-color: #6d6d6d;
+        background-color: #5d5d5d;
     }
 
-    tbody td:nth-child(3) {
-        background-color: #f1f1f1;
-    }
-
-    tbody td:nth-child(2) {
+    tbody td {
         background-color: #f8f8f8;
     }
 
     tbody td:nth-child(1) {
-        background-color: #fefefe;
+        background-color: #fff;
     }
 }
 
@@ -127,11 +120,25 @@ h4.card-title a:before {
         padding: 10px;
         text-align: center;
         transition: all 0.4s ease;
+        display: block;
 
-        .imagem-produto-relacionado {
-            max-width: 100%;
-            border-radius: none;
-            border: none;
+        .imagem-container {
+            max-width: 120px;
+            width: 120px;
+            max-height: 120px;
+            height: 120px;
+            overflow: hidden;
+            border-radius: 100%;
+            display: table;
+            margin: 0 auto;
+
+            .imagem-produto-relacionado {
+                border-radius: none;
+                border: none;
+                object-fit: contain;
+                width: 120px;
+                height: 120px;
+            }
         }
 
         .titulo {
@@ -141,6 +148,41 @@ h4.card-title a:before {
         &:hover {
             background-color: #f2f2f2;
             box-shadow: 0 0 5px 1px #ccc;
+        }
+    }
+}
+
+.infography {
+    i {
+        padding: 3px 15px;
+        font-size: 40px;
+        color: #cecadc;
+    }
+
+    p {
+        text-align: left;
+    }
+}
+
+.btn-accordion {
+    width: 100%;
+    text-align: left;
+    border-bottom: 1px solid;
+    border-radius: 0;
+    text-decoration: none;
+    font-weight: bold;
+    color: #333;
+
+    &:focus,
+    &:active {
+        outline: none;
+        box-shadow: none;
+    }
+
+    i {
+        transition: all 0.4s ease;
+        &.rotate {
+            transform: rotateZ(90deg);
         }
     }
 }

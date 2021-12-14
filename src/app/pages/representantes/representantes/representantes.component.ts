@@ -71,7 +71,7 @@ export class RepresentantesComponent implements OnInit {
     }
 
     telefone(telefone) {
-        return telefone.replace(/\ /g, '');
+        return telefone.replace(/\D/g, "");
     }
 
     abrirEstado(uf) {
@@ -85,5 +85,19 @@ export class RepresentantesComponent implements OnInit {
                 }
             });
         }, 10);
+    }
+
+    getMask(telefone: string): string {
+        const numeros = this.telefone(telefone);
+
+        if (numeros.length === 11) {
+            return '(99) 99999-9999';
+        } else if (numeros.length === 10) {
+            return '(99) 9999-9999';
+        } else if (numeros.length === 12) {
+            return '+99 (99) 9999-9999'
+        } else if (numeros.length === 13) {
+            return '+99 (99) 99999-9999'
+        }
     }
 }

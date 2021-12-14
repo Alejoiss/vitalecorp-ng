@@ -1,242 +1,317 @@
 <header class="title-header">
     <div class="back-image"></div>
-    <div class="container">
-        <h1>
-            <span class="lang-pt-br">Nossos produtos</span>
-            <span class="lang-en-us">Our products</span>
-            <span class="lang-es">Nuestros productos</span>
-            <small *ngIf="!loading">{{ produto.nome }}</small>
-        </h1>
-    </div>
+    <h1>
+        <span class="lang-pt-br">Nossos produtos</span>
+        <span class="lang-en-us">Our products</span>
+        <span class="lang-es">Nuestros productos</span>
+        <small *ngIf="!loading">{{ produto.nome }}</small>
+    </h1>
 </header>
 
 <app-breadcrumb *ngIf="!loading"></app-breadcrumb>
 
 <app-loader [title]="title()" *ngIf="loading"></app-loader>
 
-<div class="container p-b-20" *ngIf="!loading" id="topo">
+<div class="container p-b-20 mt-5" *ngIf="!loading" id="topo">
     <div class="row">
-        <div class="col-2">
-            <img *ngIf="imagens[0]" [src]="utilService.imagemProduto(imagens[0].id_imagem)" [alt]="produto.nome"
-                class="imagem-produto">
+        <div class="col d-flex justify-content-center">
+            <div>
+                <h3 class="text-center">Vitale</h3>
+                <h1 class="text-center bold">
+                    {{ produto.nome.replace('Vitale', '').replace('VITALE', '').replace('vitale','').trim() }}
+                </h1>
+            </div>
+            <img *ngIf="imagens[0]" [src]="utilService.imagemProduto(imagens[0].id_imagem, imagens[0].extensao)"
+                [alt]="produto.nome" class="imagem-produto">
             <img *ngIf="!imagens[0]" src="assets/images/product.png" [alt]="produto.nome" class="imagem-produto">
         </div>
-        <div class="col-10">
-            <h2>
-                {{ produto.nome }}
-            </h2>
+    </div>
 
-            <p>
+    <div class="row">
+        <div class="col-12">
+            <p class="text-center">
                 <span class="lang-pt-br">{{ produto.descricao }}</span>
                 <span class="lang-en-us">{{ produto.descricao_us || produto.descricao }}</span>
                 <span class="lang-es">{{ produto.descricao_es || produto.descricao }}</span>
             </p>
+        </div>
+    </div>
+</div>
 
-            <div class="row">
-                <div class="col-12">
-                    <h3>
-                        <span class="lang-pt-br">Informações técnicas</span>
-                        <span class="lang-en-us">Technical information</span>
-                        <span class="lang-es">Información técnica</span>
-                    </h3>
-
-                    <p *ngIf="produto.aplicacao">
-                        <strong>
-                            <span class="lang-pt-br">Aplicação: </span>
-                            <span class="lang-en-us">Application: </span>
-                            <span class="lang-es">Aplicación: </span>
+<section class="infography mb-1" *ngIf="produto">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h3 class="text-center mb-3">
+                    <span class="lang-pt-br">Informações técnicas</span>
+                    <span class="lang-en-us">Technical information</span>
+                    <span class="lang-es">Información técnica</span>
+                </h3>
+            </div>
+            <div class="col text-center" *ngIf="produto.aplicacao">
+                <div>
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div>
+                    <h5>
+                        <strong class="fs-20">
+                            <span class="lang-pt-br">Aplicação </span>
+                            <span class="lang-en-us">Application </span>
+                            <span class="lang-es">Aplicación </span>
                         </strong>
+                    </h5>
+                    <p class="text-center">
                         <span class="lang-pt-br">{{ produto.aplicacao }}</span>
                         <span class="lang-en-us">{{ produto.aplicacao_us || produto.aplicacao }}</span>
                         <span class="lang-es">{{ produto.aplicacao_es || produto.aplicacao }}</span>
                     </p>
-
-                    <p *ngIf="produto.embalagem">
-                        <strong>
-                            <span class="lang-pt-br">Embalagem: </span>
-                            <span class="lang-en-us">Packaging: </span>
-                            <span class="lang-es">Embalaje: </span>
+                </div>
+            </div>
+            <div class="col text-center" *ngIf="produto.natureza_fisica">
+                <div>
+                    <i class="fas fa-tint"></i>
+                </div>
+                <div>
+                    <h5>
+                        <strong class="fs-20">
+                            <span class="lang-pt-br">Natureza física</span>
+                            <span class="lang-en-us">Physical nature</span>
+                            <span class="lang-es">Naturaleza física</span>
                         </strong>
-                        <span class="lang-pt-br">{{ produto.embalagem }}</span>
-                        <span class="lang-en-us">{{ produto.embalagem_us || produto.embalagem }}</span>
-                        <span class="lang-es">{{ produto.embalagem_es || produto.embalagem }}</span>
-                    </p>
-
-                    <p *ngIf="produto.embalagem">
-                        <strong>
-                            <span class="lang-pt-br">Natureza física: </span>
-                            <span class="lang-en-us">Physical nature: </span>
-                            <span class="lang-es">Naturaleza física: </span>
-                        </strong>
+                    </h5>
+                    <p class="text-center">
                         <span class="lang-pt-br">{{ produto.natureza_fisica }}</span>
                         <span class="lang-en-us">{{ produto.natureza_fisica_us || produto.natureza_fisica }}</span>
                         <span class="lang-es">{{ produto.natureza_fisica_es || produto.natureza_fisica }}</span>
                     </p>
+                </div>
+            </div>
+            <div class="col text-center" *ngIf="produto.embalagem">
+                <div>
+                    <i class="fas fa-box-open"></i>
+                </div>
+                <div>
+                    <h5>
+                        <strong class="fs-20">
+                            <span class="lang-pt-br">Embalagem</span>
+                            <span class="lang-en-us">Packaging</span>
+                            <span class="lang-es">Embalaje</span>
+                        </strong>
+                    </h5>
+                    <p class="text-center">
+                        <span class="lang-pt-br">{{ produto.embalagem }}</span>
+                        <span class="lang-en-us">{{ produto.embalagem_us || produto.embalagem }}</span>
+                        <span class="lang-es">{{ produto.embalagem_es || produto.embalagem }}</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
+<div class="container p-b-20" *ngIf="!loading" id="topo">
+    <div class="row">
+        <div class="col-12">
+            <div class="row">
+                <div class="col-12">
                     <div class="row" *ngIf="garantias.length">
-                        <div class="col-6">
-                            <table id="tableGarantia" class="table table-hover table-striped">
-                                <caption>
-                                    <span class="lang-pt-br">Garantias</span>
-                                    <span class="lang-en-us">Warranties</span>
-                                    <span class="lang-es">Garantías</span>
-                                </caption>
-                                <thead>
-                                    <tr>
-                                        <th>
-                                            <span class="lang-pt-br">Composição Garantida</span>
-                                            <span class="lang-en-us">Guaranteed Membership</span>
-                                            <span class="lang-es">Membresía garantizada</span>
-                                        </th>
-                                        <th class="text-right">p/p</th>
-                                        <th class="text-right">g/l</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr *ngFor="let garantia of garantias">
-                                        <td>
-                                            <span class="lang-pt-br">
-                                                {{ garantia.composicao }}
-                                            </span>
-                                            <span class="lang-en-us">
-                                                {{ garantia.composicao_us || garantia.composicao }}
-                                            </span>
-                                            <span class="lang-es">
-                                                {{ garantia.composicao_es || garantia.composicao }}
-                                            </span>
-                                        </td>
-                                        <td class="text-right">{{ garantia.pp || 0 }}</td>
-                                        <td class="text-right">{{ garantia.gl || 0 }}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                        <div class="col-6" *ngIf="culturas.length">
-                            <p class="margin-ajuste">
-                                <strong>
-                                    <span class="lang-pt-br">Dosagens e culturas</span>
-                                    <span class="lang-en-us">Dosages and cultures</span>
-                                    <span class="lang-es">Dosis y cultivos</span>
-                                </strong>
-                            </p>
-
-                            <div id="accordion">
-                                <div class="card card-default" [id]="'content' + cultura.id_cultura"
-                                    *ngFor="let cultura of culturas">
-                                    <div class="card-heading" [id]="'vaga' + cultura.id_cultura">
-                                        <h4 class="card-title">
-                                            <a class="collapsed" data-toggle="collapse"
-                                                [attr.data-target]="'#collapse' + cultura.id_cultura"
-                                                aria-expanded="true"
-                                                [attr.aria-controls]="'collapse' + cultura.id_cultura">
-                                                <span class="lang-pt-br">{{ cultura.nome }}</span>
-                                                <span class="lang-en-us">{{ cultura.nome_us || cultura.nome }}</span>
-                                                <span class="lang-es">{{ cultura.nome_es || cultura.nome }}</span>
-                                            </a>
-                                        </h4>
+                        <div class="col-12">
+                            <div class="accordion" id="accordionGarantias">
+                                <div class="card border-0">
+                                    <div id="headingGarantias">
+                                        <h2 class="mb-0">
+                                            <button class="btn btn-link btn-accordion" type="button"
+                                                data-toggle="collapse" data-target="#collapseGarantias"
+                                                aria-expanded="true" aria-controls="collapseGarantias"
+                                                (click)="garantiasAbertas = !garantiasAbertas">
+                                                <span class="lang-pt-br">Garantias</span>
+                                                <span class="lang-en-us">Warranties</span>
+                                                <span class="lang-es">Garantías</span>
+                                                <i class="fa fa-chevron-right ml-2 fs-12"
+                                                    [class.rotate]="garantiasAbertas" aria-hidden="true"></i>
+                                            </button>
+                                        </h2>
                                     </div>
 
-                                    <div [id]="'collapse' + cultura.id_cultura" class="collapse body"
-                                        [attr.aria-labelledby]="'vaga' + cultura.id_cultura" data-parent="#accordion">
-                                        <div class="card-body">
-                                            <ul>
-                                                <li *ngIf="cultura.dosesha">
-                                                    <strong>
-                                                        <span class="lang-pt-br">Doses / há: </span>
-                                                        <span class="lang-en-us">Doses / ha: </span>
-                                                        <span class="lang-es">Dosis / ha: </span>
-                                                    </strong>
-                                                    {{ cultura.dosesha }}
-                                                </li>
-                                                <li *ngIf="cultura.kg100l">
-                                                    <strong>
-                                                        <span class="lang-pt-br">Doses kg / 100 litros de água: </span>
-                                                        <span class="lang-en-us">Doses kg / 100 liters of water: </span>
-                                                        <span class="lang-es">Dosis kg / 100 litros de agua: </span>
-                                                    </strong>
-                                                    {{ cultura.kg100l }}
-                                                </li>
-                                                <li *ngIf="cultura.lha">
-                                                    <strong>
-                                                        <span class="lang-pt-br">Doses L / há: </span>
-                                                        <span class="lang-en-us">Doses L / ha: </span>
-                                                        <span class="lang-es">Dosis L / ha: </span>
-                                                    </strong>
-                                                    {{ cultura.lha }}
-                                                </li>
-                                                <li *ngIf="cultura.lts100lts">
-                                                    <strong>
-                                                        <span class="lang-pt-br">Doses lts / 100 lts de água: </span>
-                                                        <span class="lang-en-us">Doses lts / 100 lts of water: </span>
-                                                        <span class="lang-es">Dosis lts / 100 lts de agua: </span>
-                                                    </strong>
-                                                    {{ cultura.lts100lts }}
-                                                </li>
-                                                <li *ngIf="cultura.mlha">
-                                                    <strong>
-                                                        <span class="lang-pt-br">Doses ml / há: </span>
-                                                        <span class="lang-en-us">Doses ml / ha: </span>
-                                                        <span class="lang-es">Dosis ml / ha: </span>
-                                                    </strong>
-                                                    {{ cultura.mlha }}
-                                                </li>
-                                                <li *ngIf="cultura.mlhaplantio">
-                                                    <strong>
-                                                        <span class="lang-pt-br">Doses ml / há no sulco de plantio:
-                                                        </span>
-                                                        <span class="lang-en-us">ml / ha doses in the:
-                                                        </span>
-                                                        <span class="lang-es">dosis de ml / ha en el: </span>
-                                                    </strong>
-                                                    {{ cultura.mlhaplantio }}
-                                                </li>
-                                                <li *ngIf="cultura.mlhafoliar">
-                                                    <strong>
-                                                        <span class="lang-pt-br">Doses ml / há via foliar: </span>
-                                                        <span class="lang-en-us">ml doses / there are foliar ways:
-                                                        </span>
-                                                        <span class="lang-es">dosis ml / existen vías foliares: </span>
-                                                    </strong>
-                                                    {{ cultura.mlhafoliar }}
-                                                </li>
-                                                <li *ngIf="cultura.doses100l">
-                                                    <strong>
-                                                        <span class="lang-pt-br">Doses para cada 100 L de água: </span>
-                                                        <span class="lang-en-us">Doses for every 100 L of water: </span>
-                                                        <span class="lang-es">Dosis por cada 100 L de agua: </span>
-                                                    </strong>
-                                                    {{ cultura.doses100l }}
-                                                </li>
-                                                <li *ngIf="cultura.kgha">
-                                                    <strong>
-                                                        <span class="lang-pt-br">Kg / há: </span>
-                                                        <span class="lang-en-us">Kg / ha: </span>
-                                                        <span class="lang-es">Kg / ha: </span>
-                                                    </strong>
-                                                    {{ cultura.kgha }}
-                                                </li>
-                                                <li *ngIf="cultura.ltsha">
-                                                    <strong>
-                                                        <span class="lang-pt-br">lts / há: </span>
-                                                        <span class="lang-en-us">lts / ha: </span>
-                                                        <span class="lang-es">lts / ha: </span>
-                                                    </strong>
-                                                    {{ cultura.ltsha }}
-                                                </li>
-                                                <li *ngIf="cultura.epoca">
-                                                    <strong>
-                                                        <span class="lang-pt-br">Época de aplicação: </span>
-                                                        <span class="lang-en-us">Time of application: </span>
-                                                        <span class="lang-es">Hora de aplicación: </span>
-                                                    </strong>
-                                                    <span class="lang-pt-br">{{ cultura.epoca }}</span>
-                                                    <span class="lang-en-us">
-                                                        {{ cultura.epoca_us || cultura.epoca }}
-                                                    </span>
-                                                    <span class="lang-es">{{ cultura.epoca_es || cultura.epoca }}</span>
-                                                </li>
-                                            </ul>
+                                    <div id="collapseGarantias" class="collapse" aria-labelledby="headingGarantias"
+                                        data-parent="#accordionGarantias">
+                                        <div>
+                                            <table class="table table-hover table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th>
+                                                            <span class="lang-pt-br">Composição Garantida</span>
+                                                            <span class="lang-en-us">Guaranteed Membership</span>
+                                                            <span class="lang-es">Membresía garantizada</span>
+                                                        </th>
+                                                        <th class="text-right">p/p</th>
+                                                        <th class="text-right">g/l</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let garantia of garantias">
+                                                        <td>
+                                                            <span class="lang-pt-br">
+                                                                {{ garantia.composicao }}
+                                                            </span>
+                                                            <span class="lang-en-us">
+                                                                {{ garantia.composicao_us || garantia.composicao }}
+                                                            </span>
+                                                            <span class="lang-es">
+                                                                {{ garantia.composicao_es || garantia.composicao }}
+                                                            </span>
+                                                        </td>
+                                                        <td class="text-right">{{ garantia.pp || 0 }}</td>
+                                                        <td class="text-right">{{ garantia.gl || 0 }}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12" *ngIf="culturas.length">
+                            <div class="accordion" id="accordionDosagens">
+                                <div class="card border-0">
+                                    <div id="headingDosagens">
+                                        <h2 class="mb-0">
+                                            <button class="btn btn-link btn-accordion" type="button"
+                                                data-toggle="collapse" data-target="#collapseDosagens"
+                                                aria-expanded="true" aria-controls="collapseDosagens"
+                                                (click)="dosagensECulturasAbertas = !dosagensECulturasAbertas">
+                                                <span class="lang-pt-br">Dosagens e culturas</span>
+                                                <span class="lang-en-us">Dosages and cultures</span>
+                                                <span class="lang-es">Dosis y cultivos</span>
+                                                <i class="fa fa-chevron-right ml-2 fs-12"
+                                                    [class.rotate]="dosagensECulturasAbertas" aria-hidden="true"></i>
+                                            </button>
+                                        </h2>
+                                    </div>
+
+                                    <div id="collapseDosagens" class="collapse" aria-labelledby="headingDosagens"
+                                        data-parent="#accordionDosagens">
+                                        <div>
+                                            <table class="table table-hover table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th>
+                                                            <span class="lang-pt-br">Cultivo</span>
+                                                            <span class="lang-en-us">Culture</span>
+                                                            <span class="lang-es">Cultivo</span>
+                                                        </th>
+                                                        <th *ngIf="mostradosesha">
+                                                            <span class="lang-pt-br">Doses / há</span>
+                                                            <span class="lang-en-us">Doses / ha</span>
+                                                            <span class="lang-es">Dosis / ha</span>
+                                                        </th>
+                                                        <th *ngIf="mostrakg100l">
+                                                            <span class="lang-pt-br">Doses kg / 100 litros de
+                                                                água</span>
+                                                            <span class="lang-en-us">Doses kg / 100 liters of
+                                                                water</span>
+                                                            <span class="lang-es">Dosis kg / 100 litros de agua</span>
+                                                        </th>
+                                                        <th *ngIf="mostralha">
+                                                            <span class="lang-pt-br">Doses L / há</span>
+                                                            <span class="lang-en-us">Doses L / ha</span>
+                                                            <span class="lang-es">Dosis L / ha</span>
+                                                        </th>
+                                                        <th *ngIf="mostralts100lts">
+                                                            <span class="lang-pt-br">Doses lts / 100 lts de água</span>
+                                                            <span class="lang-en-us">Doses lts / 100 lts of water</span>
+                                                            <span class="lang-es">Dosis lts / 100 lts de agua</span>
+                                                        </th>
+                                                        <th *ngIf="mostramlha">
+                                                            <span class="lang-pt-br">Doses ml / há</span>
+                                                            <span class="lang-en-us">Doses ml / ha</span>
+                                                            <span class="lang-es">Dosis ml / ha</span>
+                                                        </th>
+                                                        <th *ngIf="mostramlhaplantio">
+                                                            <span class="lang-pt-br">Doses ml / há no sulco de
+                                                                plantio</span>
+                                                            <span class="lang-en-us">ml / ha doses in the</span>
+                                                            <span class="lang-es">dosis de ml / ha en el</span>
+                                                        </th>
+                                                        <th *ngIf="mostramlhafoliar">
+                                                            <span class="lang-pt-br">Doses ml / há via foliar</span>
+                                                            <span class="lang-en-us">ml doses / there are foliar
+                                                                ways</span>
+                                                            <span class="lang-es">dosis ml / existen vías
+                                                                foliares</span>
+                                                        </th>
+                                                        <th *ngIf="mostradoses100l">
+                                                            <span class="lang-pt-br">Doses para cada 100 L de
+                                                                água</span>
+                                                            <span class="lang-en-us">Doses for every 100 L of
+                                                                water</span>
+                                                            <span class="lang-es">Dosis por cada 100 L de agua</span>
+                                                        </th>
+                                                        <th *ngIf="mostrakgha">
+                                                            <span class="lang-pt-br">Kg / há</span>
+                                                            <span class="lang-en-us">Kg / ha</span>
+                                                            <span class="lang-es">Kg / ha</span>
+                                                        </th>
+                                                        <th *ngIf="mostraltsha">
+                                                            <span class="lang-pt-br">lts / há</span>
+                                                            <span class="lang-en-us">lts / ha</span>
+                                                            <span class="lang-es">lts / ha</span>
+                                                        </th>
+                                                        <th *ngIf="mostraepoca">
+                                                            <span class="lang-pt-br">Época de aplicação</span>
+                                                            <span class="lang-en-us">Time of application</span>
+                                                            <span class="lang-es">Hora de aplicación</span>
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+
+                                                <tbody>
+                                                    <tr *ngFor="let cultura of culturas">
+                                                        <td>
+                                                            {{ cultura.nome }}
+                                                        </td>
+                                                        <td *ngIf="cultura.dosesha">
+                                                            {{ cultura.dosesha }}
+                                                        </td>
+                                                        <td *ngIf="cultura.kg100l">
+                                                            {{ cultura.kg100l }}
+                                                        </td>
+                                                        <td *ngIf="cultura.lha">
+                                                            {{ cultura.lha }}
+                                                        </td>
+                                                        <td *ngIf="cultura.lts100lts">
+                                                            {{ cultura.lts100lts }}
+                                                        </td>
+                                                        <td *ngIf="cultura.mlha">
+                                                            {{ cultura.mlha }}
+                                                        </td>
+                                                        <td *ngIf="cultura.mlhaplantio">
+                                                            {{ cultura.mlhaplantio }}
+                                                        </td>
+                                                        <td *ngIf="cultura.mlhafoliar">
+                                                            {{ cultura.mlhafoliar }}
+                                                        </td>
+                                                        <td *ngIf="cultura.doses100l">
+                                                            {{ cultura.doses100l }}
+                                                        </td>
+                                                        <td *ngIf="cultura.kgha">
+                                                            {{ cultura.kgha }}
+                                                        </td>
+                                                        <td *ngIf="cultura.ltsha">
+                                                            {{ cultura.ltsha }}
+                                                        </td>
+                                                        <td *ngIf="cultura.epoca">
+                                                            <span class="lang-pt-br">{{ cultura.epoca }}</span>
+                                                            <span class="lang-en-us">
+                                                                {{ cultura.epoca_us || cultura.epoca }}
+                                                            </span>
+                                                            <span class="lang-es">{{ cultura.epoca_es || cultura.epoca
+                                                                }}</span>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
                                         </div>
                                     </div>
                                 </div>
@@ -248,7 +323,7 @@
 
             <div class="row" *ngIf="relacionados.length">
                 <div class="col-12">
-                    <h3>
+                    <h3 class="text-center mt-3">
                         <span class="lang-pt-br">Outros produtos desta categoria</span>
                         <span class="lang-en-us">Other products in this category</span>
                         <span class="lang-es">Otros productos en esta categoría</span>
@@ -258,16 +333,17 @@
                 <div class="row justify-content-center">
                     <div class="col-md-2 produto-item-relacionado" *ngFor="let produto of relacionados"
                         [hidden]="produto.id_produto == idProduto">
-                        <a
-                            [routerLink]="['/produtos/' + produto.id_produto + '/' + utilService.nomeAmigavel(produto.nome)]">
-                            <div class="produto-container">
-                                <img *ngIf="produto.imagem" [src]="utilService.imagemProduto(produto.imagem)"
+                        <a [routerLink]="['/produtos/detalhes/' + produto.id_produto + '/' + utilService.nomeAmigavel(produto.nome)]"
+                            class="produto-container" (click)="resetPage()">
+                            <div class="imagem-container">
+                                <img *ngIf="produto.imagem"
+                                    [src]="utilService.imagemProduto(produto.imagem, produto.extensao)"
                                     [alt]="produto.nome" class="imagem-produto-relacionado">
                                 <img *ngIf="!produto.imagem" src="assets/images/product.png" [alt]="produto.nome"
                                     class="imagem-produto-relacionado">
-                                <div class="text-center titulo">
-                                    {{ produto.nome }}
-                                </div>
+                            </div>
+                            <div class="text-center titulo">
+                                {{ produto.nome }}
                             </div>
                         </a>
                     </div>

@@ -38,7 +38,7 @@
 
         .img-logo {
             position: relative;
-            width: 470px;
+            width: 700px;
             opacity: 0;
         }
     }
@@ -235,5 +235,50 @@
     to {
         opacity: 1;
         left: 0;
+    }
+}
+
+.ngucarousel-items {
+    width: 100%;
+}
+
+@media (min-width: 576px) {
+    .ngucarousel-items {
+        max-width: 540px;
+    }
+}
+@media (min-width: 768px) {
+    .ngucarousel-items {
+        max-width: 720px;
+    }
+}
+@media (min-width: 992px) {
+    .ngucarousel-items {
+        max-width: 960px;
+    }
+}
+@media (min-width: 1200px) {
+    .ngucarousel-items {
+        max-width: 1140px;
+    }
+}
+@media (min-width: 576px) {
+    .ngucarousel-items {
+        max-width: 540px;
+    }
+}
+@media (min-width: 768px) {
+    .ngucarousel-items {
+        max-width: 720px;
+    }
+}
+@media (min-width: 992px) {
+    .ngucarousel-items {
+        max-width: 960px;
+    }
+}
+@media (min-width: 1200px) {
+    .ngucarousel-items {
+        max-width: 1140px;
     }
 }

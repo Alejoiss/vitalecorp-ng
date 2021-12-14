@@ -25,7 +25,7 @@ export class HomeComponent implements OnInit, OnDestroy {
         point: {
             visible: false
         },
-        interval: { timing: 5000 },
+        interval: { timing: 500000 },
         touch: true,
         loop: true
     };
@@ -80,6 +80,15 @@ export class HomeComponent implements OnInit, OnDestroy {
             contente com os resultados que os produtos entregam. Estamos recuperndo manchas que não produziam.
             Hoje, estamos produzindo novamente sem nematóides.`,
             fazenda: 'Santa Catarina'
+        },
+        {
+            img: '/assets/images/depoimentos/oscar-razera.jpg',
+            autor: 'Oscar Razera',
+            local: 'Uberaba - MG',
+            depoimento: `Usamos o Rt Raiz na soja, fazendo o tratamento via sulco e notamos um nascimento
+            mais rápido e um stande mais uniforme! Depois aplicamos o Produção mais o Revigore e vimos uma
+            melhor coloração da planta e mais padrão na lavoura em geral.`,
+            fazenda: 'Grupo Oscar Razera'
         },
     ]
 
@@ -156,7 +165,6 @@ export class HomeComponent implements OnInit, OnDestroy {
 
         // While there remain elements to shuffle...
         while (0 !== currentIndex) {
-
             // Pick a remaining element...
             randomIndex = Math.floor(Math.random() * currentIndex);
             currentIndex -= 1;

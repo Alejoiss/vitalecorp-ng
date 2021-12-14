@@ -1,13 +1,11 @@
 <header class="title-header">
     <div class="back-image"></div>
-    <div class="container">
-        <h1>
-            <span class="lang-pt-br">Nossos produtos</span>
-            <span class="lang-en-us">Our products</span>
-            <span class="lang-es">Nuestros productos</span>
-            <small *ngIf="idCategoria">{{ categoriaPorIdioma(categoria) }}</small>
-        </h1>
-    </div>
+    <h1>
+        <span class="lang-pt-br">Nossos produtos</span>
+        <span class="lang-en-us">Our products</span>
+        <span class="lang-es">Nuestros productos</span>
+        <small *ngIf="idCategoria">{{ categoriaPorIdioma(categoria) }}</small>
+    </h1>
 </header>
 
 <app-breadcrumb></app-breadcrumb>
@@ -36,8 +34,8 @@
             <a [routerLink]="['/produtos/detalhes/' + produto.id_produto + '/' + utilService.nomeAmigavel(produto.nome)]"
                 [queryParams]="{backTo: idCategoria || 0}">
                 <div class="produto-container">
-                    <img *ngIf="produto.imagem" [src]="utilService.imagemProduto(produto.imagem)" [alt]="produto.nome"
-                        class="imagem-produto">
+                    <img *ngIf="produto.imagem" [src]="utilService.imagemProduto(produto.imagem, produto.extensao)"
+                        [alt]="produto.nome" class="imagem-produto">
                     <img *ngIf="!produto.imagem" src="assets/images/product.png" [alt]="produto.nome"
                         class="imagem-produto">
                     <div class="text-center titulo">
