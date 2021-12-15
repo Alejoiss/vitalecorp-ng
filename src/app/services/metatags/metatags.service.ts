@@ -70,12 +70,4 @@ export class MetatagsService {
             e seguras na preservação alimentar e ambiental, contribuindo com a  sustentabilidade do agronegócio.
             Vitale Corp  uma empresa desenvolvida em 3 pilares, tecnologia, qualidade e respeito ao meio ambiente.` });
     }
-
-    imagemProduto(imagem: string) {
-        return `${environment.url}/images/site/produto/${imagem}_full.jpg`;
-    }
-
-    imagemArtigo(imagem: string) {
-        return `${environment.url}/images/site/artigo/${imagem}_full.jpg`;
-    }
 }

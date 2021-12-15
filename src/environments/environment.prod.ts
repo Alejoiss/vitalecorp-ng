@@ -1,4 +1,4 @@
 export const environment = {
     production: true,
-    url: 'http://sistema.vitalecorp.com.br/'
+    url: 'https://sistema.vitalecorp.com.br/'
 };

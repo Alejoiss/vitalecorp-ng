@@ -122,10 +122,23 @@ h4.card-title a:before {
         transition: all 0.4s ease;
         display: block;
 
-        .imagem-produto-relacionado {
-            max-width: 80%;
-            border-radius: none;
-            border: none;
+        .imagem-container {
+            max-width: 120px;
+            width: 120px;
+            max-height: 120px;
+            height: 120px;
+            overflow: hidden;
+            border-radius: 100%;
+            display: table;
+            margin: 0 auto;
+
+            .imagem-produto-relacionado {
+                border-radius: none;
+                border: none;
+                object-fit: contain;
+                width: 120px;
+                height: 120px;
+            }
         }
 
         .titulo {
@@ -148,5 +161,28 @@ h4.card-title a:before {
 
     p {
         text-align: left;
+    }
+}
+
+.btn-accordion {
+    width: 100%;
+    text-align: left;
+    border-bottom: 1px solid;
+    border-radius: 0;
+    text-decoration: none;
+    font-weight: bold;
+    color: #333;
+
+    &:focus,
+    &:active {
+        outline: none;
+        box-shadow: none;
+    }
+
+    i {
+        transition: all 0.4s ease;
+        &.rotate {
+            transform: rotateZ(90deg);
+        }
     }
 }

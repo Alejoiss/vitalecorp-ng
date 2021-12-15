@@ -38,6 +38,9 @@ export class ProdutoDetalheComponent implements OnInit, OnDestroy {
     mostraltsha: boolean;
     mostraepoca: boolean;
 
+    garantiasAbertas = false;
+    dosagensECulturasAbertas = false;
+
     constructor(
         private activeRoute: ActivatedRoute,
         private produtoService: ProdutosService,

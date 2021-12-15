@@ -76,11 +76,11 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
     categoriaPorIdioma(categoria: Categoria) {
         if (this.idioma === 'pt-br') {
-            return categoria.descricao;
+            return categoria?.descricao;
         } else if (this.idioma === 'en-us') {
-            return categoria.descricao_us || categoria.descricao;
+            return categoria?.descricao_us || categoria?.descricao;
         } else {
-            return categoria.descricao_es || categoria.descricao;
+            return categoria?.descricao_es || categoria?.descricao;
         }
     }
 
