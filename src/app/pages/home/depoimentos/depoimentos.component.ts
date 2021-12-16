@@ -1,4 +1,6 @@
 import { Component, Input } from '@angular/core';
+import { Depoimento } from 'src/app/models/depoimento';
+import { UtilService } from 'src/app/services/util/util.service';
 
 @Component({
     selector: 'app-depoimentos',
@@ -7,9 +9,9 @@ import { Component, Input } from '@angular/core';
 })
 export class DepoimentosComponent {
 
-    @Input() img: string;
-    @Input() autor: string;
-    @Input() local: string;
-    @Input() depoimento: string;
-    @Input() fazenda: string;
+    constructor(
+        public utilService: UtilService
+    ) {}
+
+    @Input() depoimento: Depoimento;
 }

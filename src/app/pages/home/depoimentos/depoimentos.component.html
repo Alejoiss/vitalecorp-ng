@@ -1,13 +1,13 @@
 <figure class="depoimento">
     <div class="author">
-        <img [src]="img" [alt]="autor" />
-        <h5>{{ autor }}</h5>
-        <span>{{ local }}</span>
+        <img [src]="utilService.imagemDepoimento(depoimento.id_imagem, depoimento.extensao)" [alt]="depoimento.autor" />
+        <h5>{{ depoimento.autor }}</h5>
+        <span>{{ depoimento.local }}</span>
     </div>
     <div class="depoimento">
-        <blockquote [innerHTML]="depoimento"></blockquote>
+        <blockquote [innerHTML]="depoimento.depoimento"></blockquote>
         <p class="text-right">
-            <em>{{ fazenda }} <span *ngIf="fazenda"> - </span> {{ local }}</em>
+            <em>{{ depoimento.fazenda }} <span *ngIf="depoimento.fazenda"> - </span> {{ depoimento.local }}</em>
         </p>
     </div>
 </figure>

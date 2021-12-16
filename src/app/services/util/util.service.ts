@@ -33,4 +33,8 @@ export class UtilService {
     imagemVaga(imagem: string) {
         return `${environment.url}/images/site/vaga/${imagem}.jpg`;
     }
+
+    imagemDepoimento(imagem: string, extensao: string) {
+        return `${environment.url}/images/site/depoimento/${imagem}.${extensao}`;
+    }
 }

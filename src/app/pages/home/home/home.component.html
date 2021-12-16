@@ -274,8 +274,7 @@
         <div class="row">
             <ngu-carousel #myCarousel [inputs]="carouselTileConfig" [dataSource]="depoimentos">
                 <ngu-tile *nguCarouselDef="let depoimento; let i = index; let ani = animate">
-                    <app-depoimentos [autor]="depoimento.autor" [local]="depoimento.local" [img]="depoimento.img"
-                        [depoimento]="depoimento.depoimento" [fazenda]="depoimento.fazenda"></app-depoimentos>
+                    <app-depoimentos [depoimento]="depoimento"></app-depoimentos>
                 </ngu-tile>
 
                 <button NguCarouselPrev class="leftRs">
