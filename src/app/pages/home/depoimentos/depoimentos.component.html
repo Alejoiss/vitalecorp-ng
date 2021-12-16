@@ -5,7 +5,15 @@
         <span>{{ depoimento.local }}</span>
     </div>
     <div class="depoimento">
-        <blockquote [innerHTML]="depoimento.depoimento"></blockquote>
+        <span class="lang-pt-br">
+            <blockquote [innerHTML]="depoimento.depoimento"></blockquote>
+        </span>
+        <span class="lang-en-us">
+            <blockquote [innerHTML]="depoimento.depoimento_us || depoimento.depoimento"></blockquote>
+        </span>
+        <span class="lang-es">
+            <blockquote [innerHTML]="depoimento.depoimento_es || depoimento.depoimento"></blockquote>
+        </span>
         <p class="text-right">
             <em>{{ depoimento.fazenda }} <span *ngIf="depoimento.fazenda"> - </span> {{ depoimento.local }}</em>
         </p>
