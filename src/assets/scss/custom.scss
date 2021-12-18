@@ -4,6 +4,10 @@
     outline: none !important;
 }
 
+.text-muted {
+    color: #444 !important;
+}
+
 .pointer {
     cursor: pointer;
 }
@@ -44,9 +48,30 @@
         * {
             display: block;
         }
+
+        span, small:not(:empty) {
+            animation: fadeIn 1s ease forwards;
+            position: relative;
+        }
+
+        small:empty {
+            height: 24px;
+        }
     }
 }
 
 .tile {
     box-shadow: none !important;
+}
+
+@keyframes fadeIn {
+    from {
+        right: 60px;
+        opacity: 0;
+    }
+
+    to {
+        right: 0px;
+        opacity: 1;
+    }
 }

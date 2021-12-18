@@ -31,7 +31,7 @@
                     [routerLink]="['/blog/', artigo.id_artigo, utilService.nomeAmigavel(tituloArtigo(artigo))]">
                     <div class="card card-noticia">
                         <figure>
-                            <img [src]="utilService.imagemArtigo(artigo.imagens[0].id_imagem)" class="card-img-top"
+                            <img [src]="utilService.imagemArtigo(artigo.imagens[0].id_imagem, artigo.imagens[0].extensao)" class="card-img-top"
                                 [alt]="tituloArtigo(artigo)">
                         </figure>
                         <div class="card-body text-center">

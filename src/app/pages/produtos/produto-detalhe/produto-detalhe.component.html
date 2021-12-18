@@ -1,5 +1,27 @@
+<carousel id="carousel-produtos" [noPause]="false" [isAnimated]="true" interval="5000" [showIndicators]="false">
+    <slide class="slide">
+        <img src="/assets/images/headers/algodao.jpg" alt="Vitale Corp Agroscience"
+            style="display: block; width: 100%;" class="back-slide">
+        <div class="back-image"></div>
+    </slide>
+    <slide class="slide">
+        <img src="/assets/images/headers/soja.jpg" alt="Vitale Corp Agroscience"
+            style="display: block; width: 100%;" class="back-slide">
+        <div class="back-image"></div>
+    </slide>
+    <slide class="slide">
+        <img src="/assets/images/headers/milho.jpg" alt="Vitale Corp Agroscience"
+            style="display: block; width: 100%;" class="back-slide">
+        <div class="back-image"></div>
+    </slide>
+    <slide class="slide">
+        <img src="/assets/images/headers/produtos.jpg" alt="Vitale Corp Agroscience"
+            style="display: block; width: 100%;" class="back-slide">
+        <div class="back-image"></div>
+    </slide>
+</carousel>
+
 <header class="title-header">
-    <div class="back-image"></div>
     <h1>
         <span class="lang-pt-br">Nossos produtos</span>
         <span class="lang-en-us">Our products</span>
@@ -330,23 +352,25 @@
                     </h3>
                 </div>
 
-                <div class="row justify-content-center">
-                    <div class="col-md-2 produto-item-relacionado" *ngFor="let produto of relacionados"
-                        [hidden]="produto.id_produto == idProduto">
-                        <a [routerLink]="['/produtos/detalhes/' + produto.id_produto + '/' + utilService.nomeAmigavel(produto.nome)]"
-                            class="produto-container" (click)="resetPage()">
-                            <div class="imagem-container">
-                                <img *ngIf="produto.imagem"
-                                    [src]="utilService.imagemProduto(produto.imagem, produto.extensao)"
-                                    [alt]="produto.nome" class="imagem-produto-relacionado">
-                                <img *ngIf="!produto.imagem" src="assets/images/product.png" [alt]="produto.nome"
-                                    class="imagem-produto-relacionado">
-                            </div>
-                            <div class="text-center titulo">
-                                {{ produto.nome }}
-                            </div>
-                        </a>
-                    </div>
+                <div class="row full-width justify-content-center">
+                    <ng-container *ngFor="let produto of relacionados">
+                        <div class="col-md-2 produto-item-relacionado"
+                            *ngIf="produto.id_produto !== idProduto">
+                            <a [routerLink]="['/produtos/detalhes/' + produto.id_produto + '/' + utilService.nomeAmigavel(produto.nome)]"
+                                class="produto-container" (click)="resetPage()">
+                                <div class="imagem-container">
+                                    <img *ngIf="produto.imagem"
+                                        [src]="utilService.imagemProduto(produto.imagem, produto.extensao)"
+                                        [alt]="produto.nome" class="imagem-produto-relacionado">
+                                    <img *ngIf="!produto.imagem" src="assets/images/product.png" [alt]="produto.nome"
+                                        class="imagem-produto-relacionado">
+                                </div>
+                                <div class="text-center titulo">
+                                    {{ produto.nome }}
+                                </div>
+                            </a>
+                        </div>
+                    </ng-container>
                 </div>
             </div>
         </div>

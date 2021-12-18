@@ -1,5 +1,13 @@
+header {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    width: 100%;
+}
+
 .title-header {
-    background: url("/assets/images/headers/produtos.jpg") no-repeat scroll center center;
+    background: none;
 }
 
 a {

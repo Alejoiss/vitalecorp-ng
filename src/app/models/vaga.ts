@@ -9,6 +9,7 @@ export class Vaga {
     nome_us: string;
     nome_es: string;
     id_imagem: string;
+    extensao: string;
 
     selecionada?: boolean;
     arquivo?: File;

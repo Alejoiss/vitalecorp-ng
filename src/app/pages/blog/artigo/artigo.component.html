@@ -34,7 +34,7 @@
 
             <div class="pl-5 pr-5 mb-5">
                 <figure *ngIf="artigo.imagens[0]">
-                    <img [src]="utilService.imagemArtigo(artigo.imagens[0].id_imagem)" [alt]="artigo.titulo">
+                    <img [src]="utilService.imagemArtigo(artigo.imagens[0].id_imagem, artigo.imagens[0].extensao)" [alt]="artigo.titulo">
                 </figure>
                 <div class="conteudo" [innerHTML]="safeConteudo()"></div>
             </div>

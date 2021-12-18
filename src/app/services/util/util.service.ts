@@ -18,23 +18,23 @@ export class UtilService {
         return textoSemHTML.length > 200 ? (textoSemHTML.substr(0, 200) + '... Ver mais') : textoSemHTML;
     }
 
-    imagemArtigo(imagem: string) {
-        return `${environment.url}/images/site/artigo/${imagem}.jpg`;
+    imagemArtigo(imagem: string, extensao: string) {
+        return `${environment.url}images/site/artigo/${imagem}.${extensao}`;
     }
 
     imagemProduto(imagem: string, extensao: string) {
-        return `${environment.url}/images/site/produto/${imagem}.${extensao}`;
+        return `${environment.url}images/site/produto/${imagem}.${extensao}`;
     }
 
-    imagemCulturaHomepage(imagem: string) {
-        return `${environment.url}/images/site/cultura-homepage/${imagem}.jpg`;
+    imagemCulturaHomepage(imagem: string, extensao: string) {
+        return `${environment.url}images/site/cultura-homepage/${imagem}.${extensao}`;
     }
 
-    imagemVaga(imagem: string) {
-        return `${environment.url}/images/site/vaga/${imagem}.jpg`;
+    imagemVaga(imagem: string, extensao: string) {
+        return `${environment.url}images/site/vaga/${imagem}.${extensao}`;
     }
 
     imagemDepoimento(imagem: string, extensao: string) {
-        return `${environment.url}/images/site/depoimento/${imagem}.${extensao}`;
+        return `${environment.url}images/site/depoimento/${imagem}.${extensao}`;
     }
 }

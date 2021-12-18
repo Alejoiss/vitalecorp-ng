@@ -1,7 +1,3 @@
-.text-muted {
-    color: #444 !important;
-}
-
 .carousel.slide {
     height: 100vh;
     overflow: hidden;
@@ -20,199 +16,228 @@
     }
 }
 
-.slide-1 {
+#carousel-home {
+    .slide-1 {
+        .back-image {
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            background-color: #0000009e;
+            opacity: 0;
+        }
+
+        .logo {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            left: 50%;
+
+            .img-logo {
+                position: relative;
+                width: 700px;
+                opacity: 0;
+            }
+        }
+
+        .certificados {
+            margin: 0 auto;
+            display: table;
+        }
+
+        .img-certificado {
+            opacity: 0;
+            position: relative;
+        }
+
+        .img-certificado:nth-child(1) {
+            width: 60px;
+        }
+
+        .img-certificado:nth-child(2) {
+            width: 87px;
+        }
+
+        .img-certificado:nth-child(3) {
+            width: 60px;
+        }
+
+        &.active {
+            .back-image {
+                animation: fadeIn 0.75s ease forwards;
+            }
+
+            .img-logo {
+                animation: fadeInSlideIn 0.75s linear 0.5s forwards;
+            }
+
+            .img-certificado:nth-child(1) {
+                animation: fadeInSlideIn 0.75s linear 0.8s forwards;
+            }
+
+            .img-certificado:nth-child(2) {
+                animation: fadeInSlideIn 0.75s linear 1.1s forwards;
+            }
+
+            .img-certificado:nth-child(3) {
+                animation: fadeInSlideIn 0.75s linear 1.4s forwards;
+            }
+        }
+    }
+
+    .slide-2 {
+        .back-image {
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            background: #fff;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.8) 0%,
+                rgba(255, 255, 255, 0.7) 30%,
+                rgba(0, 0, 0, 0.7) 100%
+            );
+            opacity: 0;
+        }
+
+        .vagas {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 160px;
+
+            * {
+                position: relative;
+                opacity: 0;
+            }
+
+            .img-vaga {
+                width: 310px;
+            }
+
+            p.title {
+                font-size: 30px;
+                margin-bottom: 0;
+                margin-top: -30px;
+            }
+
+            p.subtitle {
+                font-size: 20px;
+            }
+        }
+
+        &.active {
+            .back-image {
+                animation: fadeIn 0.75s ease forwards;
+            }
+
+            .img-vaga {
+                animation: fadeInSlideIn 0.75s linear 0.5s forwards;
+            }
+
+            p.title {
+                animation: fadeInSlideIn 0.75s linear 0.8s forwards;
+            }
+
+            p.subtitle {
+                animation: fadeInSlideIn 0.75s linear 1.1s forwards;
+            }
+        }
+    }
+
+    .slide-3 {
+        .back-image {
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            background: #fff;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.8) 0%,
+                rgba(255, 255, 255, 0.7) 35%,
+                rgba(0, 0, 0, 0.7) 100%
+            );
+            opacity: 0;
+        }
+
+        .representantes {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 130px;
+
+            .img-representante {
+                display: inline-block;
+                width: 200px;
+                position: relative;
+                opacity: 0;
+            }
+
+            h3 {
+                display: inline-block;
+                font-size: 40px;
+                width: 450px;
+                position: relative;
+                top: 30px;
+                position: relative;
+                opacity: 0;
+            }
+
+            p {
+                font-size: 21px;
+                text-align: center;
+                margin-top: -50px;
+                position: relative;
+                opacity: 0;
+            }
+        }
+
+        &.active {
+            .back-image {
+                animation: fadeIn 0.75s ease forwards;
+            }
+
+            .img-representante {
+                animation: fadeInSlideIn 0.75s linear 0.5s forwards;
+            }
+
+            h3 {
+                animation: fadeInSlideIn 0.75s linear 0.8s forwards;
+            }
+
+            p {
+                animation: fadeInSlideIn 0.75s linear 1.1s forwards;
+            }
+        }
+    }
+}
+
+#carousel-produtos {
+    .slide {
+        height: 95vh;
+
+        .carousel-inner {
+            height: 95vh;
+
+            .back-slide {
+                height: 95vh;
+            }
+        }
+    }
+
+    .carousel-control {
+        display: none;
+    }
+
     .back-image {
         height: 100%;
         width: 100%;
         position: absolute;
         top: 0;
         background-color: #0000009e;
-        opacity: 0;
-    }
-
-    .logo {
-        position: absolute;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        left: 50%;
-
-        .img-logo {
-            position: relative;
-            width: 700px;
-            opacity: 0;
-        }
-    }
-
-    .certificados {
-        margin: 0 auto;
-        display: table;
-    }
-
-    .img-certificado {
-        opacity: 0;
-        position: relative;
-    }
-
-    .img-certificado:nth-child(1) {
-        width: 60px;
-    }
-
-    .img-certificado:nth-child(2) {
-        width: 87px;
-    }
-
-    .img-certificado:nth-child(3) {
-        width: 60px;
-    }
-
-    &.active {
-        .back-image {
-            animation: fadeIn 0.75s ease forwards;
-        }
-
-        .img-logo {
-            animation: fadeInSlideIn 0.75s linear 0.5s forwards;
-        }
-
-        .img-certificado:nth-child(1) {
-            animation: fadeInSlideIn 0.75s linear 0.8s forwards;
-        }
-
-        .img-certificado:nth-child(2) {
-            animation: fadeInSlideIn 0.75s linear 1.1s forwards;
-        }
-
-        .img-certificado:nth-child(3) {
-            animation: fadeInSlideIn 0.75s linear 1.4s forwards;
-        }
-    }
-}
-
-.slide-2 {
-    .back-image {
-        height: 100%;
-        width: 100%;
-        position: absolute;
-        top: 0;
-        background: #fff;
-        background: linear-gradient(
-            90deg,
-            rgba(255, 255, 255, 0.8) 0%,
-            rgba(255, 255, 255, 0.7) 30%,
-            rgba(0, 0, 0, 0.7) 100%
-        );
-        opacity: 0;
-    }
-
-    .vagas {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        left: 160px;
-
-        * {
-            position: relative;
-            opacity: 0;
-        }
-
-        .img-vaga {
-            width: 310px;
-        }
-
-        p.title {
-            font-size: 30px;
-            margin-bottom: 0;
-            margin-top: -30px;
-        }
-
-        p.subtitle {
-            font-size: 20px;
-        }
-    }
-
-    &.active {
-        .back-image {
-            animation: fadeIn 0.75s ease forwards;
-        }
-
-        .img-vaga {
-            animation: fadeInSlideIn 0.75s linear 0.5s forwards;
-        }
-
-        p.title {
-            animation: fadeInSlideIn 0.75s linear 0.8s forwards;
-        }
-
-        p.subtitle {
-            animation: fadeInSlideIn 0.75s linear 1.1s forwards;
-        }
-    }
-}
-
-.slide-3 {
-    .back-image {
-        height: 100%;
-        width: 100%;
-        position: absolute;
-        top: 0;
-        background: #fff;
-        background: linear-gradient(
-            90deg,
-            rgba(255, 255, 255, 0.8) 0%,
-            rgba(255, 255, 255, 0.7) 35%,
-            rgba(0, 0, 0, 0.7) 100%
-        );
-        opacity: 0;
-    }
-
-    .representantes {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        left: 130px;
-
-        .img-representante {
-            display: inline-block;
-            width: 200px;
-            position: relative;
-            opacity: 0;
-        }
-
-        h3 {
-            display: inline-block;
-            font-size: 40px;
-            width: 450px;
-            position: relative;
-            top: 30px;
-            position: relative;
-            opacity: 0;
-        }
-
-        p {
-            font-size: 21px;
-            text-align: center;
-            margin-top: -50px;
-            position: relative;
-            opacity: 0;
-        }
-    }
-
-    &.active {
-        .back-image {
-            animation: fadeIn 0.75s ease forwards;
-        }
-
-        .img-representante {
-            animation: fadeInSlideIn 0.75s linear 0.5s forwards;
-        }
-
-        h3 {
-            animation: fadeInSlideIn 0.75s linear 0.8s forwards;
-        }
-
-        p {
-            animation: fadeInSlideIn 0.75s linear 1.1s forwards;
-        }
+        opacity: 1;
     }
 }
 
@@ -247,36 +272,19 @@
         max-width: 540px;
     }
 }
+
 @media (min-width: 768px) {
     .ngucarousel-items {
         max-width: 720px;
     }
 }
+
 @media (min-width: 992px) {
     .ngucarousel-items {
         max-width: 960px;
     }
 }
-@media (min-width: 1200px) {
-    .ngucarousel-items {
-        max-width: 1140px;
-    }
-}
-@media (min-width: 576px) {
-    .ngucarousel-items {
-        max-width: 540px;
-    }
-}
-@media (min-width: 768px) {
-    .ngucarousel-items {
-        max-width: 720px;
-    }
-}
-@media (min-width: 992px) {
-    .ngucarousel-items {
-        max-width: 960px;
-    }
-}
+
 @media (min-width: 1200px) {
     .ngucarousel-items {
         max-width: 1140px;

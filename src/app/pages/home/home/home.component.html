@@ -1,4 +1,4 @@
-<carousel [noPause]="false" [isAnimated]="true" interval="10000" [showIndicators]="false">
+<carousel id="carousel-home" [noPause]="false" [isAnimated]="true" interval="10000" [showIndicators]="false">
     <slide class="slide-1">
         <img src="/assets/images/headers/produtos.jpg" alt="Vitale Corp Agroscience"
             style="display: block; width: 100%;" class="back-slide">
@@ -198,7 +198,7 @@
                     [routerLink]="['/produtos/por-cultura/', cultura.id_cultura_homepage, utilService.nomeAmigavel(culturaPorIdioma(cultura))]">
                     <div class="card" [title]="cultura.nome">
                         <figure>
-                            <img [src]="utilService.imagemCulturaHomepage(cultura.id_imagem)" class="card-img-top"
+                            <img [src]="utilService.imagemCulturaHomepage(cultura.id_imagem, cultura.extensao)" class="card-img-top"
                                 [alt]="culturaPorIdioma(cultura)">
                         </figure>
                         <div class="card-body">
@@ -239,7 +239,7 @@
                 <a [routerLink]="['/blog/', artigo.id_artigo, utilService.nomeAmigavel(artigoPorIdioma(artigo))]">
                     <div class="card card-noticia">
                         <figure>
-                            <img [src]="utilService.imagemArtigo(artigo.imagens[0].id_imagem)" class="card-img-top"
+                            <img [src]="utilService.imagemArtigo(artigo.imagens[0].id_imagem, artigo.imagens[0].extensao)" class="card-img-top"
                                 [alt]="artigoPorIdioma(artigo)">
                         </figure>
                         <div class="card-body text-center">

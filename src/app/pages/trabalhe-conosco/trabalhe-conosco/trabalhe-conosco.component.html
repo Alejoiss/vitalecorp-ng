@@ -86,7 +86,7 @@
                 <div class="row">
                     <div class="col-3" *ngFor="let vaga of vagas">
                         <div class="card card-vaga">
-                            <img [src]="utilService.imagemVaga(vaga.id_imagem)" class="card-img-top" [alt]="vaga.nome">
+                            <img [src]="utilService.imagemVaga(vaga.id_imagem, vaga.extensao)" class="card-img-top" [alt]="vaga.nome">
                             <div class="card-body text-center" [class.selecionada]="vaga.selecionada">
                                 <h6 class="card-title bold">
                                     <span class="lang-pt-br">{{ vaga.nome }}</span>
