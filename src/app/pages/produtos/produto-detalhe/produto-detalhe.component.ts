@@ -3,7 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { Categoria } from 'src/app/models/categoria';
 import { Produto } from 'src/app/models/produto';
-import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
+import { BreadcrumbService } from 'src/app/services/breadcrumb/breadcrumb.service';
 import { CategoriaService } from 'src/app/services/categoria/categoria.service';
 import { MetatagsService } from 'src/app/services/metatags/metatags.service';
 import { ProdutosService } from 'src/app/services/produtos/produtos.service';

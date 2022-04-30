@@ -4,7 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { Artigo } from 'src/app/models/artigo';
 import { ArtigoService } from 'src/app/services/artigo/artigo.service';
-import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
+import { BreadcrumbService } from 'src/app/services/breadcrumb/breadcrumb.service';
 import { MetatagsService } from 'src/app/services/metatags/metatags.service';
 import { UtilService } from 'src/app/services/util/util.service';
 

@@ -5,7 +5,7 @@ import { BsModalService } from 'ngx-bootstrap/modal';
 import { ToastrService } from 'ngx-toastr';
 import { Subscription } from 'rxjs';
 import { Vaga } from 'src/app/models/vaga';
-import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
+import { BreadcrumbService } from 'src/app/services/breadcrumb/breadcrumb.service';
 import { UtilService } from 'src/app/services/util/util.service';
 import { VagaService } from 'src/app/services/vaga/vaga.service';
 

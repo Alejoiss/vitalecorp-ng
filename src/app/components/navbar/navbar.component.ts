@@ -1,7 +1,10 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { forkJoin, Subscription } from 'rxjs';
+import { Cambio } from 'src/app/models/cambio';
 import { Categoria } from 'src/app/models/categoria';
+import { AwesomeApiService } from 'src/app/services/awesome-api/awesome-api.service';
 import { CategoriaService } from 'src/app/services/categoria/categoria.service';
+import { OpenStreetService } from 'src/app/services/open-street/open-street.service';
 import { UtilService } from 'src/app/services/util/util.service';
 import { WeatherService } from 'src/app/services/weather/weather.service';
 
@@ -11,7 +14,6 @@ import { WeatherService } from 'src/app/services/weather/weather.service';
     styleUrls: ['./navbar.component.scss']
 })
 export class NavbarComponent implements OnInit, OnDestroy {
-
     @Input() classe: string;
 
     active = '';
@@ -21,10 +23,16 @@ export class NavbarComponent implements OnInit, OnDestroy {
     idioma: string;
     subscription = new Subscription();
 
+    cambio: Cambio;
+    interval: any;
+    address: any;
+
     constructor(
         private categoriaService: CategoriaService,
         public utilService: UtilService,
-        private weatherService: WeatherService
+        private weatherService: WeatherService,
+        private awesomeApiService: AwesomeApiService,
+        private openStreetService: OpenStreetService
     ) { }
 
     ngOnInit() {
@@ -35,7 +43,12 @@ export class NavbarComponent implements OnInit, OnDestroy {
             .subscribe(idCategoria => this.idCategoria = idCategoria);
 
         this.verificaIdiomaLocalStorage();
-        this.getPrevisaoDoTempo();
+        this.getPosition();
+        this.getCotacaoDolar();
+
+        this.interval = setInterval(() => {
+            this.getCotacaoDolar();
+        }, 30000);
 
         this.subscription.add(
             this.utilService.idiomaEvent
@@ -47,19 +60,27 @@ export class NavbarComponent implements OnInit, OnDestroy {
         this.idioma = this.utilService.idioma || 'pt-br';
     }
 
-    getPrevisaoDoTempo() {
+    getPosition() {
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(position => {
-                this.showPosition(position);
+                this.getPrevisao(position);
             });
         }
     }
 
-    showPosition(position: any) {
-        this.weatherService.getPrevisao(position.coords.latitude, position.coords.longitude)
-            .subscribe(response => {
-                this.weather = response;
-            });
+    getCotacaoDolar(): void {
+        this.awesomeApiService.getCotacaoDolar()
+            .subscribe(response => this.cambio = response);
+    }
+
+    getPrevisao(position: any) {
+        forkJoin([
+            this.weatherService.getPrevisao(position.coords.latitude, position.coords.longitude),
+            this.openStreetService.getAddress(position.coords.latitude, position.coords.longitude)
+        ]).subscribe(responses => {
+            this.weather = responses[0];
+            this.address = responses[1];
+        });
     }
 
     verificaIdiomaLocalStorage() {
@@ -86,5 +107,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
     ngOnDestroy() {
         this.subscription.unsubscribe();
+        if (this.interval) {
+            clearInterval(this.interval);
+        }
     }
 }

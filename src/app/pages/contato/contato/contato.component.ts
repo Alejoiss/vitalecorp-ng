@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { Subscription } from 'rxjs';
 import { Contato } from 'src/app/models/contato';
-import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
+import { BreadcrumbService } from 'src/app/services/breadcrumb/breadcrumb.service';
 import { ContatoService } from 'src/app/services/contato/contato.service';
 import { UtilService } from 'src/app/services/util/util.service';
 

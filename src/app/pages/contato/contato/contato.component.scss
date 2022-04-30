@@ -16,3 +16,11 @@
 .form-group {
     margin-bottom: 2rem;
 }
+
+@media (max-width: 992px) {
+    .btn-send {
+        position: static;
+        bottom: 0;
+        right: 0;
+    }
+}

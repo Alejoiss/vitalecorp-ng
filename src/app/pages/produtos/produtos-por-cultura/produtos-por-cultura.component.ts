@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { CulturaHomepage } from 'src/app/models/cultura-homepage';
 import { Produto } from 'src/app/models/produto';
-import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
+import { BreadcrumbService } from 'src/app/services/breadcrumb/breadcrumb.service';
 import { CulturaHomepageService } from 'src/app/services/cultura-homepage/cultura-homepage.service';
 import { ProdutosService } from 'src/app/services/produtos/produtos.service';
 import { UtilService } from 'src/app/services/util/util.service';

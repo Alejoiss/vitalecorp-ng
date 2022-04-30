@@ -5,9 +5,11 @@ import { Subscription } from 'rxjs';
 import { Artigo } from 'src/app/models/artigo';
 import { CulturaHomepage } from 'src/app/models/cultura-homepage';
 import { Depoimento } from 'src/app/models/depoimento';
+import { NossoNumero } from 'src/app/models/nosso-numero';
 import { ArtigoService } from 'src/app/services/artigo/artigo.service';
 import { CulturaHomepageService } from 'src/app/services/cultura-homepage/cultura-homepage.service';
 import { DepoimentoService } from 'src/app/services/depoimento/depoimento.service';
+import { NossoNumeroService } from 'src/app/services/nosso-numero/nosso-numero.service';
 import { UtilService } from 'src/app/services/util/util.service';
 
 @Component({
@@ -32,19 +34,22 @@ export class HomeComponent implements OnInit, OnDestroy {
         loop: true
     };
     depoimentos: Depoimento[] = [];
+    nossosNumeros: NossoNumero[] = [];
 
     constructor(
         private router: Router,
         private artigoService: ArtigoService,
         public utilService: UtilService,
         private culturaHomepageService: CulturaHomepageService,
-        private depoimentoService: DepoimentoService
+        private depoimentoService: DepoimentoService,
+        private nossoNumeroService: NossoNumeroService
     ) { }
 
     ngOnInit() {
         this.getArtigos();
         this.getCulturasHomepage();
         this.getDepoimentos();
+        this.getNossosNumeros();
         this.depoimentos = this.shuffle(this.depoimentos);
 
         this.subscription.add(
@@ -72,6 +77,11 @@ export class HomeComponent implements OnInit, OnDestroy {
     getDepoimentos(): void {
         this.depoimentoService.getDepoimentos()
             .subscribe(depoimentos => this.depoimentos = depoimentos);
+    }
+
+    getNossosNumeros(): void {
+        this.nossoNumeroService.getNossosNumeros()
+            .subscribe(nossosNumeros => this.nossosNumeros = nossosNumeros);
     }
 
     abrirVagas() {

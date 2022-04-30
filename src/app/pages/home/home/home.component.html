@@ -1,4 +1,4 @@
-<carousel id="carousel-home" [noPause]="false" [isAnimated]="true" interval="10000" [showIndicators]="false">
+<carousel id="carousel-home" [noPause]="false" [isAnimated]="true" interval="1000000" [showIndicators]="false">
     <slide class="slide-1">
         <img src="/assets/images/headers/produtos.jpg" alt="Vitale Corp Agroscience"
             style="display: block; width: 100%;" class="back-slide">
@@ -49,13 +49,13 @@
 </carousel>
 
 <section class="bg-gray">
-    <div class="container">
+    <div class="container pl-3 pr-3 pl-sm-0 pr-sm-0">
         <div class="row">
-            <div class="col-4 embed-responsive embed-responsive-16by9">
-                <iframe src="https://www.youtube.com/embed/IhpQRvN-qhQ" frameborder="0"
+            <div class="col-12 col-sm-6 col-md-4 embed-responsive embed-responsive-16by9">
+                <iframe src="https://www.youtube.com/embed/y8BzFaND3rs" frameborder="0"
                     allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
-            <div class="col-8">
+            <div class="col-12 col-sm-6 col-md-8 pt-3 pt-sm-0">
                 <p class="indent lang-pt-br">
                     Empresa 100% brasileira que contribui para o desenvolvimento do agronegócio com fabricação de
                     fertilizantes foliares especiais e biológicos voltados ao aumento da produtividade nas lavouras.
@@ -91,11 +91,11 @@
     </div>
 </section>
 
-<section class="infography">
+<section class="infography" *ngIf="nossosNumeros.length">
     <div class="container">
         <div class="row">
             <div class="col-md-12">
-                <h2 class="font-weight-bold mb-3">
+                <h2 class="font-weight-bold mb-3 home-title">
                     <span class="lang-pt-br">Nossos números</span>
                     <span class="lang-en-us">Our numbers</span>
                     <span class="lang-es">Nuestros números</span>
@@ -103,76 +103,19 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-md-4 d-flex">
+            <div class="info-cards col-12 col-sm-6 col-md-4" *ngFor="let item of nossosNumeros">
                 <div>
-                    <i class="fas fa-chart-line"></i>
-                </div>
-                <div>
-                    <h5><strong class="fs-35">30%</strong></h5>
-                    <span class="lang-pt-br">Crescimento anual do mercado de insumos</span>
-                    <span class="lang-en-us">Annual growth of the input market</span>
-                    <span class="lang-es">Crecimiento anual del mercado de insumos</span>
-                </div>
-            </div>
-            <div class="col-md-4 d-flex">
-                <div>
-                    <i class="fas fa-seedling"></i>
-                </div>
-                <div>
-                    <h5><strong class="fs-35">+1.2B há</strong></h5>
-                    <span class="lang-pt-br">Área tratada anualmente</span>
-                    <span class="lang-en-us">Area treated annually</span>
-                    <span class="lang-es">Área tratada anualmente</span>
-                </div>
-            </div>
-            <div class="col-md-4 d-flex">
-                <div>
-                    <i class="far fa-smile-wink"></i>
-                </div>
-                <div>
-                    <h5><strong class="fs-35">95%</strong></h5>
-                    <span class="lang-pt-br">De satisfação de nossos clientes</span>
-                    <span class="lang-en-us">Satisfaction of our customers</span>
-                    <span class="lang-es">De satisfacción de nuestros clientes</span>
-                </div>
-            </div>
-        </div>
-        <div class="row mt-3">
-            <div class="col-md-4 d-flex">
-                <div>
-                    <i class="fas fa-coins"></i>
-                </div>
-                <div>
-                    <h5><strong class="fs-35">100%</strong></h5>
-                    <span class="lang-pt-br">De retorno do investimento</span>
-                    <span class="lang-en-us">Return on investment</span>
-                    <span class="lang-es">Retorno de la inversión</span>
-                </div>
-            </div>
-            <div class="col-md-4 d-flex">
-                <div>
-                    <i class="fas fa-map-marker-alt"></i>
-                </div>
-                <div>
-                    <h5><strong class="fs-35">16</strong></h5>
-                    <span class="lang-pt-br">Estados de atuação no Brasil</span>
-                    <span class="lang-en-us">Operating states in Brazil</span>
-                    <span class="lang-es">Estados operativos en Brasil</span>
-                </div>
-            </div>
-            <div class="col-md-4 d-flex">
-                <div>
-                    <i class="fas fa-globe-americas"></i>
+                    <span [innerHtml]="item.icone"></span>
                 </div>
                 <div>
                     <h5>
-                        <strong class="fs-35 lang-pt-br">3 países</strong>
-                        <strong class="fs-35 lang-en-us">3 countries</strong>
-                        <strong class="fs-35 lang-es">3 países</strong>
+                        <strong class="fs-35 lang-pt-br">{{ item.titulo }}</strong>
+                        <strong class="fs-35 lang-en-us">{{ item.titulo_us || item.titulo }}</strong>
+                        <strong class="fs-35 lang-es">{{ item.titulo_es || item.titulo }}</strong>
                     </h5>
-                    <span class="lang-pt-br">Em nosso processo de expansão</span>
-                    <span class="lang-en-us">In our expansion process</span>
-                    <span class="lang-es">En nuestro proceso de expansión</span>
+                    <span class="lang-pt-br">{{ item.texto }}</span>
+                    <span class="lang-en-us">{{ item.texto_us || item.texto }}</span>
+                    <span class="lang-es">{{ item.texto_es || item.texto }}</span>
                 </div>
             </div>
         </div>
@@ -193,7 +136,7 @@
             </div>
         </div>
         <div class="row row-culturas justify-content-center">
-            <div class="col-md-2" *ngFor="let cultura of culturasHomepage">
+            <div class="col-6 col-sm-4 col-md-4 col-lg-2 mb-3 mb-sm-0" *ngFor="let cultura of culturasHomepage">
                 <a
                     [routerLink]="['/produtos/por-cultura/', cultura.id_cultura_homepage, utilService.nomeAmigavel(culturaPorIdioma(cultura))]">
                     <div class="card" [title]="cultura.nome">
@@ -210,7 +153,7 @@
         </div>
 
         <div class="row justify-content-center">
-            <div class="col-md-auto mt-5 mb-3">
+            <div class="col-auto mt-5 mb-3">
                 <a [routerLink]="['/produtos']" class="btn btn-outline-success btn-lg">
                     <span class="lang-pt-br">Todos os produtos</span>
                     <span class="lang-en-us">All products</span>
@@ -235,7 +178,7 @@
             </div>
         </div>
         <div class="row row-noticias">
-            <div class="col-4" *ngFor="let artigo of artigos">
+            <div class="col-12 col-sm-6 col-md-4 mb-3 mb-sm-0" *ngFor="let artigo of artigos">
                 <a [routerLink]="['/blog/', artigo.id_artigo, utilService.nomeAmigavel(artigoPorIdioma(artigo))]">
                     <div class="card card-noticia">
                         <figure>
@@ -257,7 +200,7 @@
         </div>
 
         <div class="row justify-content-center">
-            <div class="col-md-auto mt-5 mb-3">
+            <div class="col-auto mt-5 mb-3">
                 <a [routerLink]="['/blog']" class="btn btn-outline-success btn-lg">
                     <span class="lang-pt-br">Veja todas as notícias</span>
                     <span class="lang-en-us">See all news</span>
@@ -272,7 +215,7 @@
     <div class="back"></div>
     <div class="container">
         <div class="row">
-            <ngu-carousel #myCarousel [inputs]="carouselTileConfig" [dataSource]="depoimentos">
+            <ngu-carousel class="col-12" #myCarousel [inputs]="carouselTileConfig" [dataSource]="depoimentos">
                 <ngu-tile *nguCarouselDef="let depoimento; let i = index; let ani = animate">
                     <app-depoimentos [depoimento]="depoimento"></app-depoimentos>
                 </ngu-tile>

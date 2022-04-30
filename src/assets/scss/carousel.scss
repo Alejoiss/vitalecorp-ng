@@ -32,6 +32,7 @@
             top: 50%;
             transform: translate(-50%, -50%);
             left: 50%;
+            text-align: center;
 
             .img-logo {
                 position: relative;
@@ -179,7 +180,6 @@
                 display: inline-block;
                 font-size: 40px;
                 width: 450px;
-                position: relative;
                 top: 30px;
                 position: relative;
                 opacity: 0;
@@ -288,5 +288,93 @@
 @media (min-width: 1200px) {
     .ngucarousel-items {
         max-width: 1140px;
+    }
+}
+
+@media (max-width: 768px) {
+    .ngucarousel-items {
+        max-width: 75vw;
+    }
+
+    .carousel.slide {
+        height: 70vh !important;
+
+        .carousel-inner {
+            height: 70vh !important;
+
+            .back-slide {
+                height: 70vh !important;
+            }
+        }
+    }
+
+    #carousel-home {
+        .slide-1 {
+            .logo {
+                transform: translate(-50%, -40%);
+
+                .img-logo {
+                    width: 100%;
+                }
+            }
+        }
+
+        .slide-2 {
+            .vagas {
+                transform: translate(-50%, -40%);
+                left: 50%;
+                width: 70%;
+                text-align: center;
+
+                .img-vaga {
+                    width: 180px;
+                }
+
+                p.title {
+                    font-size: 20px;
+                    text-align: center !important;
+                }
+
+                p.subtitle {
+                    font-size: 16px;
+                    text-align: center !important;
+                }
+            }
+        }
+
+        .slide-3 {
+            .back-image {
+                height: 100%;
+                width: 100%;
+                position: absolute;
+                top: 0;
+                background: rgba(255, 255, 255, 0.8);
+                opacity: 0;
+            }
+
+            .representantes {
+                transform: translate(-50%, -40%);
+                left: 50%;
+                max-width: 430px;
+                text-align: center;
+
+                .img-representante {
+                    width: 120px;
+                }
+
+                h3 {
+                    font-size: 20px;
+                    text-align: center !important;
+                    top: 0px;
+                    max-width: 80%;
+                }
+
+                p {
+                    font-size: 16px;
+                    text-align: center !important;
+                    margin-top: 0;
+                }
+            }
+        }
     }
 }

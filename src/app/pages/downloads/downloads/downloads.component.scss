@@ -22,6 +22,7 @@
 
     .image-container {
         width: 70px;
+        min-width: 70px;
         height: 70px;
         border-radius: 5000px;
         border: 2px solid #ed1c24;
@@ -50,7 +51,7 @@
         color: #333;
         margin-left: 15px;
 
-        p {
+        div {
             font-weight: bold;
             margin-bottom: 0;
             font-size: 20px;

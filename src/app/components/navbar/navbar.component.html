@@ -1,11 +1,14 @@
 <div [class]="classe">
     <div class="sub-navbar">
-        <span class="d-inline-block mr-5" *ngIf="weather">
-            {{ weather.location.name }} |
+        <span class="d-inline-block mr-3 mr-sm-5" *ngIf="weather">
+            {{ address?.address?.town || weather.location.name || address.address.state }} |
             {{ weather.current.temp_c }}º
             <img class="img-previsao" [src]="weather.current.condition.icon" [alt]="weather.current.condition.text">
         </span>
-        <span class="d-inline-block">
+        <span class="d-inline-block mr-3 mr-sm-5" *ngIf="cambio">
+            Dólar: R${{ (cambio.USD || cambio.USDBRL).high | number:'1.2-2' }}
+        </span>
+        <span class="d-inline-block frase-idioma">
             <span class="lang-pt-br">Selecione o seu idioma</span>
             <span class="lang-en-us">Select your language</span>
             <span class="lang-es">Elige tu idioma</span>

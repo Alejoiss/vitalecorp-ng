@@ -1,5 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { Cambio } from 'src/app/models/cambio';
 import { environment } from 'src/environments/environment';
 
 @Injectable({
@@ -7,13 +9,11 @@ import { environment } from 'src/environments/environment';
 })
 export class WeatherService {
 
-    apiKey = '0093332db5ce43988a301412200112';
-
     constructor(
         private httpClient: HttpClient
     ) { }
 
-    getPrevisao(lat: number, lon: number) {
-        return this.httpClient.get(`${environment.url}api/index/previsao?lat=${lat}&lon=${lon}`);
+    getPrevisao(lat: number, lon: number): Observable<Cambio> {
+        return this.httpClient.get<Cambio>(`${environment.url}api/index/previsao?lat=${lat}&lon=${lon}`);
     }
 }

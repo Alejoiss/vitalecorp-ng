@@ -3,7 +3,7 @@ import { Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { Artigo } from 'src/app/models/artigo';
 import { ArtigoService } from 'src/app/services/artigo/artigo.service';
-import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
+import { BreadcrumbService } from 'src/app/services/breadcrumb/breadcrumb.service';
 import { UtilService } from 'src/app/services/util/util.service';
 
 @Component({

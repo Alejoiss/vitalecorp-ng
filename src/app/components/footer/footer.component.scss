@@ -1,31 +1,36 @@
 footer {
     width: 100%;
-    padding: 50px 0;
+    padding: 30px 0;
     background-color: #000;
 
-    .img-logo {
-        filter: grayscale(1) brightness(2.2);
-        width: 100%;
-    }
-
-    .social {
-        width: 100%;
-        text-align: right;
-
-        img {
-            width: 30px;
-            margin: 0 5px;
-        }
-    }
-
-    .col-3 {
+    .logo {
         border-right: 1px solid #2b2b2b;
         padding-right: 30px;
         display: grid;
         align-items: center;
+
+        .logo-container {
+            text-align: center;
+
+            .img-logo {
+                filter: grayscale(1) brightness(2.2);
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+
+        .social {
+            width: 100%;
+            text-align: right;
+
+            img {
+                width: 30px;
+                margin: 0 5px;
+            }
+        }
     }
 
-    .col-9 {
+    .map {
         padding-left: 30px;
 
         h4 {
@@ -43,7 +48,7 @@ footer {
         a {
             color: #ccc;
             margin: 0 20px 0 0;
-            transition: all .3s ease;
+            transition: all 0.3s ease;
 
             &:hover {
                 text-decoration: none;
@@ -69,4 +74,52 @@ footer {
     background-color: #101010;
     color: #fff;
     font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .logo {
+        border-right: none !important;
+        padding-right: 15px !important;
+    }
+
+    .social {
+        text-align: center !important;
+    }
+
+    .map-items {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 576px) {
+    footer {
+        padding-bottom: 10px !important;
+    }
+
+    .contact {
+        text-align: center !important;
+        margin-bottom: 30px !important;
+
+        h4 {
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+    }
+
+    .map {
+        a {
+            margin: 0 10px 0 10px !important;
+        }
+
+        h4 {
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+    }
+
+    #copyright {
+        text-align: center !important;
+    }
 }

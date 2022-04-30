@@ -1,7 +1,7 @@
 <footer>
     <div class="container">
         <div class="row">
-            <div class="col-3">
+            <div class="col-12 col-md-3 logo">
                 <div class="logo-container">
                     <a [routerLink]="['/']" routerLinkActive="active">
                         <img src="assets/images/logo.png" alt="Vitale Corp Agroscience" class="img-logo">
@@ -18,10 +18,10 @@
                 </div>
             </div>
 
-            <div class="col-9 map">
-                <h4>Mapa do site</h4>
-                <div class="row m-t-20">
-                    <div class="col-12">
+            <div class="col-12 col-md-9 map">
+                <h4 class="m-t-20">Mapa do site</h4>
+                <div class="row">
+                    <div class="col-12 map-items">
                         <a class="lang-pt-br" [routerLink]="['/quem-somos']">Quem somos</a>
                         <a class="lang-pt-br" [routerLink]="['/produtos']">Produtos</a>
                         <a class="lang-pt-br" [routerLink]="['/representantes']">Representantes</a>
@@ -49,7 +49,7 @@
                 </div>
 
                 <div class="row m-t-20">
-                    <div class="col-md-3">
+                    <div class="col-12 col-sm-4 col-md-3 contact">
                         <h4><i class="fa fa-phone"></i>
                             <span class="lang-pt-br">Telefones</span>
                             <span class="lang-en-us">Phone numbers</span>
@@ -58,7 +58,11 @@
                         <a target="_blank" href="tel:+556634989460">+55 66 3498 9460</a><br>
                         <a target="_blank" href="tel:+556634989450">+55 66 3498 9450</a>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-12 col-sm-4 col-md-3 contact">
+                        <h4><i class="fa fa-envelope"></i>E-mail</h4>
+                        <a href="mailto:sac@vitalecorp.com.br">sac@vitalecorp.com.br</a>
+                    </div>
+                    <div class="col-12 col-sm-4 col-md-3 contact">
                         <h4><i class="fa fa-map-marker"></i>
                             <span class="lang-pt-br">Endereço</span>
                             <span class="lang-en-us">Address</span>
@@ -67,10 +71,6 @@
                         <span>Rua Oliverio Porta, 2880</span><br>
                         <span>Sala 2 - Primavera II</span><br>
                         <span>78850-000 - Primavera do Leste - MT</span>
-                    </div>
-                    <div class="col-md-3">
-                        <h4><i class="fa fa-envelope"></i>E-mail</h4>
-                        <a href="mailto:sac@vitalecorp.com.br">sac@vitalecorp.com.br</a>
                     </div>
                 </div>
             </div>

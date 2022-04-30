@@ -69,7 +69,7 @@
         </div>
     </div>
 
-    <div *ngIf="passo === 1" class="container">
+    <div *ngIf="passo === 1">
         <div class="row">
             <div class="col-md-12">
                 <p>
@@ -84,7 +84,7 @@
                     </span>
                 </p>
                 <div class="row">
-                    <div class="col-3" *ngFor="let vaga of vagas">
+                    <div class="col-12 col-sm-6 col-md-3 pb-3" *ngFor="let vaga of vagas">
                         <div class="card card-vaga">
                             <img [src]="utilService.imagemVaga(vaga.id_imagem, vaga.extensao)" class="card-img-top" [alt]="vaga.nome">
                             <div class="card-body text-center" [class.selecionada]="vaga.selecionada">
@@ -93,13 +93,13 @@
                                     <span class="lang-en-us">{{ vaga.nome_us || vaga.nome }}</span>
                                     <span class="lang-es">{{ vaga.nome_es || vaga.nome }}</span>
                                 </h6>
-                                <a class="btn btn-outline-secondary btn-sm mb-2" (click)="abrirDescricaoVaga(vaga)">
+                                <a class="btn btn-outline-secondary btn-sm mb-2 mx-1" (click)="abrirDescricaoVaga(vaga)">
                                     <i class="fa fa-plus" aria-hidden="true"></i>
                                     <span class="lang-pt-br"> Saiba Mais</span>
                                     <span class="lang-en-us"> Learn more</span>
                                     <span class="lang-es"> Más información</span>
                                 </a>
-                                <a class="btn btn-outline-success btn-sm" (click)="toggleVaga(vaga)">
+                                <a class="btn btn-outline-success btn-sm mb-2 mx-1" (click)="toggleVaga(vaga)">
                                     <span class="lang-pt-br" *ngIf="!vaga.selecionada">Selecionar esta vaga</span>
                                     <span class="lang-en-us" *ngIf="!vaga.selecionada">Select this vacancy</span>
                                     <span class="lang-es" *ngIf="!vaga.selecionada">Seleccione esta vacante</span>
@@ -116,7 +116,7 @@
                         </div>
                     </div>
 
-                    <div class="col-3" *ngIf="!quantidadeVagasSelecionadas">
+                    <div class="col-12 col-sm-6 col-md-3 pb-3" *ngIf="!quantidadeVagasSelecionadas">
                         <div class="card card-vaga-nao-encontrada">
                             <img src="http://vitalecorp.com.br/img/legal/og_logo_full.jpg" class="card-img-top"
                                 alt="Vitale Corp Agroscience">

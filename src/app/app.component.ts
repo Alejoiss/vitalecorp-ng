@@ -54,7 +54,7 @@ export class AppComponent implements OnInit, OnDestroy, AfterViewChecked {
         if (this.url && this.url.includes('/blog/')) {
             this.classe = '';
         } else {
-            if (window.scrollY >= (window.innerHeight - 200)) {
+            if (window.scrollY >= (window.innerHeight - 400)) {
                 this.classe = '';
             } else {
                 this.classe = 'top';

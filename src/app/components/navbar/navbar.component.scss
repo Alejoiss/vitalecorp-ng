@@ -3,10 +3,10 @@
     padding: 4px 25px;
     font-size: 13px;
     background-color: rgba(239, 239, 239, 1);
-    transition: all .4s ease;
+    transition: all 0.4s ease;
 
     * {
-        transition: all .4s ease;
+        transition: all 0.4s ease;
     }
 
     span {
@@ -20,12 +20,12 @@
         width: 20px;
         margin: 0 3px;
         cursor: pointer;
-
     }
 }
 
-.bg-light, .bg-light * {
-    transition: all .4s ease;
+.bg-light,
+.bg-light * {
+    transition: all 0.4s ease;
 }
 
 .nav-item {
@@ -60,7 +60,7 @@
     }
 }
 
-.dropdown-menu a{
+.dropdown-menu a {
     color: #333 !important;
 }
 
@@ -68,4 +68,37 @@
     cursor: default !important;
     position: relative;
     top: -2px;
+}
+
+@media (max-width: 992px) {
+    .navbar-collapse {
+        .navbar-nav {
+            text-align: right;
+            background: #000000e6;
+            padding: 20px;
+            display: inline-block;
+            border-radius: 10px;
+            position: absolute;
+            right: 15px;
+            margin-top: 10px;
+        }
+        .nav-link {
+            color: #fff !important;
+        }
+
+        &.collapsing {
+            margin-right: -16px;
+        }
+    }
+}
+
+@media (max-width: 610px) {
+    .frase-idioma {
+        display: none !important;
+    }
+
+    .sub-navbar {
+        font-size: 11px;
+        text-align: center;
+    }
 }

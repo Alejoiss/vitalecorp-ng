@@ -60,6 +60,18 @@
     }
 }
 
+@media (max-width: 768px) {
+    .title-header {
+        max-height: 70vh;
+
+        h1 {
+            font-size: 30px;
+            max-width: 70%;
+            text-align: right;
+        }
+    }
+}
+
 .tile {
     box-shadow: none !important;
 }

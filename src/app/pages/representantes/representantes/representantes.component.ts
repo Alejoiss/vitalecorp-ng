@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Representante } from 'src/app/models/representante';
 import { RepresentanteService } from 'src/app/services/representante/representante.service';
-import { BreadcrumbService } from 'src/app/services/breadcrumb.service';
+import { BreadcrumbService } from 'src/app/services/breadcrumb/breadcrumb.service';
 
 @Component({
     selector: 'app-representantes',
@@ -47,7 +47,8 @@ export class RepresentantesComponent implements OnInit {
 
     constructor(
         private representanteService: RepresentanteService,
-        private breadcrumbService: BreadcrumbService
+        private breadcrumbService: BreadcrumbService,
+        private changeDetectorRef: ChangeDetectorRef
     ) { }
 
     ngOnInit() {
@@ -84,7 +85,23 @@ export class RepresentantesComponent implements OnInit {
                     return false;
                 }
             });
+            this.changeDetectorRef.detectChanges();
+            this.scrollSelecao();
         }, 10);
+    }
+
+    scrollSelecao(): void {
+        if (window.innerWidth < 768) {
+            const target = document.querySelectorAll('.selecao')[0];
+            const position = target.getBoundingClientRect();
+            const scrollOptions: ScrollToOptions = {
+                behavior: 'smooth',
+                left: 0,
+                top: window.scrollY + position.y - 200
+            };
+            window.scrollTo(scrollOptions);
+
+        }
     }
 
     getMask(telefone: string): string {

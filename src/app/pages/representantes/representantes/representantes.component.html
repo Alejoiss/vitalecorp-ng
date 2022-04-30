@@ -10,8 +10,8 @@
 <app-breadcrumb></app-breadcrumb>
 
 <div class="container">
-    <div class="row">
-        <div class="col-6 selecao" *ngIf="!nomeEstado">
+    <div class="row container-map">
+        <div class="col-12 col-md-6 selecao" *ngIf="!nomeEstado">
             <div>
                 <h2>
                     <strong>
@@ -38,7 +38,7 @@
                 </p>
             </div>
         </div>
-        <div class="col-6 selecao" *ngIf="nomeEstado">
+        <div class="col-12 col-md-6 selecao" *ngIf="nomeEstado">
             <div>
                 <h2>{{ nomeEstado }}</h2>
                 <div *ngIf="representantesSelecionados.length">
@@ -91,7 +91,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-6">
+        <div class="col-12 col-md-6 map-svg">
             <section id="aboutProduct" class="aboutProduct">
                 <svg id="map" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                     <g class="model-green">
