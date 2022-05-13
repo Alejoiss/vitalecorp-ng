@@ -51,38 +51,43 @@
 <section class="bg-gray">
     <div class="container pl-3 pr-3 pl-sm-0 pr-sm-0">
         <div class="row">
-            <div class="col-12 col-sm-6 col-md-4 embed-responsive embed-responsive-16by9">
+            <div class="col-12 col-sm-6 embed-responsive embed-responsive-16by9">
                 <iframe src="https://www.youtube.com/embed/y8BzFaND3rs" frameborder="0"
                     allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
-            <div class="col-12 col-sm-6 col-md-8 pt-3 pt-sm-0">
-                <p class="indent lang-pt-br">
-                    Empresa 100% brasileira que contribui para o desenvolvimento do agronegócio com fabricação de
-                    fertilizantes foliares especiais e biológicos voltados ao aumento da produtividade nas lavouras.
+            <div class="col-12 col-sm-6 pt-3 pt-sm-0">
+                <p class="lang-pt-br px-5 pb-4">
+                    Empresa <strong class="fs-18">100% brasileira que contribui para o desenvolvimento do
+                        agronegócio</strong> com fabricação de fertilizantes foliares especiais e biológicos voltados ao
+                    aumento da produtividade nas lavouras.
                 </p>
-                <p class="indent lang-pt-br">
-                    Buscando sempre inovação para o setor, realiza pesquisas em parceira com as principais
-                    universidades e centros de estudos agronômicos do País, o que reforça a credibilidade de seu
-                    portfólio, com mais de 100 produtos distribuídos no Brasil.
+                <p class="lang-pt-br px-3">
+                    Buscando sempre <strong class="fs-18">inovação</strong> para o setor, realiza pesquisas em parceira
+                    com as principais universidades e centros de estudos agronômicos do País, o que reforça a
+                    credibilidade de seu portfólio, com mais de 100 produtos distribuídos no Brasil.
                 </p>
 
-                <p class="indent lang-en-us">
-                    100% Brazilian company that contributes to the development of agribusiness with the manufacture of
-                    special and biological foliar fertilizers aimed at increasing productivity in crops.
+                <p class="lang-en-us px-5 pb-4">
+                    <strong class="fs-18">100% Brazilian company that contributes to the development of
+                        agribusiness</strong> with the manufacture of special and biological foliar fertilizers aimed at
+                    increasing productivity in crops.
                 </p>
-                <p class="indent lang-en-us">
-                    Always seeking innovation for the sector, it conducts research in partnership with the main
+                <p class="lang-en-us px-3">
+                    Always seeking <strong class="fs-18">innovation</strong> for the sector, it conducts research in
+                    partnership with the main
                     universities and centers of agronomic studies in the country, which reinforces the credibility of
                     its portfolio, with more than 100 products distributed in Brazil.
                 </p>
 
-                <p class="indent lang-es">
-                    Empresa 100% brasileña que contribuye al desarrollo de la agroindustria con la fabricación de
+                <p class="lang-es px-5 pb-4">
+                    Empresa <strong class="fs-18">100% brasileña que contribuye al desarrollo de la
+                        agroindustria</strong> con la fabricación de
                     fertilizantes foliares especiales y biológicos destinados a incrementar la productividad de los
                     cultivos.
                 </p>
-                <p class="indent lang-es">
-                    Buscando siempre la innovación para el sector, realiza investigaciones en alianza con las
+                <p class="lang-es px-3">
+                    Buscando siempre la <strong class="fs-18">innovación</strong> para el sector, realiza
+                    investigaciones en alianza con las
                     principales universidades y centros de estudios agronómicos del país, lo que refuerza la
                     credibilidad de su portafolio, con más de 100 productos distribuidos en Brasil.
                 </p>
@@ -141,8 +146,8 @@
                     [routerLink]="['/produtos/por-cultura/', cultura.id_cultura_homepage, utilService.nomeAmigavel(culturaPorIdioma(cultura))]">
                     <div class="card" [title]="cultura.nome">
                         <figure>
-                            <img [src]="utilService.imagemCulturaHomepage(cultura.id_imagem, cultura.extensao)" class="card-img-top"
-                                [alt]="culturaPorIdioma(cultura)">
+                            <img [src]="utilService.imagemCulturaHomepage(cultura.id_imagem, cultura.extensao)"
+                                class="card-img-top" [alt]="culturaPorIdioma(cultura)">
                         </figure>
                         <div class="card-body">
                             <h5 class="card-title">{{ culturaPorIdioma(cultura) }}</h5>
@@ -182,8 +187,8 @@
                 <a [routerLink]="['/blog/', artigo.id_artigo, utilService.nomeAmigavel(artigoPorIdioma(artigo))]">
                     <div class="card card-noticia">
                         <figure>
-                            <img [src]="utilService.imagemArtigo(artigo.imagens[0].id_imagem, artigo.imagens[0].extensao)" class="card-img-top"
-                                [alt]="artigoPorIdioma(artigo)">
+                            <img [src]="utilService.imagemArtigo(artigo.imagens[0].id_imagem, artigo.imagens[0].extensao)"
+                                class="card-img-top" [alt]="artigoPorIdioma(artigo)">
                         </figure>
                         <div class="card-body text-center">
                             <h6 class="card-title bold">{{ artigoPorIdioma(artigo) }}</h6>
