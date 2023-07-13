@@ -50,7 +50,7 @@
         }
 
         span, small:not(:empty) {
-            animation: fadeIn 1s ease forwards;
+            animation: fadeInTitle 1s ease forwards;
             position: relative;
         }
 
@@ -68,6 +68,10 @@
             font-size: 30px;
             max-width: 70%;
             text-align: right;
+
+            span, small:not(:empty) {
+                animation: fadeInTitleSmall 1s ease forwards;
+            }
         }
     }
 }
@@ -76,9 +80,21 @@
     box-shadow: none !important;
 }
 
-@keyframes fadeIn {
+@keyframes fadeInTitle {
     from {
         right: 60px;
+        opacity: 0;
+    }
+
+    to {
+        right: 40px;
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInTitleSmall {
+    from {
+        right: 20px;
         opacity: 0;
     }
 

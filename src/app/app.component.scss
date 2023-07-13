@@ -4,3 +4,80 @@ app-navbar {
     z-index: 5;
     width: 100%;
 }
+
+.call-now {
+    animation: shakeW 5s linear infinite,
+        fadeInW 1s ease 2s forwards;
+    position: fixed;
+    bottom: 40px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    opacity: 0;
+    z-index: 1000;
+
+    img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+        filter: drop-shadow(0px 0px 3px #666);
+    }
+}
+
+@keyframes fadeInW {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes shakeW {
+    0% {
+        right: 20px;
+    }
+    40% {
+        right: 21px;
+    }
+    42% {
+        right: 19px;
+    }
+    44% {
+        right: 21px;
+    }
+    46% {
+        right: 19px;
+    }
+    48% {
+        right: 21px;
+    }
+    50% {
+        right: 19px;
+    }
+    52% {
+        right: 21px;
+    }
+    54% {
+        right: 19px;
+    }
+    56% {
+        right: 21px;
+    }
+    58% {
+        right: 19px;
+    }
+    60% {
+        right: 21px;
+    }
+    62% {
+        right: 19px;
+    }
+    64% {
+        right: 20px;
+    }
+    100% {
+        right: 20px;
+    }
+}
